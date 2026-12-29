@@ -254,14 +254,14 @@ def fits(f):
         got = []
         try:
             t = toolkit.Table(f, tools.OW, [])
-            if tools.is_owed(t): got.append((sum(toolkit.norm(t.head[c]) in tools.OW[n] for n, c in t.map.items()) + len(t.map) * .5 + (6 if sum(tools.bucket(h) is not None for h in t.head) > 2 else 0), "OWED", "unpaid invoices", t))
+            if tools.is_owed(t): got.append((sum(toolkit.known(t.head[c], tools.OW[n]) for n, c in t.map.items()) + len(t.map) * .5 + (6 if sum(tools.bucket(h) is not None for h in t.head) > 2 else 0), "OWED", "unpaid invoices", t))
         except Err: pass
         for k, (fl, need, what) in FIELDS.items():
             try: t = toolkit.Table(f, fl, need)
             except Err as e:
                 if "could not find a column" in str(e): continue
                 raise
-            exact = sum(toolkit.norm(t.head[c]) in fl[n] for n, c in t.map.items()); got.append((exact + len(t.map) * .5, k, what, t))
+            exact = sum(toolkit.known(t.head[c], fl[n]) for n, c in t.map.items()); got.append((exact + len(t.map) * .5, k, what, t))
         got.sort(key=lambda x: -x[0]); return got
 def best(f): g = fits(f); return g[0][1] if g else None
 def look(files):
@@ -269,8 +269,11 @@ def look(files):
     for f in files:
         got = fits(f); L.append("%s:" % os.path.basename(f))
         if not got:
-            rows, _ = toolkit.read_rows(f); L.append("  no module fits yet. First row: %s" % "; ".join(str(x) for x in (rows[0] if rows else [])[:12])); continue
-        for i, (_, k, what, t) in enumerate(got[:3]): L.append("  %s run %s   looks like %s, %d records" % ("best:" if not i else "also:", k.replace(" roles", "").replace(" risks", ""), what, len(t.rows)))
+            rows, _ = toolkit.read_rows(f); full = lambda r: sum(bool(str(x).strip()) for x in r); wide = max((full(r) for r in rows[:60]), default=0); top = next((r for r in rows[:25] if full(r) >= max(1, wide * .6)), [])
+            L.append("  Not sure what this file is. Columns: %s. Choose the module by what the columns mean, then map every column when you run it." % "; ".join(re.sub(r"\s+", " ", str(x)).strip() for x in top[:20] if str(x).strip())); continue
+        t0 = got[0][3]; hs = [h for h in t0.head if h]; sure = (len(t0.map) + (sum(toolkit.in_time([h]) is not None or toolkit.parse_date(h) is not None or bool(re.match(r"^(w|wk|week|q)? ?\d", toolkit.norm(h))) for h in t0.free) if got[0][1] == "M03" else 0)) >= .65 * len(hs) and (got[0][1] == "M03" or sum(toolkit.known(t0.head[c], (tools.OW if got[0][1] == "OWED" else FIELDS[got[0][1]][0])[n]) for n, c in t0.map.items()) * 2 >= len(t0.map)) and ((got[0][1] == "OWED" and ("inv" in t0.map or sum(tools.bucket(h) is not None for h in t0.head) > 2 or ("open" in t0.map and bool(re.search(r"balance|open|outstanding|owed|unpaid|due|receivable", toolkit.norm(t0.head[t0.map["open"]])))))) or got[0][1] != "OWED" and all(toolkit.known(t0.head[t0.map[n]], FIELDS[got[0][1]][0][n]) for n in FIELDS[got[0][1]][1])) and (got[0][1] != "M07" or any(k in t0.map for k in ("task", "account", "connects", "auto"))) and (len(got) < 2 or got[0][0] > got[1][0] + .9)
+        if not sure: L.append("  Not sure what this file is. Columns: %s. Choose the module by what the columns mean, not by the order here." % "; ".join(re.sub(r"\s+", " ", h) for h in hs[:20]))
+        for i, (_, k, what, t) in enumerate(got[:3]): L.append("  %s run %s   looks like %s, %d records" % (("best:" if sure else "maybe:") if not i else "also:", k.replace(" roles", "").replace(" risks", ""), what, len(t.rows)))
     return "\n".join(L)
 def vision(v, today):
     r = toolkit.Result("M01", "Intelligent Foundations", today, ["vision.json"]); p = []; ns = str(v.get("north_star") or "").strip(); n = len(ns.split())
@@ -299,7 +302,7 @@ def main(argv=None):
         if hasattr(o, "reconfigure"): o.reconfigure(encoding="utf-8", errors="replace")
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter, usage="vwcg.py COMMAND ...")
     ap.add_argument("cmd"); ap.add_argument("rest", nargs="*"); ap.add_argument("--map", action="append", default=[]); ap.add_argument("--inventory", action="store_true")
-    for o in ("out", "second", "names", "early", "proposal", "team", "owner", "by", "result", "checked", "reason", "rule", "asked", "approved", "end", "start", "today"): ap.add_argument("--" + o)
+    for o in ("out", "second", "names", "early", "proposal", "won", "lost", "places", "team", "owner", "by", "result", "checked", "reason", "rule", "asked", "approved", "end", "start", "today"): ap.add_argument("--" + o)
     ap.add_argument("--dates", choices=["dmy", "mdy"])
     for o in ("target", "cash", "income", "costs", "goal"): ap.add_argument("--" + o, type=float)
     ap.add_argument("--window", type=int); a, more = ap.parse_known_args(argv)
@@ -336,9 +339,11 @@ def main(argv=None):
             for x in a.map:
                 if "=" not in x: raise Err("use --map field=\"Column name\"")
                 k, v = x.split("=", 1); mp[k.strip()] = v.strip()
-            opt = dict(map=mp, dates=a.dates, inventory=a.inventory, names=[x.strip() for x in a.names.split(",")] if a.names else None, window=a.window, early=a.early, proposal=a.proposal, target=a.target, cash=a.cash, income=a.income, costs=a.costs, goal=a.goal, team=js(a.team) if a.team else None)
+            opt = dict(map=mp, dates=a.dates, inventory=a.inventory, names=[x.strip() for x in a.names.split(",")] if a.names else None, window=a.window, early=a.early, proposal=a.proposal, won=a.won, lost=a.lost, places=js(a.places) if a.places else None, target=a.target, cash=a.cash, income=a.income, costs=a.costs, goal=a.goal, team=js(a.team) if a.team else None)
             if opt["names"] and len(opt["names"]) < len(fs): raise Err("--names needs one name per file")
-            r, t = getattr(tools, m.lower())(fs, opt, today); save(r, t.notes if t else (), t.used() if t else "")
+            r, t = getattr(tools, m.lower())(fs, opt, today)
+            if t and getattr(t, "asof", None) and (today - t.asof).days > 31: t.notes.append("The file says it is from %s, %d days ago. Everything about dates is measured against today, so export it again before you act." % (t.asof.isoformat(), (today - t.asof).days))
+            save(r, t.notes if t else (), (t.used() + ((" In the second file: " + r.d["columns2"]) if r.d.get("columns2") else "")) if t else "")
         elif c == "vision": need(1, "vision.json"); save(vision(js(R[0]), today))
         elif c == "questions":
             need(1, "a module"); m = R[0].upper(); five = m == "AI"; m = "M01" if five else m

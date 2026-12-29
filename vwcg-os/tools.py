@@ -20,29 +20,38 @@ DEALS = {"name": ["deal name", "opportunity name", "deal", "opportunity", "name"
     "close": ["close date", "expected close date", "closing date", "expected close", "closed date", "close"], "closed": ["actual close date", "won date", "closed on", "won time", "date closed"],
     "next": ["next step", "next activity", "next action", "next steps", "next activity date"], "entered": ["stage entered", "date entered stage", "stage change date", "last stage change date", "last stage change", "stage since", "time in stage since"],
     "days": ["days in stage", "time in stage", "stage duration", "age in stage"], "status": ["status", "deal status", "is won", "outcome"], "lost": ["lost reason", "loss reason", "closed lost reason", "reason lost", "lost reason code"], "owner": ["owner", "deal owner", "opportunity owner", "rep", "sales rep", "account executive"]}
+def stagedays(v):
+    """12, 12.4, "12 days", "2 weeks 3 days", "3 months" as days. None when unreadable."""
+    x = num(v)
+    if x is not None: return x
+    p = re.findall(r"(\d+(?:\.\d+)?)\s*(years?|yrs?|y|months?|mos?|weeks?|wks?|w|days?|d|hours?|hrs?|h|minutes?|mins?|m|seconds?|secs?|s)\b", str(v or "").lower())
+    return sum(float(n) * {"y": 365, "mo": 30, "w": 7, "d": 1, "h": 1 / 24, "m": 1 / 1440, "s": 1 / 86400}["mo" if u.startswith("mo") else u[0]] for n, u in p) if p else None
 def m06(files, a, today):
     t = Table(files[0], DEALS, ["name", "amount", "stage"], a["map"], a["dates"]); cur = t.money("amount"); r = Result("M06", "Sales Velocity Engine", today, files)
     hard = dimband("Pipeline and Forecast Reliability") == "red"
     if hard: r.read("M01", "Pipeline and Forecast Reliability is red, so the first stage limit is 10 days, not 14, and the hygiene alert is tighter.")
     lim1, lim2 = (10 if hard else 14), 21
     disc = [norm(x) for x in (a.get("early") or "").split(",") if x.strip()]; prop = [norm(x) for x in (a.get("proposal") or "").split(",") if x.strip()]
-    known = {norm(d["stage"]) for d in t.rows}
-    for x in disc + prop:
+    known = {norm(d["stage"]) for d in t.rows}; saidwon, saidlost = ([norm(x) for x in (a.get(k) or "").split(",") if x.strip()] for k in ("won", "lost"))
+    for x in disc + prop + saidwon + saidlost:
         if x not in known: raise Err("no stage called '%s'. Stages in the file: %s" % (x, ", ".join(sorted({d["stage"] for d in t.rows}))))
     def group(s):
         n = norm(s)
         if n in disc: return 1
         if n in prop: return 2
-        if disc or prop: return 0
-        if re.search(r"propos|quote|negotiat|contract|decision|commit|verbal", n): return 2
-        if re.search(r"discover|qualif|appoint|demo|meeting|needs|lead|prospect|intro|present", n): return 1
+        if re.search(r"\bclosed\b|^(no|not|did not|never)\b|\b(ended|archived|finished|complete[d]? job|job complete[d]?)\b", n): return 0   # may be over, so ask
+        if re.search(r"proposals?\b|quote|negotiat|estimate|\bbids?\b|contract|decision|commit|verbal|pricing (review|presented|sent|discuss\w*|approval|meeting)|price (given|sent)", n): return 2
+        if re.search(r"discover|qualif|appoint|demo\b|meeting|needs|\bleads?\b|prospect|intro|presentation|inquiry|site visit|walkthrough|assessment|consultation|inspection", n): return 1
         return 0
     def status(d):
         for v in (d.get("status"), d["stage"]):
             n = norm(v)
             if not n: continue
-            if re.search(r"\b(not won|lost|closedlost|dead|abandoned)\b", n): return "lost"
-            if re.search(r"\b(won|closedwon)\b", n): return "won"
+            if n in saidlost: return "lost"
+            if n in saidwon: return "won"
+            if n in disc + prop: return "open"
+            if re.search(r"\b(not won|lost|closedlost|dead|abandoned|declined|disqualified|unqualified|not awarded|not a fit|not moving forward|cancell?ed|rejected|no ?show|no sale|ghosted)\b", n): return "lost"
+            if re.search(r"\b(won|closedwon|sold|contract signed|signed (the )?contract|agreement signed|deposit (received|paid)|(work|purchase) order (received|approved))\b", n) or re.search(r"\bbooking confirmed|confirmed booking|(job|event|project) booked$", n) or n in ("booked", "signed", "accepted"): return "won"
         n = norm(d["stage"]); 
         return "closed" if n == "closed" else "open"
     opens, won, lost, odd, badamt, seen, dup = [], [], [], 0, 0, {}, 0
@@ -54,19 +63,26 @@ def m06(files, a, today):
         {"open": opens, "won": won, "lost": lost}.get(d["_st"], []).append(d); odd += d["_st"] == "closed"
     breaks, clean, checked, stale = [], 0, 0, set(); aged = t.has("days") or t.has("entered")
     if opens and not (t.has("close") or t.has("next") or aged): raise Err("no close date (close), next step (next) or days in stage (days) column was recognised, so no published rule can be checked. Columns not used yet: %s. If one of them fits, add it with --map. Otherwise export at least one and run again." % ("; ".join(t.free) or "none"))
+    if t.has("days"):
+        sd = [(d, stagedays(d["days"])) for d in opens if not blank(d["days"])]
+        if sd and sum(x is not None and x > 3650 for _, x in sd) * 2 > len(sd): raise Err("the numbers in \"%s\" are too large to be days. They may be milliseconds, seconds or minutes. Export the date on which each deal entered its present stage, or the number of days, and run again." % t.head[t.map["days"]])
+        nr = [d for d, x in sd if x is None]
+        if nr: r.limit("Time in stage could not be read for %d open deals (for example \"%s\" in row %d), so their age was not checked." % (len(nr), cell(nr[0]["days"]), nr[0]["_row"]))
     lack = [n for k, n in (("close", "close date"), ("next", "next step")) if not t.has(k)]
-    if opens and lack: r.limit("The file has no %s column. That rule was not checked and no deal was marked for it. Add it to the export, because the pipeline that is left may still be too high." % " and no ".join(lack))
+    if opens and lack: r.limit("No %s column was recognised. That rule was not checked and no deal was marked for it. Add it to the export, because the pipeline that is left may still be too high." % " and no ".join(lack))
     for d in opens:
         why = []; checks = []
         if t.has("close"): checks.append(d["_cl"] is not None); why += [] if checks[-1] else ["no close date"]
         if t.has("next"): checks.append(not blank(d.get("next"))); why += [] if checks[-1] else ["no next step"]
-        g = group(d["stage"]); days = num(d.get("days")) if t.has("days") else ((today - e).days if (e := t.date(d, "entered")) else None)
+        g = group(d["stage"]); days = stagedays(d.get("days")) if t.has("days") else ((today - e).days if (e := t.date(d, "entered")) else None)
         if g and days is not None:
             ok = days <= (lim1 if g == 1 else lim2); checks.append(ok)
             if not ok: why.append("%d days in %s, limit %d" % (days, d["stage"], lim1 if g == 1 else lim2)); stale.add(d["_row"])
         past = d["_cl"] is not None and d["_cl"] < today
         clean += sum(checks); checked += len(checks); d["_why"] = why; d["_past"] = past
         if why or past: breaks.append((d, why + (["close date already passed"] if past else [])))
+    odd_ = sorted({cell(d["stage"]) for d in opens if not group(d["stage"]) and not blank(d["stage"]) and not (t.has("status") and norm(d.get("status")) == "open")})
+    if odd_: t.notes.append("These stages were counted as open deals, because their names do not say otherwise: %s. If one of them means won or lost, or is an early or a proposal stage, say so and run it again." % ", ".join(odd_[:12]))
     raw = sum(d["_amt"] or 0 for d in opens); bad = [d for d in opens if d["_why"]]; good = raw - sum(d["_amt"] or 0 for d in bad)
     if not opens: r.head("No open deals in this file, so there is no pipeline to check.")
     elif not raw: r.head("The pipeline value is unknown: none of the %d open deals has a readable amount. Deals that break a rule: %d." % (len(opens), len(bad)))
@@ -77,7 +93,8 @@ def m06(files, a, today):
         r.rule("Published: hygiene is clean fields over total fields on open deals. Target 90 percent (starting value)."); r.fact("hygiene", round(hy, 1))
         r.evidence("Pipeline Hygiene Enforcement", "Hygiene score %s across %d open deals." % (pct(hy), len(opens)))
         r.table("Deals to fix, largest first", ["Row", "Deal", "Amount", "Stage", "Owner", "What is wrong"], [[d["_row"], d["name"], usd(d["_amt"], cur), d["stage"], d.get("owner", ""), "; ".join(w_)] for d, w_ in sorted(breaks, key=lambda x: -(x[0]["_amt"] or 0))])
-        if breaks: export("deals-that-break-a-rule.csv", ["row", "deal", "amount", "stage", "owner", "problem"], [[d["_row"], d["name"], d["_amt"], d["stage"], d.get("owner", ""), "; ".join(w_)] for d, w_ in breaks]); r.say("Full list: vwcg-os-data/lists/deals-that-break-a-rule.csv")
+        export("deals-that-break-a-rule.csv", ["row", "deal", "amount", "stage", "owner", "problem"], [[d["_row"], d["name"], d["_amt"], d["stage"], d.get("owner", ""), "; ".join(w_)] for d, w_ in breaks])
+        if breaks: r.say("Full list: vwcg-os-data/lists/deals-that-break-a-rule.csv")
         past = [d for d in opens if d["_past"]]
         if past: r.say("Open deals whose close date already passed: %d, worth %s. This is our own check, not one of the four published rules." % (len(past), usd(sum(d["_amt"] or 0 for d in past), cur)))
         by = {}
@@ -114,7 +131,7 @@ def m06(files, a, today):
     un = sorted({d["stage"] for d in opens if not group(d["stage"])}); lim = ["%s %d days" % (cell(x), (10 if hard else 14) if group(x) == 1 else 21) for x in sorted({d["stage"] for d in opens}) if group(x)]
     if lim and aged: r.say("Age limit used for each stage: %s. They can be changed." % "; ".join(lim))
     if opens and not bad and not r.d["next"]: r.next("Add days in stage to the export and run it again." if not aged else "Keep the rule: no open deal without a close date and a next step.", "sales operations", today + dt.timedelta(days=7))
-    if un and aged: r.limit("No age limit was applied to these stages: %s. Say which of them are early stages and which are proposal stages." % ", ".join(un))
+    if un and aged: r.limit("No age limit was applied to these stages: %s. Say which of them are early stages and which are proposal stages." % ", ".join(cell(x) for x in un))
     if badamt: r.limit("Deals with no readable amount, counted as zero: %d. The real total is probably higher." % badamt)
     r.fact("clean_pipeline", good); r.fact("cur", cur)
     r.track("deals", "deals", [(d["name"], {"won": "closed won", "lost": "closed lost", "closed": "closed"}.get(d["_st"], "")) for d in t.rows], [(d["name"], w, d.get("owner"), ["close date" if "close date" in w else "next step" if "next step" in w else "days in stage"]) for d, ws in breaks for w in ws], [n for n, k in (("close date", t.has("close")), ("next step", t.has("next")), ("days in stage", aged)) if k])
@@ -148,11 +165,20 @@ def m02(files, a, today):
                 if sc > best[0]: best = (sc, nm)
             if best[1]: return best[1]
         return None
-    draft = 0; unplaced = []
+    draft = 0; unplaced = []; pl = a.get("places"); byword = 0
+    if pl is not None:
+        ok = {norm(n): n for n, _, _ in AREAS}; pl = {norm(k): v for k, v in pl.items()}
+        for k, v in pl.items():
+            if v and norm(v) not in ok: raise Err("\"%s\" is not one of the 14 process areas: %s" % (v, "; ".join(ok.values())))
+        lack = [d["name"] for d in t.rows if norm(d["name"]) not in pl]
+        if lack: raise Err("the places file has no entry for: %s. Give every title an area, or null when none fits." % "; ".join(cell(x) for x in lack[:20]))
     for d in t.rows:
         w = yes(d.get("written")); w = False if norm(d.get("written")) in ("draft", "in progress", "planned", "to do", "missing", "outdated draft") else w
         if w is False: draft += 1; continue
-        ar = area(d); d["_a"] = ar
+        said = any(norm(d.get("area")) == norm(n) for n, _, _ in AREAS)
+        if pl is not None and not said: ar = pl[norm(d["name"])]; ar = ok[norm(ar)] if ar else None
+        else: ar = area(d); byword += not said
+        d["_a"] = ar
         if ar: got.setdefault(ar, []).append(d)
         else: unplaced.append(d["name"])
         rv = t.date(d, "review") if t.has("review") else None
@@ -172,6 +198,8 @@ def m02(files, a, today):
     elif g: r.say("AI may draft a procedure. The person who does the work must correct and approve it."); r.read("M01", "AI gate is %s." % {"amber": "supervised", "green": "fully open"}[g])
     if dimband("Data Hygiene") == "red": r.say("Data hygiene is red. Write the rules for data entry, checking and ownership in the same sprint."); r.read("M01", "Data Hygiene is red, so data procedures move up.")
     if dimband("Process Clarity") == "red": r.read("M01", "Process Clarity is red, so written procedures are mandatory.")
+    if byword: t.notes.append("%d procedures were sorted into areas by the words in their titles only, which is often wrong. Read the table of areas below, then run it again with the right area for every title." % byword)
+    r.table("Where each procedure was placed", ["Row", "Procedure", "Process area"], [[d["_row"], d["name"], d.get("_a") or "none of the 14"] for d in t.rows if "_a" in d], 60)
     r.fact("coverage", round(cov, 1)); r.fact("missing_areas", missing); r.evidence("SOP Coverage", "%d of 14 core areas written." % len(got))
     r.table("Write these next, in this order", ["Order", "Process area", "Modules that wait on it"], [[i + 1, n, ", ".join("M%02d" % x for x in WAITS[n])] for i, n in enumerate(order)], 14)
     if t.has("review"):
@@ -204,6 +232,7 @@ def m03(files, a, today):
     t = Table(files[0], KPIS, ["metric", "target"], a["map"], a["dates"]); r = Result("M03", "KPI Precision Grid", today, files); mapped = set(t.map.values())
     rc = [i for i, h in enumerate(t.head) if i not in mapped and any(num(d["_raw"][i]) is not None for d in t.rows) and not re.search(r"note|comment|average|avg|total|trend", norm(h))]
     if not rc: raise Err("no columns with readings found. Put each week or month in its own column, oldest first.")
+    t.free = [h for i, h in enumerate(t.head) if h and i not in mapped and i not in rc]   # the readings are read, so they are not "unused"
     od = in_time([t.head[i] for i in rc])
     if od and od != sorted(od): rc = [rc[i] for i in od]; t.notes.append("Reading columns were put in time order, from \"%s\" to \"%s\"." % (t.head[rc[0]], t.head[rc[-1]]))
     elif od is None: t.notes.append("Readings were taken as oldest to newest, from \"%s\" to \"%s\"." % (t.head[rc[0]], t.head[rc[-1]]))
@@ -216,7 +245,7 @@ def m03(files, a, today):
         elif re.match(r"^\s*(>|≥|over|min|above)", d["target"], re.I): hi = True
         if tg is None: tg = num(re.sub(r"^[^\d(\-$€£.]+", "", d["target"]))
         if hi is None:
-            hi = not re.search(r"churn|attrition|cost|days|time|error|defect|complaint|overdue|stockout|turnover|late|debt|scrap|rework|expense|incident|backlog|returns", norm(d["metric"])); nodir += 1; d["_guess"] = True
+            hi = bool(re.search(r"\bon time\b|uptime|real time|savings?\b|backlog (value|orders|sold)|\bdays (without|since|of cash)", norm(d["metric"]))) or not re.search(r"churn|attrition|cost|days|\btime\b|downtime|overtime|error|defect|complaint|overdue|stockout|turnover|late|debt|scrap|rework|expense|incident|backlog|returns", norm(d["metric"])); nodir += 1; d["_guess"] = True
         if tg is None or not v: skipped.append(d["metric"]); continue
         x = v[-1]; w = worse(x, tg, hi); col = band3(w); am, rd = num(d.get("amber")), num(d.get("red"))
         if w is None:
@@ -356,7 +385,7 @@ def m04(files, a, today):
         r.fact("duplicate_pct_" + norm(nm).replace(" ", "_"), round(extra / len(t.rows) * 100, 1))
     r.track("customers", "customers", [(d["name"], "") for d in {d["_n"] or norm(d["name"]): d for _, t_, _, _ in tabs for d in t_.rows}.values()], [(v[0]["name"], "%d likely copies in %s" % (len(v), nm), "", []) for nm, t_, g_, _ in tabs for v in g_])
     r.table("Likely duplicates, check before you merge", ["System", "Names", "Rows", "Why"], rows)
-    if rows: export("duplicate-customers.csv", ["system", "names", "rows", "why"], rows)
+    export("duplicate-customers.csv", ["system", "names", "rows", "why"], rows)
     if len(files) > 1:
         ka = {d["_n"] for d in A.rows if d["_n"]}; kb = {d["_n"] for d in B.rows if d["_n"]}; ea = {d["_e"] for d in A.rows if d["_e"]}; eb = {d["_e"] for d in B.rows if d["_e"]}
         onlya = list({d["_n"]: d for d in A.rows if d["_n"] not in kb and not (d["_e"] and d["_e"] in eb)}.values()); onlyb = list({d["_n"]: d for d in B.rows if d["_n"] not in ka and not (d["_e"] and d["_e"] in ea)}.values())
@@ -380,7 +409,8 @@ def m04(files, a, today):
             if ages: r.say("%s: %s of dated records have not changed in a year." % (nm, pct(sum(x > 365 for x in ages) / len(ages) * 100)))
     r.rule("Published: match on email and company name, and flag a count gap above 1 percent."); r.rule("Starting value: a system with more than 1 percent likely copies counts as untrusted.")
     if tot: r.limit("Two firms with one name can be separate legal companies. Look at each pair before you merge it.")
-    if tot or bad: r.next("Check each likely duplicate, merge the real ones, then load both exports again.", "Integration Steward", today + dt.timedelta(days=14))
+    if tot or bad: r.next("Check each likely duplicate, merge the real ones, then load both exports again." if tot else "Find out why some customers are in one list only, add the ones that belong in both, then load both exports again.", "Integration Steward", today + dt.timedelta(days=14))
+    if len(files) > 1: r.d["columns2"] = B.used()
     if len(files) > 1: A.notes += ["%s: %s" % (na[1], n) for n in B.notes]
     old = load("M04")
     if old:
@@ -476,17 +506,17 @@ def bucket(h):
     m = re.match(r"^(\d) months?$", s)
     if m: return min(91, int(m[1]) * 30 + 1)
     if s == "older": return 91
-    m = re.match(r"^(\d+) ?(?:-|\u2013|to) ?(\d+)( days?( overdue| past due| late)?)?$", s)
-    if m: return max(1, int(m[1]))
+    m = re.match(r"^(\d{1,3}) ?(?:-|\u2013|to) ?(\d{1,3})( days?( overdue| past due| late)?)?$", s)
+    if m: return max(1, int(m[1])) if int(m[1]) < int(m[2]) else None
     m = re.match(r"^(?:over|>|older than|more than) ?(\d+)( days?)?$|^(\d+) ?(?:\+|and over|and above|or more|plus)( days?)?$|^(\d+) days? (?:and over|or more|plus)$|^(\d+)\+? ?days?\+$", s)
     if m: x = int(next(g for g in m.groups() if g and g.strip().isdigit())); return x + 1 if x % 30 == 0 else x
     return None
 def is_owed(t):
-    return sum(bucket(h) is not None for h in t.head) >= 3 or ((t.has("open") or t.has("amount")) and (t.has("due") or (t.has("days") and t.has("inv"))) and t.has("name"))
+    return sum(bucket(h) is not None for h in t.head) >= 3 or ((t.has("open") or t.has("amount")) and (t.has("due") or (t.has("days") and t.has("inv"))) and (t.has("name") or t.grouped))
 def owed(files, a, today):
     t = Table(files[0], OW, [], a["map"], a["dates"]); r = Result("M05", "Money owed to you", today, files); r.d["slot"] = "OWED"
     if not is_owed(t): raise Err("this is not a list of unpaid invoices. It needs a customer, the open amount and a due date, or an aging report with columns such as Current, 1-30, 31-60. Columns in the file: %s. If one fits, add it with --map. Fields: name, open, amount, paid, due, days, status." % ("; ".join(h for h in t.head if h) or "none"))
-    bk = [(i, b) for i, h in enumerate(t.head) if (b := bucket(h)) is not None]; aging = len(bk) >= 3; C = {}; nodate = []; skip = 0; dis = []; nc = t.map.get("name", 0); names = {norm(d["_raw"][nc]) for d in t.rows}
+    bk = [(i, b) for i, h in enumerate(t.head) if (b := bucket(h)) is not None]; aging = len(bk) >= 3; C = {}; nodate = []; skip = 0; dis = []; nc = t.map.get("name", 0); grouped = not t.has("name") and t.grouped and not aging; names = {norm(d["_raw"][nc]) for d in t.rows}
     if aging:
         t.map = {k: v for k, v in t.map.items() if k in ("name", "owner")}
         cur = {c for d in t.rows for i, _ in bk for c in re.findall(r"[$\u20ac\u00a3\u00a5\u20b9]", d["_raw"][i])}
@@ -501,7 +531,7 @@ def owed(files, a, today):
         if late is None: c["unknown"] += x; return c
         c["b"][0 if late <= 0 else 1 if late <= 30 else 2 if late <= 60 else 3 if late <= 90 else 4] += x; c["w"] += x * max(0, late); c["old"] = max(c["old"], late); return c
     for d in t.rows:
-        nm = d["_raw"][nc] if nc < len(d["_raw"]) else ""
+        nm = (d["_group"] or "") if grouped else d["_raw"][nc] if nc < len(d["_raw"]) else ""
         if blank(nm): skip += 1; continue
         if aging:
             m = re.match(r"^\s*total (?:for )?(.+)$", nm, re.I)
@@ -533,12 +563,12 @@ def owed(files, a, today):
     r.table("Invoices in dispute", ["Row", "Client", "Open", "What the file says"], dis, 15)
     if cred: r.say("Unused credits: %s. They were not taken off the totals above. Clear them before you call, so that you ask for the right amount." % usd(cred, cur))
     slow = [c for c in L if c["slow"]]
-    if slow: r.say("Slow payers, with more than a quarter of what they owe over 60 days late: %s. Do not sell them more on credit until they have paid." % ", ".join(c["name"] for c in slow[:10]))
+    if slow: r.say("Slow payers, with more than a quarter of what they owe over 60 days late: %s. Do not sell them more on credit until they have paid." % ", ".join(c["name"] for c in slow[:10]) + (" and %d more" % (len(slow) - 10) if len(slow) > 10 else ""))
     ex = {company(x) or norm(x): x for x in fact("M05", "expansion", [])}; hit = [c for c in slow if ks[id(c)] in ex]
     if hit: r.say("Marked as ready for an expansion talk in the client check, and paying late: %s. Collect first, then run the client check again." % ", ".join(c["name"] for c in hit))
     top = company(fact("M05", "top_client") or "")
     if top and top in C and C[top]["slow"]: r.say("%s is also your largest client. Losing it and not being paid by it are one risk, not two." % C[top]["name"])
-    if nodate: r.limit("No due date on %d open invoices worth %s (%s), so nobody can say whether they are late." % (len(nodate), usd(sum(num(d.get("open")) or num(d.get("amount")) or 0 for d in nodate), cur), ", ".join(dict.fromkeys(cell(d["_raw"][nc]) for d in nodate[:6]))))
+    if nodate: r.limit("No due date on %d open invoices worth %s (%s), so nobody can say whether they are late." % (len(nodate), usd(sum(num(d.get("open")) or num(d.get("amount")) or 0 for d in nodate), cur), ", ".join(dict.fromkeys(cell(d["_group"] if grouped else d["_raw"][nc]) for d in nodate[:6]))))
     if skip: r.limit("Rows left out because they are paid, void, zero or have no client: %d." % skip)
     if aging and any(b == 1 and re.match(r"^\s*0", t.head[i]) for i, b in bk): r.limit("The first aging column starts at day 0, so it holds money that is not late yet. It was counted as past due.")
     r.limit(("An aging report counts from the due date or from the invoice date, depending on a setting. " if aging else "") + "The file cannot tell why somebody has not paid, or whether a payment arrived after the export.")
@@ -720,7 +750,7 @@ def m10(files, a, today):
             w = worse(au / tu * 100, a.get("goal") or 80); b = band3(w); age = (today - g).days
             if age > 30 and b == "red": red.append([d["_row"], d["name"], pct(au / tu * 100), "%d days" % age]); r.signal("Adoption metrics signal", "red", cell(d["name"]))
             elif age >= 0 and b != "green": r.say("%s: %s of target users after %d days." % (cell(d["name"]), pct(au / tu * 100), age))
-    if not plan and not red and not spans: raise Err("no change in the file is large enough to plan, or none has a readable date") if not small else Err("every change affects 10 people or fewer and no customers, so no formal plan is needed")
+    if not plan and not red and not spans: raise Err("no change in the file is large enough to plan, or none has a readable date") if not small else Err("every change affects 10 people or fewer and no customers, so no formal plan is needed. Columns read: %s If a column about customers was not used, name it with --map." % t.used())
     clash = []
     for i, (s1, e1, d1) in enumerate(spans):
         for s2, e2, d2 in spans[i + 1:]:
@@ -783,7 +813,7 @@ def m11(files, a, today):
             for d in t.rows:
                 x = t.date(d, "open")
                 if not x or t.date(d, "fill"): continue
-                age = (today - x).days; due = max(today, x + dt.timedelta(days=round(av))) if av is not None else None; need = t.date(d, "need"); k = (due - need).days if due and need else None; op.append([d["role"], d.get("team", ""), age, due.isoformat() if due else "unknown"])
+                age = (today - x).days; due = max(today, x + dt.timedelta(days=round(av))) if av is not None else None; need = t.date(d, "need"); k = (due - need).days if due and need else None; past = av is not None and age > av; op.append([d["role"], d.get("team", ""), age, "past the usual %d days, so ask" % round(av) if past else due.isoformat() if due else "unknown"])
                 if k and k > 0: slip.append((k, d, due))
             slip.sort(key=lambda x: -x[0]); r.fact("open_roles", len(op)); r.fact("late_projects", [[d.get("proj"), k, d["role"]] for k, d, _ in slip if not blank(d.get("proj"))])
             if av is None: r.limit("No filled roles with dates, so time to fill is unknown and nothing can be forecast.")
@@ -791,7 +821,7 @@ def m11(files, a, today):
                 r.fact("time_to_fill", av); r.say("Half of your roles take longer than %d days to fill." % round(av))
                 if len(T) < 5: r.limit("Time to fill rests on %d filled roles only." % len(T))
             r.track("roles", "open roles", [(d["role"], "filled" if t.date(d, "fill") else "") for d in t.rows], [(d["role"], "will be about %d days late" % k, "", []) for k, d, _ in slip])
-            head.append("%s waits on a %s you will not have until about %s, %d days late." % (cell(slip[0][1].get("proj")) if not blank(slip[0][1].get("proj")) else "The team", cell(slip[0][1]["role"]), slip[0][2].isoformat(), slip[0][0]) if slip else "Open roles: %d. None is forecast to miss its date." % len(op))
+            head.append("%s waits on a %s you will not have until about %s, %d days late." % (cell(slip[0][1].get("proj")) if not blank(slip[0][1].get("proj")) else "The team", cell(slip[0][1]["role"]), slip[0][2].isoformat(), slip[0][0]) if slip else ("Open roles: %d. None is forecast to miss its date." if av is not None else "Open roles: %d. Nothing can be forecast, because no filled role in the file has both dates.") % len(op) + (" %d of them %s already been open longer than usual, so ask for a real date." % (len(L_), "has" if len(L_) == 1 else "have") if (L_ := [x for x in op if x[3].startswith("past")]) else ""))
             r.table("Projects that will slip because of hiring", ["Role", "Project", "Needed by", "Likely filled", "Days late"], [[d["role"], d.get("proj", ""), t.date(d, "need").isoformat(), due.isoformat(), k] for k, d, due in slip]); r.table("Open roles", ["Role", "Team", "Days open", "Likely filled"], op, 20)
             if slip and not r.d["next"]: r.next("Move the date of the project or bring in cover for the %s role." % cell(slip[0][1]["role"]), "hiring manager", today + dt.timedelta(days=7))
     r.head(" ".join(head)); r.rule("Published: 80 percent response floor, team leads review within 48 hours, time to fill moves project dates."); r.rule("Our own limit: groups under five answers are hidden, and no person is ever scored."); r.limit("Scores show how people answered, not why."); r.rule("If you track representation or pay equity, use it to look for problems and get employment counsel before tying it to anyone's job or pay.")
@@ -847,7 +877,7 @@ def m12(files, a, today):
             if un: r.say("AI uses in the Module 7 register with no data recorded here: %s." % ", ".join(cell(x) for x in un[:12]))
         if unk: r.limit("Not recognised and set to Internal until someone checks: %s." % "; ".join(cell(x) for x in unk[:8]))
         if stopai: r.next("Pause \"%s\" until the data owner has assessed it." % cell(stopai[0][1]), "security lead", today, stopai[0][2])
-        elif nopia: r.next("Do the privacy review for %s first." % cell(nopia[0][1]), "security lead", today + dt.timedelta(days=14))
+        elif nopia: r.next("Do the privacy review for %s first." % cell(nopia[0][1] if not blank(nopia[0][1]) else nopia[0][2] or "row %d" % nopia[0][0]), "security lead", today + dt.timedelta(days=14))
     team = a.get("team") or {}
     need = ["incident lead", "backup lead", "system owner", "legal contact", "insurer contact", "communications"]; miss = [x for x in need if not team.get(x)]
     if team or a.get("incident"):
@@ -858,3 +888,31 @@ def m12(files, a, today):
     if not head: head.append("Incident sheet ready.")
     r.head(" ".join(head)); r.rule("Published: four tiers with handling rules, a privacy review before go-live, a first hour of triage and a first day of response."); r.limit("Tiers were judged from the names of the data sets, not from the data. A person must confirm them."); r.limit("This is not legal or security advice. Counsel decides what the law requires after an incident.")
     return r, note
+
+# ---------------------------------------------------------------- more headings
+ALSO = {   # headings that count only when the whole heading matches
+    "DEALS": {"name": ["account deal", "deal title", "pipeline deal", "project name", "sales opportunity"], "amount": ["contract value", "estimated revenue", "opportunity value", "potential revenue", "sales amount", "total deal size"], "stage": ["current stage", "funnel stage", "opportunity stage", "sales stage"], "created": ["added date", "deal created", "entry date", "opened date", "opportunity created", "record created"], "close": ["anticipated close", "estimated close date", "expected closing", "forecast close date", "projected close", "target close date"], "next": ["action required", "follow up action", "next touchpoint", "planned action", "sales next step", "upcoming activity"], "days": ["current stage days", "days at stage", "days since stage change", "stage age", "stage aging"], "owner": ["responsible rep"], "lost": ["deal loss reason", "non win reason", "opportunity loss reason", "why lost"]},
+    "CL": {"name": ["account name", "business name"], "rev": ["12 month sales", "ltm revenue", "past year revenue", "revenue ttm"], "u1": ["baseline orders", "earlier usage", "last period orders", "orders previous period", "previous period usage", "prior orders"], "u2": ["current orders", "latest usage", "orders current period", "orders to date", "recent orders", "this period usage"], "out": ["account health", "customer health", "health", "health indicator", "rag status", "risk rating", "traffic light"], "nps": ["customer nps", "net promoter", "net promoter score", "nps rating", "nps score", "promoter score", "survey nps"], "late": ["accounts receivable days late", "invoice days overdue", "late payment days", "overdue days", "payment days late", "payment delay"], "status": ["account status", "customer status", "engagement status", "lifecycle stage", "relationship status", "service status"], "owner": ["client manager", "customer success manager", "relationship manager"]},
+    "OW": {"name": ["account name", "customer account", "customer client"], "inv": ["bill number", "invoice reference", "reference number"], "due": ["date due", "due by", "due on", "invoice due date", "payment due date", "terms due date"], "open": ["current balance", "outstanding balance", "receivable balance", "remaining balance", "unpaid amount"], "status": ["account status", "collection status", "invoice state", "payment state", "payment status", "receivables status"], "owner": ["client manager", "collections owner", "relationship manager", "responsible rep"]},
+    "CUST": {"name": ["business", "business name", "customer company", "organization name"], "email": ["business email", "customer email", "e mail address", "email 1"]},
+    "KPIS": {"metric": ["measure name", "metric name", "performance measure", "scorecard item"], "owner": ["kpi owner", "metric lead", "point person", "responsible", "responsible manager"], "target": ["benchmark", "desired level", "goal value", "plan value", "target value", "threshold"], "better": ["better when", "desired trend", "goal direction", "good as", "optimization direction", "performance direction", "preferred trend"]},
+    "SOPS": {"name": ["procedure name", "procedure title", "process name", "process procedure", "sop title", "task name", "work instruction"], "owner": ["accountable owner", "department owner", "procedure owner", "sop owner"], "review": ["date last reviewed", "most recent review", "procedure review date", "review completed date", "reviewed on", "sop review date"], "people": ["authorized users", "capable staff count", "coverage count", "cross trained staff", "number qualified", "people who can perform", "performers count", "qualified staff count"], "written": ["document status", "documentation status", "draft final", "procedure stage", "procedure status", "sop status", "written or draft", "written status"]},
+    "AIF": {"name": ["ai application", "application", "model or tool", "platform", "product", "service name", "tool name"], "task": ["business task", "intended use", "primary function", "task supported", "use case", "work performed"], "account": ["account classification", "account ownership", "account scope", "personal or business"], "connects": ["business systems connected", "integrated with internal systems"], "auto": ["recurring execution", "runs automatically", "scheduled automation", "scheduled without user"], "review": ["human oversight", "output reviewed", "person validates output", "quality check by person", "review before use", "reviewer required"], "restricted": ["accesses restricted information", "confidential data", "high sensitivity data", "regulated data exposure", "restricted data access", "restricted data involved", "sensitive business data"], "personal": ["customer data included", "employee data involved", "handles personal data", "personal data access", "personal information exposure", "personally identifiable data", "pii involved", "processes personal information"], "live": ["active in business", "currently active", "go live status", "operational"], "bowner": ["accountable business lead", "business responsible", "business sponsor", "department owner", "functional owner", "owning department", "process owner"], "mowner": ["application owner", "engineering owner", "it owner", "platform administrator", "system administrator", "technical contact", "technology lead"], "inc": ["30 day incident count", "incidents past month", "issues in last 30 days", "monthly incident total", "number of incidents 30d", "recent incidents", "security events 30 days"]},
+    "PROJ": {"name": ["initiative name", "job name", "project description", "project reference", "project title", "workstream name"], "budget": ["approved project budget", "authorized budget", "budget approved", "budget baseline", "original approved budget", "sanctioned budget", "total approved funding"], "spent": ["actual cost to date", "actuals to date", "cost to date", "costs incurred", "cumulative spend", "total spent"], "plan": ["baseline spend to date", "budgeted spend to date", "expected spend to date", "planned cost to date", "planned cumulative cost", "planned spend to date", "spend plan to date"], "c1": ["last checkpoint colour", "last rag rating", "previous health color", "previous rag", "previous traffic light", "prior checkpoint color", "prior rag status", "prior review colour"], "c2": ["current checkpoint colour", "current health color", "current rag", "current traffic light", "latest checkpoint color", "latest rag rating", "latest rag status", "most recent review color"], "rel": ["funds released"], "state": ["current status", "delivery status", "lifecycle status", "overall status", "progress status", "project phase", "project status", "work status"], "owner": ["accountable lead", "delivery lead", "lead contact", "lead owner", "project manager", "project owner"]},
+    "EARN": {"line": ["add back", "adjustment", "adjustment description", "adjustment item", "earnings adjustment", "expense add back", "line item", "normalization item"], "amount": ["add back amount", "adjustment amount", "adjustment value", "dollar amount", "earnings adjustment amount", "expense amount", "normalized amount"], "type": ["add back type", "adjustment category", "adjustment type", "classification", "expense type", "normalization category", "reported one time owner", "treatment"]},
+    "CH": {"name": ["change name", "change title", "initiative", "planned change", "project name", "release name", "workstream"], "people": ["affected staff", "affected users", "audience affected", "employee impact", "impacted employees", "impacted people", "users impacted"], "groups": ["affected teams", "business units", "departments", "groups involved", "impacted departments", "relevant teams", "team owners"], "live": ["deployment date", "effective date", "implementation date", "planned live date", "release date", "target date"], "cust": ["client visible", "customer communication needed", "customer impact", "customer touchpoint", "customer visible", "external audience", "external change"], "active": ["actual users", "adoption count", "current users", "live users", "people using it", "usage confirmed", "users in practice"], "owner": ["business owner", "change lead", "change manager", "implementation lead", "point of contact", "project lead"]},
+    "PU": {"team": ["business unit", "division", "team name", "workgroup"], "asked": ["invitations sent", "invited count", "invited participants", "invitees", "number invited", "people invited", "survey invites", "total invited"], "ans": ["completed surveys", "number responded", "participants responded", "people who answered", "respondents", "response count", "responses received", "total responses"], "prev": ["baseline score", "last survey score", "previous survey score", "prior period score", "score last time"], "now": ["current survey score", "latest score", "new score", "present score", "score this time", "this period score"]},
+    "RO": {"role": ["job role", "job title", "opening", "position title", "requisition title", "role name", "vacancy"], "team": ["business unit", "department name", "division", "functional area", "hiring team", "owning team", "team name"], "open": ["date created", "hiring start date", "opening date", "posted date", "request date", "requisition opened"], "fill": ["closed date", "fill date", "filled on", "hire date", "offer accepted date", "placement date", "position filled"], "need": ["desired start date", "hire by date", "need by date", "needed date", "target start date"], "proj": ["client project", "initiative", "program", "project name", "workstream"]},
+    "DA": {"name": ["data category", "data description", "dataset name", "file or database", "information type", "record type"], "system": ["application", "database", "platform", "repository", "storage location", "system of record"], "personal": ["personal data about"], "tier": ["confidentiality", "data classification", "information class", "privacy class", "risk level", "security level", "sensitivity"], "pia": ["approval status", "dpia completed", "privacy assessment", "privacy check", "review status", "reviewed"], "ai": ["ai system", "ai vendor", "algorithm", "ml use case", "model or application"]},
+    "RK": {"risk": ["hazard", "risk description", "risk event", "risk name", "risk statement"], "like": ["chance of occurrence", "likelihood rating", "likelihood score", "occurrence rating", "probability rating", "probability score"], "imp": ["business impact", "consequence", "impact rating", "impact score", "loss magnitude", "severity", "severity rating"], "owner": ["accountable owner", "action owner", "responsible owner", "risk manager", "risk owner"], "due": ["action due date", "completion date", "mitigation due", "resolution date", "risk due date", "target completion date", "target date"]},
+    "TOOLSF": {"name": ["platform", "product", "system name", "technology", "tool name"], "owner": ["business owner", "custodian", "department owner"], "api": ["api connection", "api enabled", "api integration", "api used"], "objects": ["business data", "content stored", "data categories", "data stored", "data types", "information held", "records managed", "sensitive data"], "refresh": ["data refresh", "refresh frequency", "refresh interval", "update frequency", "update schedule"], "cost": ["monthly charge", "monthly fee", "monthly price", "monthly spend", "recurring monthly cost", "subscription per month"], "use": ["business purpose", "use case", "what it supports"]}}
+for _n, _d in ALSO.items():
+    for _k, _v in _d.items(): globals()[_n][_k] += ["=" + _x for _x in _v]
+def _t(**k): return {f: t for t, fs in k.items() for f in fs.split()}
+for _f, _d in ((DEALS, _t(n="amount days", d="created close closed entered", t="name stage", w="status")), (SOPS, _t(d="review", n="people", t="name area owner code", w="written")), (KPIS, _t(t="metric owner", n="target amber red")), (CUST, _t(t="name", d="updated")), (TOOLSF, _t(t="name owner", n="cost")),
+    (CL, _t(t="name owner", n="rev u1 u2 u0 nps late", s="sat", c="out", d="start first renew", w="status")), (OW, _t(t="name", n="open amount paid days", d="due date", w="status")), (EARN, _t(t="line type", n="amount")), (AIF, _t(t="name", y="connects auto review personal restricted", n="roi ready sens err effort base acc inc")),
+    (PROJ, _t(t="name owner", n="budget spent plan tier", c="c1 c2", y="rel rev ai", w="state")), (CH, _t(t="name owner groups", n="people target active", d="live", y="cust")), (PU, _t(t="team", n="asked ans now prev left")), (RO, _t(t="role team", d="open fill need")), (DA, _t(x="name", t="system", k="tier", y="personal pia")), (RK, _t(t="risk owner", d="due"))): TYPES[id(_f)] = _d
+for _f, _d in ((DEALS, {"close": "the expected close date", "next": "the next step"}), (CL, {"u2": "usage or orders now", "u1": "usage or orders before", "out": "an outcome or health colour", "late": "days late in paying", "nps": "an NPS or satisfaction score"}), (OW, {"due": "the due date"}),
+    (SOPS, {"review": "the last review date", "people": "how many people can do it", "written": "written or draft"}), (AIF, {"account": "personal or company account", "connects": "connected to company systems", "review": "a person reviews the output", "personal": "personal data", "restricted": "restricted data"}),
+    (PROJ, {"spent": "spent so far", "plan": "planned spend to date", "c1": "the previous checkpoint colour", "c2": "the latest checkpoint colour", "rel": "money already released"}), (CH, {"people": "people affected", "live": "the go-live date", "cust": "customers affected", "active": "people really using it"}), (PU, {"prev": "the earlier score", "now": "the present score"}),
+    (RO, {"need": "the date needed", "proj": "the project that waits"}), (DA, {"personal": "personal data yes or no", "tier": "the classification", "pia": "privacy review done", "ai": "which AI uses it"}), (RK, {"due": "the due date"})): WANT[id(_f)] = _d

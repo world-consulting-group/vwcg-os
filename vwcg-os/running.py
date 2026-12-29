@@ -220,7 +220,7 @@ def quarter(start):
 def render(d, mods, notes=(), used=""):
     L = ["# %s: %s" % (mods[d["module"]]["name"], ""), "", "**%s**" % d["headline"], ""]; L[0] = "# Module %d, %s%s" % (int(d["module"][1:]), mods[d["module"]]["name"], ": money owed to you" if d.get("slot") == "OWED" else "")
     ch = changes(d.get("slot") or d["module"], None); notes = list(notes)
-    amb = [x for x in notes if "could be read two ways" in x or x.startswith("More than one column fits") or "text that is not data" in x]; notes = [x for x in notes if x not in amb]
+    amb = [x for x in notes if "could be read two ways" in x or x.startswith(("More than one column fits", "Columns left unread", "These stages were counted as open", "The file says it is from")) or "text that is not data" in x]; notes = [x for x in notes if x not in amb]
     if ch: amb += ch["warn"]
     if amb: L += ["**Check this first.** " + " ".join(dict.fromkeys(amb)), ""]
     if ch and any(ch[k] for k in ("open", "cleared", "new", "gone", "unsure")):

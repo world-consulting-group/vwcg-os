@@ -53,7 +53,7 @@ class T(unittest.TestCase):
     def test_review_round2(s):
         from importlib import import_module; sys.path.insert(0,R); n=import_module('toolkit').num
         s.assertEqual([n(x) for x in ('($1,000)','$(1,000)','USD (1,000)','(5)%','1,000')],[-1000,-1000,-1000,-5,1000])
-        p=os.path.join(s.d,'d.csv'); w(p,[['Deal','Amount','Stage','Next step'],['A','500','Proposal','call'],['B','100','Proposal','']]); o=s.go('M06',[p]); s.assertIn('$500 is left',o); s.assertIn('no close date column',o)
+        p=os.path.join(s.d,'d.csv'); w(p,[['Deal','Amount','Stage','Next step'],['A','500','Proposal','call'],['B','100','Proposal','']]); o=s.go('M06',[p]); s.assertIn('$500 is left',o); s.assertIn('No close date column',o)
         w(p,[['Deal','Amount','Stage'],['A','500','Proposal']]); s.assertEqual(sh(s.d,'run','M06',p)[0],2)
         w(p,[['Client','Revenue','Satisfaction','Usage before','Usage now']]+[['C%d'%i,'100','4','10','10'] for i in range(12)]+[['X','100','50','10','10']]); s.assertIn('does not fit that scale',s.go('M05',[p]))
         w(p,[['Line','Amount','Type'],['EBITDA','100','reported'],['Rent','50','normalised'],['Fee','5','']]); o=s.go('M09',[p]); s.assertIn('Rent, $50',o); s.assertIn('Fee, $5',o)

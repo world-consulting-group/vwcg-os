@@ -37,6 +37,9 @@ This is real output from the invented company, shortened.
 
 Run the next month's file and it tells you what was fixed. A deal that is missing from the new file is not counted as fixed.
 
+## It reads files as they come
+Do not clean anything first. Title lines, total rows, customer groups, odd headings and notes at the bottom are expected. Every result lists the columns it used and the ones it did not. If your stages have their own names, say what they mean and run it again. A file it cannot read safely is refused, with the way to fix it. [Export guides for HubSpot, Salesforce, Pipedrive, QuickBooks and Xero](docs/Export-Guides.md) are in the [guides](docs/README.md).
+
 ## What it is
 A skill for Claude and other AI assistants that can run Python. Thirteen modules, one company folder. You give it files you already have. Scripts do the arithmetic, not the AI. Every result shows the rows behind it, the rule that fired, one next move with an owner and a date, and what it could not tell.
 
