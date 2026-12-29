@@ -99,6 +99,48 @@ class T(unittest.TestCase):
         s.go('M06',[os.path.join(F,'pipeline.csv')])
         for day,mon in (('2026-12-29','2027-01-04'),('2027-01-03','2027-01-04'),('2027-01-04','2027-01-04')):
             c,o,e=sh(s.d,'week',today=day); s.assertEqual(c,0,e); s.assertIn('Monday agenda, '+mon,o)
+    D=['Deal','Amount','Stage','Close Date','Next step','Days in stage','Owner']
+    def two(s,a,b,first='2026-11-24'):
+        p=os.path.join(s.d,'deals.csv'); w(p,[s.D]+a if a[0]!=s.D else a); c,o,e=sh(s.d,'run','M06',p,today=first); s.assertEqual(c,0,e); w(p,[s.D]+b if len(b[0])==7 else b); o=s.go('M06',[p]); c,q,e=sh(s.d,'since'); s.assertEqual(c,0,e); return o,q
+    def test_owed_aging_report(s):
+        p=os.path.join(s.d,'a.csv'); w(p,[['Example LLC'],['A/R Aging Summary Report'],['As of December 29, 2026'],[],['','Current','1 - 30','31 - 60','61 - 90','91 and over','Total'],['Harbor Foods','6,000.00','','9,000.00','15,000.00','30,000.00','60,000.00'],['Kite Co','10,000.00','4,000.00','','','','14,000.00'],['Lark Inc','22,000.00','','','','','22,000.00'],['Total for Lark Inc','22,000.00','','','','','22,000.00'],['TOTAL','38,000.00','4,000.00','9,000.00','15,000.00','30,000.00','96,000.00']])
+        s.assertIn('best: run OWED',sh(s.d,'look',p)[1])
+        for m in ('OWED','M05','UNPAID'):
+            o=s.go(m,[p]); s.assertIn('owe you $96,000. $58,000 of it is past due, and $30,000 is more than 90',o); s.assertIn('Call Harbor Foods',o)
+        w(p,[['Contact','Current','< 1 Month','1 Month','2 Months','3 Months','Older','Total'],['A','100','10','20','30','40','50','250']]); o=s.go('OWED',[p]); s.assertIn('owe you $250. $150 of it is past due, and $90 is more',o)
+        w(p,[['Contact','Current','< 1 Month','1 Month','2 Months','3 Months','Older','Total'],['A','100','0','0','0','0','0','100']]); o=s.go('OWED',[p]); s.assertIn('nobody to chase',o); s.assertIn('None needed',o)
+        w(p,[['Customer','Current','1-30','31-60','61-90','90+'],['A','$1','','','','$5'],['B','€1','','','','']]); c,o,e=sh(s.d,'run','OWED',p); s.assertEqual(c,2); s.assertIn('mix currencies',e)
+    def test_owed_invoices(s):
+        p=os.path.join(s.d,'i.csv'); w(p,[['Invoice','Customer','Invoice date','Due date','Balance due','Status','Notes'],['1','Orion Ltd','2026-08-15','2026-09-15','12000','Overdue','Customer disputes the quantity'],['2','Pell Inc','2026-09-20','2026-10-20','8000','Overdue',''],['C','Pell Inc','2026-11-01','','-3000','Credit',''],['3','Quill Co','2026-12-15','2027-01-15','5000','Sent',''],['4','Rook LLC','2026-10-01','','2000','Unpaid',''],['5','Orion Ltd','2026-06-01','2026-07-01','7000','Paid',''],['6','Pell Inc','2026-06-01','2026-07-01','9000','Void','']])
+        o=s.go('OWED',[p]); s.assertIn('owe you $27,000. $20,000 of it is past due, and $12,000',o); s.assertIn('Settle the dispute with Orion',o); s.assertIn('Rook LLC',o); s.assertNotIn('Quill',o); s.assertIn('Unused credits: $3,000',o)
+        w(p,[['Customer','Invoice total','Amount paid','Due date'],['A','100','40','2026-12-01']]); s.assertIn('$60 of it is past due',s.go('OWED',[p]))
+        w(p,[['Client','Revenue'],['A','5']]); s.assertEqual(sh(s.d,'run','OWED',p)[0],2)
+    def test_late_payer_is_not_offered_more(s):
+        c=os.path.join(s.d,'c.csv'); u=os.path.join(s.d,'u.csv'); w(c,[['Client','Revenue','Usage before','Usage now','Usage earlier','Outcome','NPS'],['Nova','100000','100','130','90','green','80'],['Lumen','90000','100','120','95','green','70'],['Big A','300000','100','100','100','amber','20'],['Big B','310000','100','100','100','amber','20']]); w(u,[['Customer','Invoice','Due date','Open balance'],['Nova Inc','1','2026-09-20','30000'],['Nova Inc','2','2026-12-10','10000'],['Lumen','3','2027-01-20','5000']])
+        o=s.go('M05',[c]); s.assertIn('| Nova |',o); o=s.go('OWED',[u]); s.assertIn('paying late: Nova',o); o=s.go('M05',[c]); s.assertIn('Nova has the signs',o); s.assertNotIn('| Nova |',o); s.assertIn('| Lumen |',o)
+    def test_runway_with_late_money(s):
+        u=os.path.join(s.d,'u.csv'); w(u,[['Customer','Invoice','Due date','Open balance'],['Tern','1','2026-09-01','20000'],['Wren','2','2026-11-20','30000'],['Wren','3','2027-01-15','12000']]); s.go('OWED',[u]); f=os.path.join(F,'projects.csv'); o=s.go('M08',[f],'--cash','120000','--income','80000','--costs','100000')
+        for x in ('Cash as it stands: 6.0 months','7.5 months','8.5 months','count it twice'): s.assertIn(x,o)
+        s.assertIn('more than 90 days late ever be paid',s.go('M09',[]))
+    def test_since(s):
+        s.assertEqual(sh(s.d,'since')[0],2)
+        o,q=s.two([['Alpha','30000','Discovery','2027-01-20','call','25','Ann'],['Beta','20000','Proposal','','send','5','Bob'],['Gamma','15000','Discovery','2027-01-10','','8','Bob'],['Delta','25000','Discovery','2027-01-15','demo','30','Raj'],['Fine','40000','Proposal','2027-01-25','call','6','Ann']],[['Alpha','30000','Discovery','2027-01-20','call','60','Ann'],['Beta','20000','Proposal','2027-01-22','send','12','Bob'],['Gamma','15000','Closed Lost','2026-12-10','','',''],['Fine','40000','Proposal','2027-01-25','call','16','Ann'],['Echo','10000','Discovery','','','3','Raj']])
+        for x in ('Of the 4 problems found then: 1 fixed; 1 still open; 1 off the list because the deal was lost, not fixed; 1 no longer in the file, so nobody knows. New: 1','was due 2026-12-01, 28 days late','| Gamma | no next step | closed lost |','not the same as fixed'): s.assertIn(x,q)
+        s.assertIn('Still open: Alpha, 60 days in Discovery, limit 14, Ann, open 35 days, was due 2026-12-01, 28 days late',o); s.assertIn('the deal was lost, which is not a fix: Gamma',o); s.assertIn('- Fixed: Beta\n',o); s.assertIn('Ask why: Delta (Raj)',o); s.assertEqual(sh(s.d,'since',os.path.join(s.d,'deals.csv'))[1].count('28 days late'),1); s.assertIn('Promised before and still open',sh(s.d,'week')[1]); s.assertEqual(sh(s.d,'since','--start','2026-10-01')[0],2)
+    def test_since_does_not_flatter(s):
+        a=[['Deal %d'%i,str(1000*i),'Discovery','2027-01-20','call' if i>6 else '','5','Ann'] for i in range(1,13)]; o,q=s.two(a,[a[6],a[7],a[0]]); s.assertIn('partial export',q); s.assertNotIn(' fixed;',q); s.assertIn('5 no longer in the file',q); s.assertIn('not comparable',q); s.assertNotIn('| better |',q)
+    def test_since_missing_column_and_currency(s):
+        a=[['Mango','$5000','Discovery','2027-01-20','','5','Ann'],['Kiwi','$7000','Discovery','2027-01-20','call','5','Bob']]; o,q=s.two(a,[[c for i,c in enumerate(r) if i!=4] for r in [s.D]+a]); s.assertIn('1 cannot be judged',q); s.assertIn('not comparable',q)
+        shutil.rmtree(os.path.join(s.d,'vwcg-os-data')); b=[[x[0],x[1].replace('$','€')]+x[2:] for x in a]; o,q=s.two(a,b); s.assertIn('was in $ and is now in €',q)
+    def test_since_renamed_and_twice(s):
+        r=lambda n: [n,'5000','Discovery','2027-01-20','','5','Ann']; o,q=s.two([r('Harborview Foods'),r('Same'),r('Same')],[r('Harbourview Foods'),r('Same')]); s.assertIn('may be one record that was renamed',q); s.assertIn('appears more than once',q)
+    def test_since_after_version_one(s):
+        s.go('M06',[os.path.join(F,'pipeline.csv')]); p=os.path.join(s.d,'vwcg-os-data','results','M06.json'); d=json.load(open(p,encoding='utf-8')); d.pop('track'); d['date']='2026-11-24'; json.dump(d,open(p,'w',encoding='utf-8')); s.go('M06',[os.path.join(F,'pipeline.csv')]); c,o,e=sh(s.d,'since'); s.assertEqual(c,0,e); s.assertIn('version 1.0',o)
+    def test_every_module_can_be_followed(s):
+        import glob; s.full(); s.go('OWED',[os.path.join(F,'unpaid-invoices.csv')])
+        for f in glob.glob(os.path.join(s.d,'vwcg-os-data','results','*.json')): x=json.load(open(f,encoding='utf-8')); x['date']='2026-12-01'; json.dump(x,open(f,'w',encoding='utf-8'))
+        for m,ns in RUN.items(): s.go(m,[os.path.join(F,n+'.csv') for n in ns])
+        c,o,e=sh(s.d,'since'); s.assertEqual(c,0,e); s.assertIn('fixed or closed 0',o); s.assertIn('new 0',o); s.assertIn('no longer in the file 0',o); s.assertNotIn('| team',o.lower()); s.assertEqual(sh(s.d,'page')[0],0); s.assertEqual(sh(s.d,'chain')[0],0); s.assertEqual(sh(s.d,'month')[0],0)
     def test_time_order(s):
         sys.path.insert(0,R); from toolkit import in_time as f
         s.assertEqual(f(['Dec','Jan','Feb']),[0,1,2]); s.assertEqual(f(['Feb','Jan','Dec']),[2,1,0]); s.assertEqual(f(['W3','W1','W2']),[1,2,0]); s.assertEqual(f(['Jan 2027','Dec 2026']),[1,0]); s.assertEqual(f(['Q1 2026','Q4 2025']),[1,0]); s.assertEqual(f(['2026-02','2026-01']),[1,0]); s.assertEqual(f(['Week 52','Week 1']),[0,1]); s.assertIsNone(f(['a','b'])); s.assertEqual(f(['3/1/2026','2/1/2026']),[1,0])

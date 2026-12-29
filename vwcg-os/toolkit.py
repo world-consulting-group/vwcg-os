@@ -6,6 +6,7 @@ import csv, datetime as dt, difflib, io, json, os, re, zipfile
 import xml.etree.ElementTree as ET
 DATA = "vwcg-os-data"
 class Err(Exception): pass
+NOCUR = "The file does not name a currency. Amounts are shown with $."
 
 def norm(s): return re.sub(r"[^a-z0-9]+", " ", str(s or "").lower()).strip()
 def blank(v): return norm(v) in ("", "n a", "na", "none", "null", "nan", "tbd", "unknown") and not re.search(r"\d", str(v or ""))
@@ -152,6 +153,7 @@ class Table:
         cur = {c for r in self.rows for c in re.findall(r"[$€£¥₹]|\b(?:USD|EUR|GBP|CAD|AUD|INR|JPY|CHF)\b", r.get(k, ""))}
         cur = {{"USD": "$", "EUR": "€", "GBP": "£", "JPY": "¥", "INR": "₹"}.get(c, c) for c in cur}
         if len(cur) > 1: raise Err("column '%s' mixes currencies (%s). Convert to one currency first, because a total would be wrong." % (self.head[self.map[k]], ", ".join(sorted(cur))))
+        if not cur and any(num(r.get(k)) for r in self.rows): self.notes.append(NOCUR)
         return (cur or {"$"}).pop()
 
 def parse_date(v, order="mdy"):
@@ -254,7 +256,22 @@ class Result:
     def say(self, s): self.d["lines"].append(s)
     def table(self, title, cols, rows, limit=25):
         if rows: self.d["tables"].append({"title": title, "cols": cols, "rows": [[cell(c) for c in r] for r in rows[:limit]], "more": max(0, len(rows) - limit)})
-    def next(self, what, owner, by): self.d["next"] = {"what": what, "owner": owner, "by": by.isoformat()}
+    def next(self, what, owner, by, about=None):
+        self.d["next"] = {"what": what, "owner": owner, "by": by.isoformat()}
+        if about: self.d["next"]["about"] = norm(about)
+    def track(self, scope, label, names, found, checks=(), unsure=()):
+        """Keeps every name in the file and every finding, so that a later run can tell fixed from merely gone.
+        names: (name, state). found: (name, what is wrong, owner, rules it rests on). checks: rules this file made possible."""
+        c = {}; al = {}; op = {}
+        for n, st_ in names:
+            k = norm(n)
+            if k: c[k] = c.get(k, 0) + 1; al[k] = [cell(n), st_ or ""]
+        for n, what, owner, need in found:
+            k = norm(n)
+            if not k: continue
+            if k in op: op[k]["what"] += "; " + cell(what); op[k]["need"] = sorted(set(op[k]["need"]) | set(need))
+            else: op[k] = {"name": cell(n), "what": cell(what), "owner": cell(owner) if not blank(owner) else "no owner", "need": sorted(need)}
+        self.d.setdefault("track", {})[scope] = {"label": label, "all": al, "open": op, "n": sum(c.values()), "twice": sorted(k for k, x in c.items() if x > 1), "checks": sorted(checks), "unsure": sorted(norm(x) for x in unsure)}
     def limit(self, s): self.d["limits"].append(s)
     def rule(self, s): self.d["rules"].append(s)
     def signal(self, name, value, why): self.d["signals"].append({"signal": name, "value": value, "why": why})
@@ -271,16 +288,22 @@ def before(m, today, key):
     for n in (os.listdir(h) if os.path.isdir(h) else []):
         if n.startswith(m + "-"): c.append(json.load(open(os.path.join(h, n), encoding="utf-8")))
     c = [x for x in c if x["date"] < today.isoformat() and key in x["facts"]]; return max(c, key=lambda x: x["date"]) if c else None
+def past(m):
+    """Every stored result of a module, oldest first, the current one last."""
+    h = os.path.join(DATA, "results", "history"); o = []
+    for n in sorted(os.listdir(h)) if os.path.isdir(h) else []:
+        if re.match(re.escape(m) + r"-\d{4}-\d\d-\d\d-\d+\.json$", n): o.append(json.load(open(os.path.join(h, n), encoding="utf-8")))
+    o.sort(key=lambda x: x["date"]); c = load(m); return o + ([c] if c else [])
 def fact(m, k, default=None):
     r = load(m); return r["facts"].get(k, default) if r else default
 def fresh(m, today, days=90):
     r = load(m); return bool(r) and (today - dt.date.fromisoformat(r["date"])).days <= days
 def store(res):
-    d = res.d if isinstance(res, Result) else res; os.makedirs(os.path.join(DATA, "results", "history"), exist_ok=True); p = spath(d["module"])
+    d = res.d if isinstance(res, Result) else res; os.makedirs(os.path.join(DATA, "results", "history"), exist_ok=True); slot = d.get("slot") or d["module"]; p = spath(slot)
     if os.path.exists(p):
         old = json.load(open(p, encoding="utf-8")); k = 1
         while True:
-            h = os.path.join(DATA, "results", "history", "%s-%s-%02d.json" % (d["module"], old["date"], k))
+            h = os.path.join(DATA, "results", "history", "%s-%s-%02d.json" % (slot, old["date"], k))
             if not os.path.exists(h): break
             k += 1
         os.replace(p, h)

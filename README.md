@@ -10,6 +10,33 @@ That second one is the point. Most business tools find a problem and leave it wh
 
 The figures come from the invented company in [example/files](vwcg-os/example/files). Run it yourself.
 
+## Pick one headache
+You do not need 13 files on the first day. Export one thing you already have.
+
+| What keeps you up at night | Give it this file | It runs |
+| --- | --- | --- |
+| "The pipeline looks full and nothing closes." | your deals | Sales Velocity Engine |
+| "Cash feels tight, and the report says we make money." | your unpaid invoices or aging report | Client Success Loop, money owed |
+| "Two systems give me two different answers." | the customer list from each | Integrated Tech Stack |
+| "I am not sure which clients I am about to lose." | clients with revenue | Client Success Loop |
+| "People use AI tools and nobody knows which." | a list of those tools | AI Deployment Canvas |
+| "We talk about the same problems every month." | last month's file and this month's | the comparison, `since` |
+
+## What one answer looks like
+This is real output from the invented company, shortened.
+
+> **Your open pipeline says $110,000. Take out the deals that break a rule (2) and $40,000 is left (36.4%).**
+>
+> | Row | Deal | Amount | Stage | Owner | What is wrong |
+> | --- | --- | --- | --- | --- | --- |
+> | 4 | Alpha | $50,000 | Discovery | Ann | 20 days in Discovery, limit 14 |
+> | 6 | Gamma | $20,000 | Proposal | Bob | no close date; no next step; 22 days in Proposal, limit 21 |
+> | 7 | Delta | $10,000 | Discovery | Ann | close date already passed |
+>
+> **Next move:** Fix or close the deals on the list (2), starting with "Alpha" (row 4, $50,000). **Owner:** Ann. **By:** 2027-01-05.
+
+Run the next month's file and it tells you what was fixed. A deal that is missing from the new file is not counted as fixed.
+
 ## What it is
 A skill for Claude and other AI assistants that can run Python. Thirteen modules, one company folder. You give it files you already have. Scripts do the arithmetic, not the AI. Every result shows the rows behind it, the rule that fired, one next move with an owner and a date, and what it could not tell.
 
@@ -20,6 +47,7 @@ A skill for Claude and other AI assistants that can run Python. Thirteen modules
 | 3 KPI Precision Grid | your scorecard | reds, early drops, numbers AI can inflate |
 | 4 Integrated Tech Stack | two customer exports, or your software list | duplicates, missing customers, cost, tools nobody owns |
 | 5 Client Success Loop | clients with revenue | revenue at risk, concentration, who may expand |
+| 5 Money owed to you | unpaid invoices or an aging report | who pays late, how much is over 90 days late, whom to call first |
 | 6 Sales Velocity Engine | your deals | the pipeline that is real, and what slows it |
 | 7 AI Deployment Canvas | the AI tools people use | go, wait or pause for each one |
 | 8 Agile Capital Allocation | projects and budgets | release, hold or freeze, and how long cash lasts |
@@ -27,7 +55,7 @@ A skill for Claude and other AI assistants that can run Python. Thirteen modules
 | 10 Change Enablement Sprint | go-live dates | a dated plan, overload, launches nobody uses |
 | 11 People and Culture Analytics | survey results, open roles | whether to trust the survey, projects that hiring delays |
 | 12 Cyber, Data Privacy and Security | where your data lives | four tiers, missing privacy reviews, an incident sheet |
-| 13 Core Execution | nothing new | Monday agenda, Friday close-out, monthly reviews, 90-day calendar |
+| 13 Core Execution | nothing new | what was fixed since the last run, Monday agenda, Friday close-out, monthly reviews, 90-day calendar |
 
 The rules are published in full at [phdblog.com/wcgos](https://phdblog.com/wcgos/).
 
@@ -42,6 +70,7 @@ No assistant? The scripts run alone with Python 3.8 or newer. Nothing to install
 python3 vwcg-os/vwcg.py look pipeline.csv
 python3 vwcg-os/vwcg.py run M06 pipeline.csv
 python3 vwcg-os/vwcg.py chain
+python3 vwcg-os/vwcg.py since
 ```
 
 ## Your data

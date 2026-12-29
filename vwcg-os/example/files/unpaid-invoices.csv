@@ -1,0 +1,7 @@
+Customer,Invoice,Due date,Open balance,Status,Account manager
+Big Co,2101,2027-01-10,"$25,000",Sent,Ann
+Mid Co,2044,2026-09-12,"$14,000",Overdue,Bob
+Mid Co,2071,2026-11-14,"$6,000",Overdue,Bob
+Up Co,2066,2026-12-05,"$4,000",Overdue,Bob
+Flat Co,2098,2026-12-20,"$9,000",Overdue,Ann
+Flat Co,1990,2026-08-01,"$7,000",Paid,Ann

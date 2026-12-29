@@ -4,11 +4,12 @@
 """VWCG OS free edition. Python 3.8+, standard library only, no network. Data stays in ./vwcg-os-data
 
   look FILE...                 which module can use this file
-  run M06 FILE... [options]    run a module tool: M02 to M12
+  run M06 FILE... [options]    run a module tool: M02 to M12, or OWED for unpaid invoices
   vision vision.json           check the one-page vision (Module 1)
   init | questions M01 | score answers.json [--second other.json] | report | compare
   ai-check use.json            one AI use, one ruling
   chain                        how one finding changes the other modules
+  since [FILE...] [--start D]  what was fixed, what is still open and what is new since an earlier run
   week | friday | month | quarter [--start DATE]
   work [sync | start N --owner NAME | close N --result met|missed --by NAME]
   action [add "TEXT" --owner NAME --by DATE | done N --checked NAME | carry N --reason TEXT]
@@ -249,17 +250,24 @@ def compare(a, b):
     return "\n".join(L) + "\n"
 
 FIELDS = {"M02": (tools.SOPS, ["name"], "procedures"), "M03": (tools.KPIS, ["metric", "target"], "a scorecard"), "M04": (tools.CUST, ["name", "email"], "customers. Give a second system too, if you have one"), "M04 --inventory": (tools.TOOLSF, ["name", "cost"], "a list of software"), "M05": (tools.CL, ["name", "rev"], "clients with revenue"), "M06": (tools.DEALS, ["name", "amount", "stage"], "deals"), "M07": (tools.AIF, ["name", "review"], "AI uses"), "M08": (tools.PROJ, ["name", "budget"], "projects"), "M09": (tools.EARN, ["line", "amount", "type"], "earnings with adjustments"), "M10": (tools.CH, ["name", "live"], "changes"), "M11": (tools.PU, ["team", "asked", "ans"], "survey results"), "M11 roles": (tools.RO, ["role", "open"], "open roles"), "M12": (tools.DA, ["name", "system"], "data sets"), "M12 risks": (tools.RK, ["risk", "like", "imp"], "risks")}
-def look(files):
-    L = []
-    for f in files:
+def fits(f):
         got = []
+        try:
+            t = toolkit.Table(f, tools.OW, [])
+            if tools.is_owed(t): got.append((sum(toolkit.norm(t.head[c]) in tools.OW[n] for n, c in t.map.items()) + len(t.map) * .5 + (6 if sum(tools.bucket(h) is not None for h in t.head) > 2 else 0), "OWED", "unpaid invoices", t))
+        except Err: pass
         for k, (fl, need, what) in FIELDS.items():
             try: t = toolkit.Table(f, fl, need)
             except Err as e:
                 if "could not find a column" in str(e): continue
                 raise
             exact = sum(toolkit.norm(t.head[c]) in fl[n] for n, c in t.map.items()); got.append((exact + len(t.map) * .5, k, what, t))
-        got.sort(key=lambda x: -x[0]); L.append("%s:" % os.path.basename(f))
+        got.sort(key=lambda x: -x[0]); return got
+def best(f): g = fits(f); return g[0][1] if g else None
+def look(files):
+    L = []
+    for f in files:
+        got = fits(f); L.append("%s:" % os.path.basename(f))
         if not got:
             rows, _ = toolkit.read_rows(f); L.append("  no module fits yet. First row: %s" % "; ".join(str(x) for x in (rows[0] if rows else [])[:12])); continue
         for i, (_, k, what, t) in enumerate(got[:3]): L.append("  %s run %s   looks like %s, %d records" % ("best:" if not i else "also:", k.replace(" roles", "").replace(" risks", ""), what, len(t.rows)))
@@ -317,7 +325,10 @@ def main(argv=None):
             need(1, "a module and a file"); m = R[0].upper(); fs = R[1:]
             if m == "M01": raise Err("Module 1 uses: vision, questions M01, score")
             if m == "M13": raise Err("Module 13 uses: week, friday, month, quarter, chain, work")
-            if not hasattr(tools, m.lower()): raise Err("tools exist for M02 to M12")
+            if m in ("M05", "UNPAID") and fs and "=" not in fs[0] and os.path.exists(fs[0]):
+                try: m = "OWED" if m == "UNPAID" or (tools.is_owed(toolkit.Table(fs[0], tools.OW, [])) and "OWED" == best(fs[0])) else m
+                except Err: pass
+            if m not in ["M%02d" % i for i in range(2, 13)] + ["OWED"]: raise Err("tools exist for M02 to M12, and OWED for unpaid invoices")
             if not fs and m != "M09": raise Err("give a file")
             mp = {}
             ex = [x for x in fs if "=" in x and not os.path.exists(x)]; fs = [x for x in fs if x not in ex]   # accept every way people write the column list
@@ -358,6 +369,12 @@ def main(argv=None):
                 out(compare(rs[-2], rs[-1]))
             elif c == "ai-check": need(1, "use.json"); out(ai_check(js(R[0]), next((x for x in reversed(rs) if x.get("aeri")), None)))
             else: out(report(rs[-1]))
+        elif c == "since":
+            for f in R:   # a file given here is read first, then compared
+                m = best(f)
+                if not m or m in ("M04", "M09", "M11", "M12"): raise Err("run the new file first, then use since without a file")
+                r, t = (tools.owed if m == "OWED" else getattr(tools, m.lower()[:3]))([f], dict(map={}, dates=a.dates, inventory=" --inventory" in m, names=None, window=None, early=None, proposal=None, target=a.target, cash=a.cash, income=a.income, costs=a.costs, goal=a.goal, team=None), today); toolkit.store(r)
+            out(running.since(MODS, today, running.day(a.start, "--start") if a.start else None))
         elif c == "chain": out(running.chain(MODS))
         elif c == "week": out(running.monday(MODS, today))
         elif c == "friday": out(running.friday(today))

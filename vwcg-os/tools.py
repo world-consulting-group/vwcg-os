@@ -116,10 +116,12 @@ def m06(files, a, today):
     if opens and not bad and not r.d["next"]: r.next("Add days in stage to the export and run it again." if not aged else "Keep the rule: no open deal without a close date and a next step.", "sales operations", today + dt.timedelta(days=7))
     if un and aged: r.limit("No age limit was applied to these stages: %s. Say which of them are early stages and which are proposal stages." % ", ".join(un))
     if badamt: r.limit("Deals with no readable amount, counted as zero: %d. The real total is probably higher." % badamt)
+    r.fact("clean_pipeline", good); r.fact("cur", cur)
+    r.track("deals", "deals", [(d["name"], {"won": "closed won", "lost": "closed lost", "closed": "closed"}.get(d["_st"], "")) for d in t.rows], [(d["name"], w, d.get("owner"), ["close date" if "close date" in w else "next step" if "next step" in w else "days in stage"]) for d, ws in breaks for w in ws], [n for n, k in (("close date", t.has("close")), ("next step", t.has("next")), ("days in stage", aged)) if k])
     if odd: r.limit("%d deals are \"closed\" without won or lost, and were left out." % odd)
     if dup: r.limit("%d deals look entered twice (same name, amount and stage)." % dup)
     if bad:
-        top = max(bad, key=lambda d: d["_amt"] or 0); r.next("Fix or close the deals on the list (%d), starting with \"%s\" (row %d, %s)." % (len(bad), cell(top["name"]), top["_row"], usd(top["_amt"], cur)), top.get("owner") or "head of sales", today + dt.timedelta(days=7))
+        top = max(bad, key=lambda d: d["_amt"] or 0); r.next("Fix or close the deals on the list (%d), starting with \"%s\" (row %d, %s)." % (len(bad), cell(top["name"]), top["_row"], usd(top["_amt"], cur)), top.get("owner") or "head of sales", today + dt.timedelta(days=7), top["name"])
     return r, t
 
 # ---------------------------------------------------------------- Module 2
@@ -188,9 +190,11 @@ def m02(files, a, today):
     if noown: r.say("Procedures without an owner: %d." % noown)
     if draft: r.say("Drafts and planned procedures were not counted: %d." % draft)
     if unplaced: r.limit("%d procedures did not fit any of the 14 areas and do not count toward coverage: %s." % (len(unplaced), "; ".join(cell(x) for x in unplaced[:6])))
+    r.track("areas", "process areas", [(n, "") for n, _, _ in AREAS], [(n, "no written procedure", "", []) for n in missing])
+    r.track("procedures", "procedures", [(d["name"], "") for d in t.rows], [(d["name"], "%d days past its review" % o, d.get("owner"), ["review date"]) for o, d in over] + [(d["name"], "only one person can do it", d.get("owner"), ["people who can do it"]) for d in single], [n for n, k in (("review date", t.has("review")), ("people who can do it", t.has("people"))) if k])
     r.rule("Published: 14 core areas, 80 percent target within two quarters, review every 90 days, codes by department, category and number."); r.rule("Starting value: which modules wait on each area.")
-    if order: r.next("Record a 10 to 15 minute interview on %s and turn it into a procedure." % order[0].lower(), "SOP librarian", today + dt.timedelta(days=14))
-    elif over: x = max(over, key=lambda x: x[0]); r.next("Review \"%s\" (row %d), %d days late." % (x[1]["name"], x[1]["_row"], x[0]), x[1].get("owner") or "SOP librarian", today + dt.timedelta(days=7))
+    if order: r.next("Record a 10 to 15 minute interview on %s and turn it into a procedure." % order[0].lower(), "SOP librarian", today + dt.timedelta(days=14), order[0])
+    elif over: x = max(over, key=lambda x: x[0]); r.next("Review \"%s\" (row %d), %d days late." % (x[1]["name"], x[1]["_row"], x[0]), x[1].get("owner") or "SOP librarian", today + dt.timedelta(days=7), x[1]["name"])
     return r, t
 
 # ---------------------------------------------------------------- Module 3
@@ -276,7 +280,8 @@ def m03(files, a, today):
     if zero: r.rule("Our own rule: any miss against a target of zero is red, unless the file has amber and red cut points.")
     if skipped: r.limit("Not scored: %s." % "; ".join(cell(x) for x in skipped[:8]))
     if any(len(o["v"]) < 4 for o in out): r.limit("Some metrics have fewer than four readings, so three bad moves in a row cannot be seen yet.")
-    if bad: o = bad[0]; r.next("State the number, cause and plan for \"%s\", then write down one action and a deadline." % cell(o["d"]["metric"]), o["d"].get("owner") or "name an owner first", today + dt.timedelta(days=(7 - today.weekday()) % 7 or 7))
+    r.track("numbers", "numbers", [(d["metric"], "") for d in t.rows], [(o["d"]["metric"], "%s, %s" % (o["col"], o["why"]), o["d"].get("owner"), []) for o in bad], (), [d["metric"] for d in t.rows if not any(o["d"] is d for o in out)])
+    if bad: o = bad[0]; r.next("State the number, cause and plan for \"%s\", then write down one action and a deadline." % cell(o["d"]["metric"]), o["d"].get("owner") or "name an owner first", today + dt.timedelta(days=(7 - today.weekday()) % 7 or 7), o["d"]["metric"])
     return r, t
 
 # ---------------------------------------------------------------- Module 4
@@ -335,6 +340,7 @@ def m04(files, a, today):
             r.table("Tools that do the same job", ["Job", "Tools", "Together per month"], ov)
         if len(t.rows) > 5: r.say("Direct tool-to-tool links become unmanageable beyond five systems. The published default for 25 to 200 employees is one central hub.")
         if None in cost: r.limit("%d tools have no readable cost, so the real total is higher." % cost.count(None))
+        r.track("tools", "tools", [(d["name"], "") for d in t.rows], [(d["name"], "nobody owns it", "", ["owner"]) for d in t.rows if "owner" in d["_m"]], ["owner"] if t.has("owner") else [])
         r.rule("Published: five facts per tool: owner, API access, data objects, refresh, monthly cost."); r.next("Name an owner for each tool without one, then fill the missing facts." if no else "Fill the missing facts, starting with the tools that hold customer data.", "Integration Steward", today + dt.timedelta(days=14)); old = load("M04")
         if old:
             for k, v in old["facts"].items(): r.d["facts"].setdefault(k, v)
@@ -348,6 +354,7 @@ def m04(files, a, today):
             how = "same email" if len({d["_e"] for d in v if d["_e"]}) == 1 and all(d["_e"] for d in v) else "same company name" if len({d["_n"] for d in v}) == 1 else "linked by name and email"; rows.append([nm, "; ".join(dict.fromkeys(cell(d["name"]) for d in v)), ", ".join(str(d["_row"]) for d in v[:8]), how])
         if extra / len(t.rows) > 0.01: bad.append(nm)
         r.fact("duplicate_pct_" + norm(nm).replace(" ", "_"), round(extra / len(t.rows) * 100, 1))
+    r.track("customers", "customers", [(d["name"], "") for d in {d["_n"] or norm(d["name"]): d for _, t_, _, _ in tabs for d in t_.rows}.values()], [(v[0]["name"], "%d likely copies in %s" % (len(v), nm), "", []) for nm, t_, g_, _ in tabs for v in g_])
     r.table("Likely duplicates, check before you merge", ["System", "Names", "Rows", "Why"], rows)
     if rows: export("duplicate-customers.csv", ["system", "names", "rows", "why"], rows)
     if len(files) > 1:
@@ -396,6 +403,7 @@ def m05(files, a, today):
     if tot <= 0: raise Err("total revenue is zero or unreadable, so shares cannot be worked out")
     share = sorted(((sum(x["_r"] or 0 for x in v), v[0]) for v in m.values()), key=lambda x: -x[0]); sh = {id(v[0]): 0 for v in m.values()}
     for s, d in share: sh[id(d)] = s / tot * 100
+    ow = fact("OWED", "clients", {}) if fresh("OWED", today, 45) else {}; fed = 0
     out = []; thin = 0
     for v in m.values():
         d = v[0]
@@ -409,7 +417,9 @@ def m05(files, a, today):
         if n is not None and -100 <= n <= 100 and t.has("nps"): p["relationship"] = n * 10 if t._nps10 else (n + 100) / 2
         elif sc: p["relationship"] = {"green": 85, "amber": 55, "red": 20}[sc]
         elif s_ is not None: p["relationship"] = min(100, s_ * 20) if t._satmax <= 5 else s_ * 10 if t._satmax <= 10 else min(100, s_)
-        l = num(d.get("late"))
+        l = num(d.get("late")); ob = ow.get(company(d["name"]) or norm(d["name"]))
+        if l is None and ob: l = ob[4]; fed += 1
+        d["_slow"] = bool(ob and ob[5])
         if l is not None: p["financial"] = 90 if l <= 0 else 65 if l <= 15 else 45 if l <= 30 else 20 if l <= 60 else 5
         p = {k: max(0, min(100, x)) for k, x in p.items() if x is not None}
         if len(p) < 2: thin += 1; out.append((None, None, d, p, ch, sum(x["_r"] or 0 for x in v))); continue
@@ -421,11 +431,15 @@ def m05(files, a, today):
     r.say("Largest client: %s at %s of revenue.%s" % (cell(top[1]["name"]), pct(t1), " The top two are %s." % pct(t2) if len(share) > 1 else " It is the only client in the file.")); r.fact("top_client", top[1]["name"]); r.fact("top_share", round(t1, 1)); r.fact("top2_share", round(t2, 1)); r.fact("revenue_at_risk", round(red + am, 2)); r.fact("revenue", tot)
     big = [d for s, d in share if s / tot * 100 >= 15 - 1e-9]
     if big: r.signal("Concentration signal", round(t1, 1), "At or above 15 percent of revenue: %s." % ", ".join(cell(d["name"]) for d in big)); r.say("At or above the 15%% line: %s. The exit check and the sales check now take that into account, and it is not offered for expansion." % ", ".join(cell(d["name"]) for d in big))
-    ex = [o for o in sc if o[3].get("outcome", 0) > 70 and o[3].get("relationship", 0) > 70 and o[4] is not None and o[4] > 0 and sh.get(id(o[2]), 0) < 15 - 1e-9]; conf = []
+    ex = [o for o in sc if o[3].get("outcome", 0) > 70 and o[3].get("relationship", 0) > 70 and o[4] is not None and o[4] > 0 and sh.get(id(o[2]), 0) < 15 - 1e-9]; slow = [o for o in ex if o[2].get("_slow")]; ex = [o for o in ex if o not in slow]; conf = []
+    for o in slow: r.say("%s has the signs of a client to sell more to, and is not offered here, because %s of its unpaid money is past due. Collect first." % (cell(o[2]["name"]), usd(ow[company(o[2]["name"]) or norm(o[2]["name"])][2], fact("OWED", "cur"))))
+    if fed: r.say("Payment behaviour for %d clients came from the unpaid invoices." % fed)
     for o in ex:
         u0, u1 = num(o[2].get("u0")), num(o[2].get("u1")); 
         if u0 is not None and u1 > u0: conf.append(o)
     r.table("Ready for an expansion talk", ["Row", "Client", "Revenue", "Usage", "Status"], [[o[2]["_row"], o[2]["name"], usd(o[5], cur), "+" + pct(o[4]), "ready" if o in conf else "one more rising read needed"] for o in sorted(ex, key=lambda o: -o[5])], 10)
+    r.fact("expansion", [o[2]["name"] for o in ex]); r.fact("cur", cur); r.fact("rev_by", {k: [cell(v[0]["name"]), round(sh[id(v[0])], 1)] for k, v in sorted(m.items(), key=lambda q: -sh[id(q[1][0])])[:300]})
+    r.track("clients", "clients", [(d["name"], "left" if d["_gone"] else "") for d in t.rows], [(o[2]["name"], "%s, health %d of 100: %s" % (o[1], round(o[0]), reasons(o[3], o[4])), o[2].get("owner"), sorted(k for k in o[3])) for o in sc if o[1] != "green"], [n for n, k in (("usage", t.has("u1") and t.has("u2")), ("outcome", t.has("out")), ("relationship", t.has("nps") or t.has("sat")), ("financial", t.has("late") or fed)) if k], [o[2]["name"] for o in out if o[0] is None])
     if conf: r.signal("Client expansion signal", "event", "; ".join(cell(o[2]["name"]) for o in conf))
     win = a.get("window")
     if t.has("start") and t.has("first") and t.has("status"):
@@ -447,8 +461,92 @@ def m05(files, a, today):
     r.rule("Published: health = usage 30, outcome 30, relationship 20, financial 20. Red under 40, green above 70. Concentration line 15 percent."); r.rule("Starting value: how each part turns into 0 to 100. Tune it with your own churn history.")
     r.evidence("Health Score Integrity", "%d of %d active clients scored on two or more parts." % (len(sc), len(out)))
     worst = sorted((o for o in sc if o[1] == "red"), key=lambda o: -o[5]) or sorted((o for o in sc if o[1] == "amber"), key=lambda o: -o[5])
-    if worst: o = worst[0]; r.next("Call %s (%s) and agree a plan. Cause to raise: %s." % (cell(o[2]["name"]), usd(o[5], cur), reasons(o[3], o[4])), o[2].get("owner") or "head of customer success", today + dt.timedelta(days=3))
+    if worst: o = worst[0]; r.next("Call %s (%s) and agree a plan. Cause to raise: %s." % (cell(o[2]["name"]), usd(o[5], cur), reasons(o[3], o[4])), o[2].get("owner") or "head of customer success", today + dt.timedelta(days=3), o[2]["name"])
     elif t1 >= 15: r.next("Write down when the contract with %s ends, what would make them leave, and two ways to replace that revenue." % cell(top[1]["name"]), "CEO", today + dt.timedelta(days=14))
+    return r, t
+
+# ---------------------------------------------------------------- Module 5, money owed
+OW = {"name": ["customer", "client", "customer name", "client name", "customer full name", "contact", "bill to", "company", "account", "name"], "inv": ["invoice", "invoice number", "invoice no", "invoice id", "document number", "num", "number", "no"], "open": ["open balance", "balance due", "amount due", "outstanding", "balance", "unpaid", "remaining", "open amount", "due amount"], "amount": ["amount", "invoice amount", "invoice total", "total"], "paid": ["amount paid", "paid amount", "paid", "payments"], "due": ["due date", "payment due", "due"], "days": ["days overdue", "days past due", "days late", "overdue days", "past due days"], "date": ["invoice date", "issue date", "date"], "status": ["status", "invoice status"], "owner": ["account manager", "account owner", "owner", "sales rep", "rep"], "note": ["notes", "note", "comment", "memo", "dispute"],
+    "b0": ["current", "not due", "not yet due"], "b1": ["1 30", "1 30 days", "0 30", "0 30 days"], "b2": ["31 60", "31 60 days"], "b3": ["61 90", "61 90 days"], "b4": ["91 and over", "over 90", "90", "90 days", "over 90 days", "older"]}
+def bucket(h):
+    """Days late at which an aging column starts, or None. Reads 1-30, 31-60, 91 and over, >90, and month headings."""
+    s = re.sub(r"\s+", " ", str(h).lower()).strip()
+    if re.match(r"^(current|not (yet )?due)\b", s): return 0
+    if re.match(r"^(<|less than) ?1 month", s): return 1
+    m = re.match(r"^(\d) months?$", s)
+    if m: return min(91, int(m[1]) * 30 + 1)
+    if s == "older": return 91
+    m = re.match(r"^(\d+) ?(?:-|\u2013|to) ?(\d+)( days?( overdue| past due| late)?)?$", s)
+    if m: return max(1, int(m[1]))
+    m = re.match(r"^(?:over|>|older than|more than) ?(\d+)( days?)?$|^(\d+) ?(?:\+|and over|and above|or more|plus)( days?)?$|^(\d+) days? (?:and over|or more|plus)$|^(\d+)\+? ?days?\+$", s)
+    if m: x = int(next(g for g in m.groups() if g and g.strip().isdigit())); return x + 1 if x % 30 == 0 else x
+    return None
+def is_owed(t):
+    return sum(bucket(h) is not None for h in t.head) >= 3 or ((t.has("open") or t.has("amount")) and (t.has("due") or (t.has("days") and t.has("inv"))) and t.has("name"))
+def owed(files, a, today):
+    t = Table(files[0], OW, [], a["map"], a["dates"]); r = Result("M05", "Money owed to you", today, files); r.d["slot"] = "OWED"
+    if not is_owed(t): raise Err("this is not a list of unpaid invoices. It needs a customer, the open amount and a due date, or an aging report with columns such as Current, 1-30, 31-60. Columns in the file: %s. If one fits, add it with --map. Fields: name, open, amount, paid, due, days, status." % ("; ".join(h for h in t.head if h) or "none"))
+    bk = [(i, b) for i, h in enumerate(t.head) if (b := bucket(h)) is not None]; aging = len(bk) >= 3; C = {}; nodate = []; skip = 0; dis = []; nc = t.map.get("name", 0); names = {norm(d["_raw"][nc]) for d in t.rows}
+    if aging:
+        t.map = {k: v for k, v in t.map.items() if k in ("name", "owner")}
+        cur = {c for d in t.rows for i, _ in bk for c in re.findall(r"[$\u20ac\u00a3\u00a5\u20b9]", d["_raw"][i])}
+        if len(cur) > 1: raise Err("the aging columns mix currencies (%s). Export one currency at a time, because a total would be wrong." % ", ".join(sorted(cur)))
+        if not cur: t.notes.append(NOCUR)
+        cur = (cur or {"$"}).pop()
+    else: cur = t.money("open" if t.has("open") else "amount")
+    def add(nm, x, late, d):
+        k = company(nm) or norm(nm); c = C.setdefault(k, {"name": cell(nm), "owed": 0, "b": [0, 0, 0, 0, 0], "credit": 0, "w": 0, "old": 0, "owner": d.get("owner", ""), "row": d["_row"], "unknown": 0, "dispute": False})
+        if x < 0: c["credit"] += -x; return c
+        c["owed"] += x
+        if late is None: c["unknown"] += x; return c
+        c["b"][0 if late <= 0 else 1 if late <= 30 else 2 if late <= 60 else 3 if late <= 90 else 4] += x; c["w"] += x * max(0, late); c["old"] = max(c["old"], late); return c
+    for d in t.rows:
+        nm = d["_raw"][nc] if nc < len(d["_raw"]) else ""
+        if blank(nm): skip += 1; continue
+        if aging:
+            m = re.match(r"^\s*total (?:for )?(.+)$", nm, re.I)
+            if m and norm(m[1]) in names: continue   # a group total of a client that is also listed
+            vals = [(num(d["_raw"][i]), b) for i, b in bk]
+            for x, b in vals:
+                if x: add(nm, x, b, d)
+            continue
+        st_ = norm(d.get("status")); x = num(d.get("open"))
+        if x is None and num(d.get("amount")) is not None: x = num(d["amount"]) - (num(d.get("paid")) or 0 if num(d["amount"]) > 0 else 0)
+        if re.search(r"\b(paid|void|voided|cancelled|canceled|draft|closed|written off|deleted)\b", st_) and not re.search(r"\b(un|not |part|partly |partially )paid|part paid|partial", st_): skip += 1; continue
+        if x is None: r.limit("Row %d (%s) has no readable amount and was left out." % (d["_row"], cell(nm))); continue
+        if x == 0: skip += 1; continue
+        du = t.date(d, "due") if t.has("due") else None; late = (today - du).days if du else num(d.get("days")) if t.has("days") else None
+        if re.search(r"credit", st_) and x > 0: x = -x
+        c = add(nm, x, late, d)
+        if x > 0 and late is None: nodate.append(d)
+        if x > 0 and re.search(r"disput|quer(y|ied)|complain|contest|wrong|incorrect", norm(d.get("note")) + " " + st_): c["dispute"] = True; dis.append([d["_row"], nm, usd(x, cur), d.get("note") or d.get("status", "")])
+    if not C: raise Err("no unpaid amount was found in that file")
+    L = list(C.values()); tot = sum(c["owed"] for c in L); late = sum(sum(c["b"][1:]) for c in L); o90 = sum(c["b"][4] for c in L); cred = sum(c["credit"] for c in L); unk = sum(c["unknown"] for c in L)
+    for c in L: c["late"] = sum(c["b"][1:]); c["l60"] = c["b"][3] + c["b"][4]; c["slow"] = c["owed"] > 0 and c["l60"] / c["owed"] > .25; c["avg"] = round(c["w"] / (c["owed"] - c["unknown"])) if c["owed"] > c["unknown"] else 0
+    chase = sorted((c for c in L if c["late"] > 0), key=lambda c: (-c["l60"], -c["late"]))
+    if tot <= 0: r.head("Nobody owes you money in this file. Open credits: %s." % usd(cred, cur))
+    elif not late: r.head("Clients owe you %s, and none of it is past due%s. There is nobody to chase." % (usd(tot, cur), " as far as the file shows" if unk else ""))
+    else: r.head("Clients owe you %s. %s of it is past due%s." % (usd(tot, cur), usd(late, cur), ", and %s is more than 90 days late" % usd(o90, cur) if o90 else ""))
+    rev = fact("M05", "rev_by", {}); ks = {id(c): k for k, c in C.items()}
+    r.table("Who to chase, oldest money first", ["Row", "Client", "Past due", "Over 90 days", "Owes in total", "Unused credit", "Share of revenue", "Remember"], [[c["row"], c["name"], usd(c["late"], cur), usd(c["b"][4], cur), usd(c["owed"], cur), usd(c["credit"], cur) if c["credit"] else "none", pct(rev[ks[id(c)]][1]) if ks[id(c)] in rev else "not known", "settle the dispute first" if c["dispute"] else "use up the credit first" if c["credit"] else ""] for c in chase], 25)
+    if late and len(C) > 1: x = max(chase, key=lambda c: c["late"]); r.say("%s holds %s of all past due money." % (x["name"], pct(x["late"] / late * 100)))
+    r.table("Invoices in dispute", ["Row", "Client", "Open", "What the file says"], dis, 15)
+    if cred: r.say("Unused credits: %s. They were not taken off the totals above. Clear them before you call, so that you ask for the right amount." % usd(cred, cur))
+    slow = [c for c in L if c["slow"]]
+    if slow: r.say("Slow payers, with more than a quarter of what they owe over 60 days late: %s. Do not sell them more on credit until they have paid." % ", ".join(c["name"] for c in slow[:10]))
+    ex = {company(x) or norm(x): x for x in fact("M05", "expansion", [])}; hit = [c for c in slow if ks[id(c)] in ex]
+    if hit: r.say("Marked as ready for an expansion talk in the client check, and paying late: %s. Collect first, then run the client check again." % ", ".join(c["name"] for c in hit))
+    top = company(fact("M05", "top_client") or "")
+    if top and top in C and C[top]["slow"]: r.say("%s is also your largest client. Losing it and not being paid by it are one risk, not two." % C[top]["name"])
+    if nodate: r.limit("No due date on %d open invoices worth %s (%s), so nobody can say whether they are late." % (len(nodate), usd(sum(num(d.get("open")) or num(d.get("amount")) or 0 for d in nodate), cur), ", ".join(dict.fromkeys(cell(d["_raw"][nc]) for d in nodate[:6]))))
+    if skip: r.limit("Rows left out because they are paid, void, zero or have no client: %d." % skip)
+    if aging and any(b == 1 and re.match(r"^\s*0", t.head[i]) for i, b in bk): r.limit("The first aging column starts at day 0, so it holds money that is not late yet. It was counted as past due.")
+    r.limit(("An aging report counts from the due date or from the invoice date, depending on a setting. " if aging else "") + "The file cannot tell why somebody has not paid, or whether a payment arrived after the export.")
+    r.rule("Starting value: a slow payer has more than 25 percent of its open balance over 60 days late."); r.rule("Money over 90 days late is shown apart. It is not written off here, and it is not counted on.")
+    for k, v in (("cur", cur), ("owed", round(tot, 2)), ("late", round(late, 2)), ("over90", round(o90, 2)), ("slow", [c["name"] for c in slow]), ("clients", {k: [c["name"], round(c["owed"], 2), round(c["late"], 2), round(c["l60"], 2), c["avg"], c["slow"]] for k, c in C.items()})): r.fact(k, v)
+    r.track("owed", "clients who owe you", [(c["name"], "") for c in L], [(c["name"], "%s past due" % usd(c["late"], cur), c["owner"], []) for c in chase], (), [c["name"] for c in L if c["unknown"] and not c["late"]])
+    if chase:
+        x = chase[0]; r.next(("Settle the dispute with %s first, then agree a payment date for the %s that is past due." if x["dispute"] else "Clear the unused credit with %s, then agree a payment date in writing for the %s that is past due." if x["credit"] else "Call %s and agree a payment date in writing for the %s that is past due.") % (x["name"], usd(x["late"], cur)), x["owner"] or "finance lead", today + dt.timedelta(days={2: 5, 3: 4, 4: 3}.get(today.weekday(), 3)), x["name"])
     return r, t
 
 # ---------------------------------------------------------------- Module 9
@@ -484,6 +582,7 @@ def m09(files, a, today):
         elif x and k in x["facts"]: gaps.append([q, drv, "%s is out of date (%s). Run it again." % (m, x["date"])])
         else: gaps.append([q, drv, "Give the list of software you use, with owner and cost." if m == "M04" else "Give this file: %s." % {"M02": "list of procedures", "M03": "weekly scorecard", "M05": "clients with revenue", "M06": "deals", "M07": "list of AI tools in use", "M08": "projects with budgets", "M12": "list of data and where it lives"}.get(m, "the one for " + m)])
     if fact("M02", "single_person"): gaps.append(["Who covers the %d processes that only one person can do?" % fact("M02", "single_person"), "Key-person risk", "Train a second person."])
+    if fact("OWED", "over90") and fresh("OWED", today, 45): gaps.append(["Will the %s that is more than 90 days late ever be paid?" % usd(fact("OWED", "over90"), fact("OWED", "cur")), "Quality of earnings", "Collect it, or ask your accountant how to treat it before a buyer finds it."])
     for s in fact("M04", "untrusted_systems", []): gaps.append(["Why does %s hold duplicate or missing customers?" % s, "Data quality", "Finish the Module 4 clean-up."])
     r.table("Questions a buyer will ask that you cannot answer today", ["Question", "What it proves", "How to close it"], gaps, 20); r.table("Evidence already on file", ["What it proves", "Module", "Dated"], have); r.fact("open_questions", len(gaps)); r.evidence("Valuation Driver Health", "%d of %d buyer questions have current evidence." % (len(have), len(ASK)))
     for m, _, _, _ in ASK:
@@ -526,6 +625,7 @@ def m07(files, a, today):
     order = {"PAUSE": 0, "WAIT": 1, "UNKNOWN": 2, "YES": 3}; rows.sort(key=lambda x: (order[x[3]], x[1].lower()))
     r.head("AI uses: %d. Pause now: %d. Wait: %d. Go on: %d. Not answered yet: %d." % (len(rows), c.get("PAUSE", 0), c.get("WAIT", 0), c.get("YES", 0), unk))
     r.table("A ruling on every AI use", ["Row", "Use", "Type", "Ruling", "Because", "Rank of 25", "Owners missing"], rows, 60); r.fact("register", len(rows)); r.fact("paused", [d["name"] for d in stop]); r.fact("ai_uses", [[x[1], x[3]] for x in rows])
+    r.track("ai uses", "AI uses", [(d["name"], "") for d in t.rows], [(x[1], {"PAUSE": "must pause: ", "WAIT": "must wait: ", "UNKNOWN": "not answered yet: "}[x[3]] + x[4], next((d.get("bowner") for d in t.rows if d["name"] == x[1]), ""), []) for x in rows if x[3] != "YES"])
     full = sum(x[6] == "both named" for x in rows); r.evidence("AI Register Completeness", "%d of %d AI uses have both owners named." % (full, len(rows)))
     pa = [d for d in t.rows if re.search(r"personal|private|own|free", norm(d.get("account")))]
     if pa: r.say("Uses on personal accounts: %d. Move them to a company account. Do not punish anyone, or the next list will be shorter and wrong." % len(pa))
@@ -533,7 +633,7 @@ def m07(files, a, today):
     r.rule("Published: assistant use belongs to Module 4 and deployments to Module 7. Below 40 the gate is locked, 40 to 70 is supervised. Two incidents in 30 days returns a use to pilot. Accuracy limit 5 points, or 3 where mistakes are costly."); r.rule("Starting value: low risk means data sensitivity and error tolerance both under 4.")
     if g is None: r.limit("Without the readiness score, nobody can say whether the waiting uses may run. Five questions decide it: data, written processes, attitude to AI, compliance and connected systems.")
     r.limit("This list holds only what people told you. Compare it with software bills and single sign-on logs."); 
-    if stop: r.next("Pause \"%s\" today and tell its users why." % cell(stop[0]["name"]), stop[0].get("bowner") or "AI governance lead", today)
+    if stop: r.next("Pause \"%s\" today and tell its users why." % cell(stop[0]["name"]), stop[0].get("bowner") or "AI governance lead", today, stop[0]["name"])
     elif unk: r.next("Answer the open questions for the %d unclear uses." % unk, "AI governance lead", today + dt.timedelta(days=7))
     else: r.next("Name both owners for every use on the register.", "AI governance lead", today + dt.timedelta(days=14))
     return r, t
@@ -571,18 +671,31 @@ def m08(files, a, today):
     r.table("Decision for each project", ["Row", "Project", "Tier", "Budget", "Not yet spent", "Decision", "Because", "Lead"], rows, 40); r.table("Money already out on a gate that is not met", ["Row", "Project", "Budget", "Not yet spent", "What happened"], past)
     if unk: r.say("Projects with no gate evidence: %d. Lock two or three gate numbers for each before more money goes out." % unk)
     if over: r.say("Projects more than 10%% over planned spend: %d. Two alerts in a row call for a new quarterly outlook." % over)
-    ca = {k: num(a.get(k)) for k in ("cash", "income", "costs")}
+    r.track("projects", "projects", [(x[1], "stopped" if x[5] == "STOPPED" else "") for x in rows], [(x[1], {"FREEZE": "frozen: ", "HOLD": "on hold: ", "NO EVIDENCE": "no gate evidence: "}[x[5]] + x[6], x[7], []) for x in rows if x[5] in ("FREEZE", "HOLD", "NO EVIDENCE")]); r.fact("cur", cur); r.fact("frozen_money", frozen)
+    ca = {k: num(a.get(k)) for k in ("cash", "income", "costs")}; ow = load("OWED"); ow = ow["facts"] if ow and ow["facts"].get("late") and fresh("OWED", today, 45) else None
+    if ow: r.read("M05", "Clients are past due with %s." % usd(ow["late"], ow["cur"]))
     if all(v is not None for v in ca.values()):
         rw = []
         for nm, f in (("As now", 1), ("Income down 10%", .9), ("Income down 20%", .8)):
-            burn = ca["costs"] - ca["income"] * f; rw.append([nm, usd(burn, cur) if burn > 0 else "none", "not running down" if burn <= 0 else "%.1f months" % (ca["cash"] / burn), "" if burn <= 0 or ca["cash"] / burn >= 12 else "under the 12 months that tier 4 needs"])
+            burn = ca["costs"] - ca["income"] * f; rw.append([nm, usd(burn, cur) if burn > 0 else "none", "not running down" if burn <= 0 else "%.1f months" % (ca["cash"] / burn), "" if burn <= 0 or ca["cash"] / burn >= 12 or not any(x[2] == "T4" for x in rows) else "under the 12 months that tier 4 needs"])
+        rest = sum(d["_left"] for d in t.rows if d.get("_v") not in (None, "STOPPED"))
+        if rest: r.limit("The runway does not take off the %s still to be spent on these projects. If your monthly costs leave that out, the cash ends sooner." % usd(rest, cur))
+        burn = ca["costs"] - ca["income"]
+        if ow and burn > 0 and ow["cur"] == cur:
+            soon = ow["late"] - ow["over90"]
+            if soon > 0: rw.insert(1, ["If the %s that is up to 90 days late comes in" % usd(soon, cur), usd(burn, cur), "%.1f months" % ((ca["cash"] + soon) / burn), "not in the bank yet"])
+            if ow["over90"] > 0: rw.insert(2 if soon > 0 else 1, ["If every overdue invoice is paid, also the %s over 90 days late" % usd(ow["over90"], cur), usd(burn, cur), "%.1f months" % ((ca["cash"] + ow["late"]) / burn), "do not plan on this one"])
+            r.limit("The cases with overdue money count it twice if your monthly income already includes those payments. Plan on the first line.")
+        elif ow and ow["cur"] != cur: r.limit("The unpaid invoices are in another currency, so they were not added to the cash runway.")
+        if not load("OWED"): r.limit("No unpaid invoices were loaded, so money that clients owe is not shown here. If there is a file with them, run it first and then run this again.")
+        r.say("Cash as it stands: %s." % ("not running down" if burn <= 0 else "%.1f months" % (ca["cash"] / burn))); r.fact("runway", None if burn <= 0 else round(ca["cash"] / burn, 1))
         r.table("Cash runway", ["Case", "Cash used a month", "Lasts", "Note"], rw); r.rule("Starting value: runway cases at 10 and 20 percent less income.")
     else: r.limit("Give the cash in the bank, monthly income and monthly costs to see how long cash lasts.")
     r.fact("tracker", len(rows)); r.fact("decisions", [[x[1], x[5]] for x in rows]); r.evidence("Gate KPI Integrity", "%d of %d projects have money out on a gate that is not met." % (len(past), len(rows))); r.evidence("Tier Structure Adoption", "%d projects mapped to tiers by size." % len(rows))
     r.limit("Gate colours come from your file. This cannot check whether the gate numbers were fixed before the work began.")
     r.rule("Published: tier 1 up to $25,000, tier 2 up to $100,000, tier 3 up to $500,000, tier 4 above. Money is released after two green readings and frozen after two red ones. Spend alert at 10 percent over plan.")
     top = [d for d in t.rows if d.get("_v") == "FREEZE"] or [d for d in t.rows if d.get("_v") in ("HOLD", "NO EVIDENCE")]
-    if top: x = max(top, key=lambda d: d["_left"]); r.next("Decide on \"%s\" at the next monthly capital review: fix, hold or stop." % cell(x["name"]), "CFO", today + dt.timedelta(days=30) if x["_v"] != "FREEZE" else today + dt.timedelta(days=7))
+    if top: x = max(top, key=lambda d: d["_left"]); r.next("Decide on \"%s\" at the next monthly capital review: fix, hold or stop." % cell(x["name"]), "CFO", today + dt.timedelta(days=30) if x["_v"] != "FREEZE" else today + dt.timedelta(days=7), x["name"])
     return r, t
 
 # ---------------------------------------------------------------- Module 10
@@ -617,12 +730,13 @@ def m10(files, a, today):
     for x in act[1:]: r.say(x)
     r.table("Launched and not used", ["Row", "Change", "Using it", "Since launch"], red); r.table("Too much at once for the same people", ["Change", "Change", "Team", "Overlap"], clash); plan.sort(key=lambda x: (x[0], x[1])); r.table("Dated plan", ["Date", "Change", "Do this", "Lead"], [[x[0].isoformat()] + list(x[1:]) for x in plan], 40)
     r.fact("dates", [[x[0].isoformat(), x[1], x[2]] for x in plan]); r.fact("failed_adoption", [x[1] for x in red])
+    r.track("changes", "changes", [(d["name"], "") for d in t.rows], [(x[1], "launched and not really used: %s" % x[2], next((d.get("owner") for d in t.rows if d["name"] == x[1]), ""), ["who is using it"]) for x in red], ["who is using it"] if t.has("active") else [])
     if small: r.say("Changes too small for a plan (10 people or fewer, no customers): %d." % small)
     if not t.has("active"): r.limit("No column for who is really using it, so adoption is unknown.")
     if not t.has("groups"): r.limit("No team column, so changes that hit the same people cannot be seen.")
     r.limit("Use of a tool does not prove that it helps. Compare the number it was meant to move.")
     r.rule("Published: 4 weeks of preparation, or 8 when leaders resist change. Check on days 7, 30 and 90. Usage that is red after day 30 is escalated. Formal plans start above 10 people or with any customer impact."); r.rule("Starting value: 80 percent of target users is the usage goal.")
-    if red: r.next("Find out why \"%s\" is not used. Watch two people try it." % cell(red[0][1]), "change lead", today + dt.timedelta(days=7))
+    if red: r.next("Find out why \"%s\" is not used. Watch two people try it." % cell(red[0][1]), "change lead", today + dt.timedelta(days=7), red[0][1])
     elif plan: x = plan[0]; r.next("%s: %s." % (cell(x[1]), x[2]), x[3] or "change lead", x[0])
     return r, t
 
@@ -676,6 +790,7 @@ def m11(files, a, today):
             else:
                 r.fact("time_to_fill", av); r.say("Half of your roles take longer than %d days to fill." % round(av))
                 if len(T) < 5: r.limit("Time to fill rests on %d filled roles only." % len(T))
+            r.track("roles", "open roles", [(d["role"], "filled" if t.date(d, "fill") else "") for d in t.rows], [(d["role"], "will be about %d days late" % k, "", []) for k, d, _ in slip])
             head.append("%s waits on a %s you will not have until about %s, %d days late." % (cell(slip[0][1].get("proj")) if not blank(slip[0][1].get("proj")) else "The team", cell(slip[0][1]["role"]), slip[0][2].isoformat(), slip[0][0]) if slip else "Open roles: %d. None is forecast to miss its date." % len(op))
             r.table("Projects that will slip because of hiring", ["Role", "Project", "Needed by", "Likely filled", "Days late"], [[d["role"], d.get("proj", ""), t.date(d, "need").isoformat(), due.isoformat(), k] for k, d, due in slip]); r.table("Open roles", ["Role", "Team", "Days open", "Likely filled"], op, 20)
             if slip and not r.d["next"]: r.next("Move the date of the project or bring in cover for the %s role." % cell(slip[0][1]["role"]), "hiring manager", today + dt.timedelta(days=7))
@@ -700,6 +815,7 @@ def m12(files, a, today):
                 if x is None or y is None or not (1 <= x <= 5 and 1 <= y <= 5): r.limit("Risk \"%s\" needs likelihood and impact from 1 to 5." % cell(d["risk"])); continue
                 R.append((x * y, d))
             R.sort(key=lambda z: -z[0]); r.table("Risks, worst first", ["Risk", "Score of 25", "Owner", "Fix by"], [[d["risk"], "%g" % s, d.get("owner") or "NO OWNER", d.get("due") or "NO DATE"] for s, d in R]); r.fact("risks", len(R)); r.evidence("Threat Model Currency", "%d risks scored, %d with an owner." % (len(R), sum(not blank(d.get("owner")) for _, d in R)))
+            r.track("risks", "risks", [(d["risk"], "") for d in t.rows], [(d["risk"], "nobody owns the fix", "", ["owner"]) for _, d in R if blank(d.get("owner"))], ["owner"] if t.has("owner") else [])
             if R: head.append("Top risk: %s." % cell(R[0][1]["risk"]))
             continue
         rows = []; nopia = []; low = []; unk = []; stopai = []; cnt = {}
@@ -721,6 +837,7 @@ def m12(files, a, today):
         rows.sort(key=lambda x: -x[0]); r.table("AI and connections to pause, because of the data they touch", ["Row", "AI use", "Data", "System"], stopai); r.table("Live without a privacy review", ["Row", "System", "Data", "Tier", "Review"], nopia); r.table("Labelled too low", ["Row", "Data", "Label now", "Should be"], low); r.table("Every data set and how to handle it", ["Row", "Data", "System", "Tier", "Handling", "Because"], [x[1] for x in rows], 40)
         head.append("%d data sets: %d Restricted, %d Confidential. %d live systems hold sensitive data with no privacy review on record.%s" % (len(rows), cnt.get(3, 0), cnt.get(2, 0), len({norm(x[1]) for x in nopia}), " AI uses to pause: %d." % len(stopai) if stopai else ""))
         r.fact("tiers", {TIERS[k]: v for k, v in cnt.items()}); r.fact("restricted_systems", sorted({x[1][2] for x in rows if x[0] == 3})); r.evidence("Data Classification Enforcement", "%d data sets placed in tiers, %d were labelled too low." % (len(rows), len(low))); r.evidence("PIA Gating", "%d sensitive data sets are live without a recorded privacy review." % len(nopia))
+        r.track("data sets", "data sets", [(d["name"], "") for d in t.rows], [(x[2], "live with no privacy review on record (%s)" % x[1], "", ["privacy review"]) for x in nopia], ["privacy review"] if t.has("pia") else [])
         if nopia: r.signal("PIA status signal", "event", "%d open privacy reviews." % len(nopia))
         inv = fact("M04", "tools", []); miss = [x for x in inv if norm(x) not in {norm(d["system"]) for d in t.rows}]
         if miss: r.read("M04", "The tool list has %d tools." % len(inv)); r.say("Tools in your Module 4 list with no data recorded here: %s." % ", ".join(cell(x) for x in miss[:12]))
@@ -729,7 +846,7 @@ def m12(files, a, today):
             seen = " ; ".join(norm(d.get("ai")) for d in t.rows); un = [x for x in reg if norm(x) not in seen]; r.read("M07", "The AI register holds %d uses." % len(reg))
             if un: r.say("AI uses in the Module 7 register with no data recorded here: %s." % ", ".join(cell(x) for x in un[:12]))
         if unk: r.limit("Not recognised and set to Internal until someone checks: %s." % "; ".join(cell(x) for x in unk[:8]))
-        if stopai: r.next("Pause \"%s\" until the data owner has assessed it." % cell(stopai[0][1]), "security lead", today)
+        if stopai: r.next("Pause \"%s\" until the data owner has assessed it." % cell(stopai[0][1]), "security lead", today, stopai[0][2])
         elif nopia: r.next("Do the privacy review for %s first." % cell(nopia[0][1]), "security lead", today + dt.timedelta(days=14))
     team = a.get("team") or {}
     need = ["incident lead", "backup lead", "system owner", "legal contact", "insurer contact", "communications"]; miss = [x for x in need if not team.get(x)]

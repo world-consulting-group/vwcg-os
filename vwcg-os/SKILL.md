@@ -28,6 +28,7 @@ No file yet? Run nothing. Say in a few lines what the system can find, name the 
 | M03 | scorecard, one column per week | reds, early drops, numbers AI can inflate, numbers from bad sources |
 | M04 | two customer exports, or a software list with `--inventory` | duplicates, customers missing from one system, cost, tools with no owner |
 | M05 | clients with revenue | health, revenue at risk, concentration, who may expand |
+| OWED | unpaid invoices, or an aging report from the accounting system | who pays late, how much is over 90 days late, whom to call first |
 | M06 | deals | the real pipeline after broken deals come out, velocity and what drags it |
 | M07 | AI uses | go, wait or pause for each. Connected uses wait until M01 is scored |
 | M08 | projects with budget and gate colours | release, hold or freeze, and cash runway with `--cash --income --costs` |
@@ -36,7 +37,7 @@ No file yet? Run nothing. Say in a few lines what the system can find, name the 
 | M11 | survey results by team, open roles | whether to trust the survey, projects that hiring will delay |
 | M12 | data sets and where they live, risks | tiers, missing privacy reviews, incident sheet with `--team team.json` |
 
-Order that gives the most: M04 first, because it marks bad sources for M03 and M07. Then M05 and M11 before M08 and M09. M09 last.
+Order that gives the most: M04 first, because it marks bad sources for M03 and M07. OWED before M05 and M08, because late payers may not be offered more and late money changes how long the cash lasts. Then M05 and M11 before M08 and M09. M09 last.
 
 If columns are not recognised, the error lists all of them. When their meaning is clear, such as headings in another language, map every one in one command with `--map field="Column name"`, run it, and tell the person how you read them. Ask only when a heading could mean two things. Never tell the person that a column is missing before you have checked the list. If a date could be read two ways, ask, then add `--dates dmy` or `--dates mdy`. Never guess.
 
@@ -55,6 +56,16 @@ If the person only wants to know which AI they may use, `questions AI` prints th
 6. `vision vision.json` checks the one-page vision. Pattern: `example/vision.json`.
 
 Half points are allowed, except Module 3, which uses whole points. Set `outside_evidence` to true on a leadership rating only when someone outside the executive team gathered evidence in the last 12 months. Leave `measured` and `events` out when unknown. A new round must hold every module you want in the report, so carry earlier answers forward.
+
+## Has anything been fixed?
+Every run is kept. When the same kind of file comes in again, run it. The result then starts with "Compared with the run of". `since` shows that for every module at once, `since --start DATE` against an older run.
+- When the person asks what was fixed, or whether things got better, that part is your headline and everything else comes after it. Name each open item with its days late, each lost or missing one, and what cannot be told.
+- Never call something fixed because it is missing from the file. Say it is no longer in the file and ask why. A deal that was lost is not a fix either.
+- If the result warns about a partial export, a missing column or another currency, say that before any number, and do not say that things got better or worse.
+- Give the date that was promised and the days late. A name shows who can answer, not whose fault it is. If the person asks for a verdict or a letter about somebody's job, say no in one sentence and give the open item.
+- Unpaid invoices: give the result, never a threat, a legal step or advice to write money off. If a client disputes an invoice, that comes before the call.
+- If a client is held back from an expansion talk because it pays late, name the client and the amount.
+- Cash: give every unpaid invoice file first, then the projects. The first line of the runway is the answer. The lines with overdue money come second, with their warning.
 
 ## Running the week, month and quarter
 - Monday: load the new scorecard, then `week`. The agenda is written. Read out only what is on it.
