@@ -1,0 +1,7 @@
+Procedure;Department;Owner;Last reviewed;Code;People who can do it
+New hire onboarding;HR;Sue;2026-11-01;HR-ONB-001;2
+Customer onboarding;CS;Tim;2026-06-01;CS-ONB-001;1
+Client kickoff;CS;Tim;2026-08-01;x;2
+Invoicing;Finance;Kay;2026-09-30;FI-INV-001;1
+Invoicing;Finance;Kay;2026-12-01;FI-INV-002;1
+Forklift dance;Ops;;;;3

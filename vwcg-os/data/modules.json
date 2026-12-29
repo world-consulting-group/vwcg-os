@@ -1,0 +1,2432 @@
+{
+ "M01": {
+  "name": "Intelligent Foundations",
+  "url": "https://phdblog.com/wcgos/intelligent-foundations/",
+  "dims": [
+   {
+    "name": "Financial Transparency",
+    "weight": 0.1,
+    "measures": "Monthly P&L and balance sheet produced by the 15th, budget vs actuals reviewed monthly, numbers reconciling across CRM, accounting, and board deck",
+    "a1": "Financials are late, manual, or contested. Leadership argues about whose numbers are right",
+    "a3": "Reliable monthly close and reporting exist. Some reconciliation gaps between systems. Assumptions rarely stress-tested",
+    "a5": "Investor-grade reporting cadence. Single source of truth. Assumptions named, tracked, and reviewed quarterly",
+    "block": "Vision Canvas block (weight 0.30)"
+   },
+   {
+    "name": "Documentation Completeness",
+    "weight": 0.1,
+    "measures": "Core processes documented and current. Strategy artifacts (canvas, pillars, KPI definitions) written down and referenceable by any manager",
+    "a1": "Strategy lives in the founder's head or a stale deck. Key processes undocumented",
+    "a3": "Strategy documented but partially stale. Core processes covered unevenly. Documentation effort is episodic",
+    "a5": "Single-page strategy referenceable without interpretation. Process documentation current within a 90-day cycle",
+    "block": "Vision Canvas block (weight 0.30)"
+   },
+   {
+    "name": "Pipeline and Forecast Reliability",
+    "weight": 0.1,
+    "measures": "Forecast vs actual variance over trailing 4 quarters, pipeline coverage ratios, CRM hygiene indicators",
+    "a1": "Forecast wrong most quarters. Pipeline inflated or unverifiable. Close dates and next steps missing",
+    "a3": "Forecast directionally right but with material variance. Pipeline hygiene enforced inconsistently",
+    "a5": "Forecast variance inside agreed tolerance for 4 or more consecutive quarters. Pipeline data trusted for capital decisions",
+    "block": "Vision Canvas block (weight 0.30)"
+   },
+   {
+    "name": "Strategic Foresight",
+    "weight": 0.05,
+    "measures": "Facilitated self-ratings per executive plus evidence review: frequency of proactive plan adjustments vs reactive change requests",
+    "a1": "Plans change only under pressure. Market shifts surface as emergencies",
+    "a3": "Some forward planning exists. Adjustments happen but often later than needed",
+    "a5": "Leadership anticipates shifts and adjusts plans before they become urgent. Reactive change requests are rare",
+    "block": "Leadership DNA Radar block (weight 0.30)"
+   },
+   {
+    "name": "Data-Driven Decision Making",
+    "weight": 0.05,
+    "measures": "Decision review sample: proportion of material decisions citing defined metrics vs intuition",
+    "a1": "Decisions run on instinct and seniority. Metrics consulted after the fact if at all",
+    "a3": "Data consulted for major decisions. Everyday calls still intuition-led. Some resistance to KPI accountability",
+    "a5": "Evidence is the default basis for decisions at every level. KPI frameworks welcomed, not resisted",
+    "block": "Leadership DNA Radar block (weight 0.30)"
+   },
+   {
+    "name": "Psychological Safety Provision",
+    "weight": 0.05,
+    "measures": "Pulse survey items, bad-news latency (how fast problems reach leadership), challenge behavior in meetings",
+    "a1": "Bad news is hidden or punished. Problems surface late. Meetings are performative agreement",
+    "a3": "Most staff will raise problems. Some topics remain unsafe. Escalation depends on the manager",
+    "a5": "Team members report bad news, challenge assumptions, and flag failures early and without fear",
+    "block": "Leadership DNA Radar block (weight 0.30)"
+   },
+   {
+    "name": "Change Advocacy",
+    "weight": 0.05,
+    "measures": "Behavior during recent change initiatives: visible sponsorship, resource commitment, follow-through vs quiet blocking",
+    "a1": "Leaders quietly block or wait out change. Sponsorship absent or nominal",
+    "a3": "Leaders support change when convenient. Sponsorship inconsistent across initiatives",
+    "a5": "Leaders actively champion operational change. They sponsor visibly, fund it, and hold the line through resistance",
+    "block": "Leadership DNA Radar block (weight 0.30)"
+   },
+   {
+    "name": "Accountability Rituals",
+    "weight": 0.05,
+    "measures": "Follow-through audit: commitments, deadlines, escalation protocols honored vs silently dropped",
+    "a1": "Commitments evaporate after meetings. Deadlines slide without consequence. Escalation is ad hoc",
+    "a3": "Core rituals exist (weekly reviews, action logs) but enforcement is uneven across leaders",
+    "a5": "Follow-through is consistent and visible. Reviews change behavior. Escalation protocols are used and trusted",
+    "block": "Leadership DNA Radar block (weight 0.30)"
+   },
+   {
+    "name": "Cross-Functional Collaboration",
+    "weight": 0.05,
+    "measures": "Handoff quality audit: frequency of dropped handoffs, duplicate work, interdepartmental escalations",
+    "a1": "Departments operate as silos. Handoffs drop routinely. Integration depends on heroics",
+    "a3": "Collaboration works between some pairs of leaders. Systemic handoff gaps persist",
+    "a5": "Work crosses departmental boundaries without handoff gaps. Shared metrics align the functions",
+    "block": "Leadership DNA Radar block (weight 0.30)"
+   },
+   {
+    "name": "Data Hygiene",
+    "weight": 0.1,
+    "measures": "Completeness, accuracy, and accessibility audit of core data stores, duplicate rates, stale-record share, access patterns",
+    "a1": "Data is incomplete, duplicated, and scattered. No single customer or revenue record is trusted",
+    "a3": "Core data mostly reliable in primary systems. Duplicates and stale records persist at the edges. Access uneven",
+    "a5": "Data is complete, accurate, and accessible. Quality monitored continuously. Downstream teams trust the numbers",
+    "block": "AI Readiness Index block (weight 0.40)"
+   },
+   {
+    "name": "Process Clarity",
+    "weight": 0.08,
+    "measures": "SOP coverage of core processes, documentation currency (reviewed within 90 days), observed vs documented process variance",
+    "a1": "Workflows exist only in people's heads. Execution varies person to person",
+    "a3": "Core processes documented but coverage or currency is uneven. Deviations common",
+    "a5": "Workflows documented, consistent, and measurable. Documentation current. Deviation data feeds improvement",
+    "block": "AI Readiness Index block (weight 0.40)"
+   },
+   {
+    "name": "Team Attitude Toward AI",
+    "weight": 0.08,
+    "measures": "Structured attitude survey (fear, indifference, curiosity, enthusiasm distribution), shadow-AI usage signals, participation in AI pilots",
+    "a1": "Dominant disposition is fear of replacement or active resistance. AI usage is covert",
+    "a3": "Mixed curiosity and caution. Pockets of enthusiasm. No shared narrative about the role of AI",
+    "a5": "Workforce embraces augmentation. Experimentation is open and supported. The AI narrative is shared",
+    "block": "AI Readiness Index block (weight 0.40)"
+   },
+   {
+    "name": "Compliance Baseline",
+    "weight": 0.08,
+    "measures": "Regulatory posture review across applicable regimes (GDPR, SOC2, HIPAA, or industry-specific), data classification practice, incident history",
+    "a1": "Compliance obligations improvised. No data classification. Exposure surfaces only in incidents",
+    "a3": "Baseline controls exist for the primary regime. Classification partial. Response procedures documented but untested",
+    "a5": "Regulatory posture current across applicable regimes. Classification practiced daily. Response procedures tested",
+    "block": "AI Readiness Index block (weight 0.40)"
+   },
+   {
+    "name": "Tool Stack Compatibility",
+    "weight": 0.06,
+    "measures": "System inventory: API availability, integration readiness, data portability per system, share of systems reachable through a governed hub",
+    "a1": "Key systems lack APIs or export paths. Data portability poor. Integration would require replacement",
+    "a3": "Most core systems integrable. Some legacy gaps. Portability varies by vendor",
+    "a5": "Systems API-ready and portable. Integration hub covers the core stack. New tools onboard through governance",
+    "block": "AI Readiness Index block (weight 0.40)"
+   }
+  ],
+  "secondary": [
+   {
+    "name": "Communication Consistency",
+    "a1": "Leaders give conflicting messages on priorities. Changes reach teams through rumor or not at all",
+    "a3": "The top team agrees on core messages, but they drift below it. Change announcements follow no set cadence",
+    "a5": "One message per change, repeated through set channels on a fixed cadence. Managers restate it accurately"
+   },
+   {
+    "name": "Inclusive Decision-Making",
+    "a1": "One or two people decide. Affected teams learn about decisions after the fact",
+    "a3": "Input is sought on major decisions, but inconsistently and without a record of dissent",
+    "a5": "Affected roles are consulted before decisions, dissent is recorded, and the rationale is shared"
+   },
+   {
+    "name": "Financial Discipline",
+    "a1": "Spending is decided ad hoc. Budgets are revised after the fact and success criteria get redefined",
+    "a3": "Budgets exist and are reviewed, but exceptions are common and loosely recorded",
+    "a5": "Spending follows pre-set gates. Exceptions are rare and recorded with a reason"
+   }
+  ],
+  "routes": [
+   {
+    "signal": "Financial Transparency",
+    "cond": "red",
+    "to": "M01",
+    "pb": "PB-M01-01",
+    "does": "Vision Alignment Reset (spine RT-M01-VC-RED)"
+   },
+   {
+    "signal": "Financial Transparency",
+    "cond": "red",
+    "to": "M09",
+    "pb": "PB-M09-01",
+    "does": "Monthly QOE with CFO and external advisor (RT-M09-QOE-RED)"
+   },
+   {
+    "signal": "Financial Transparency",
+    "cond": "amber",
+    "to": "M09",
+    "pb": "PB-M09-04",
+    "does": "Monthly QOE with flagged areas"
+   },
+   {
+    "signal": "Documentation Completeness",
+    "cond": "red",
+    "to": "M01",
+    "pb": "PB-M01-01",
+    "does": "Vision Alignment Reset"
+   },
+   {
+    "signal": "Documentation Completeness",
+    "cond": "red",
+    "to": "M09",
+    "pb": "PB-M09-01",
+    "does": "QOE exposure flagged for diligence"
+   },
+   {
+    "signal": "Pipeline and Forecast Reliability",
+    "cond": "red",
+    "to": "M01",
+    "pb": "PB-M01-01",
+    "does": "Vision Alignment Reset"
+   },
+   {
+    "signal": "Pipeline and Forecast Reliability",
+    "cond": "red",
+    "to": "M06",
+    "pb": "PB-M06-01",
+    "does": "Hardened CRM validation, stage aging 14 to 10 days, hygiene amber at 5% deviation, compressed follow-up cadences"
+   },
+   {
+    "signal": "Any DNA dimension",
+    "cond": "red",
+    "to": "M01",
+    "pb": "PB-M01-02",
+    "does": "Leadership Alignment Sprint (RT-M01-DNA-RED)"
+   },
+   {
+    "signal": "Strategic Foresight",
+    "cond": "red",
+    "to": "M10",
+    "pb": "PB-M10-01",
+    "does": "Anticipate elevated reactive change-request load"
+   },
+   {
+    "signal": "Data-Driven Decision Making",
+    "cond": "red",
+    "to": "M10",
+    "pb": "PB-M10-01",
+    "does": "Adjust adoption messaging for KPI-framework resistance"
+   },
+   {
+    "signal": "Psychological Safety Provision",
+    "cond": "red",
+    "to": "M11",
+    "pb": "PB-M11-01",
+    "does": "Psych-safety questions in every pulse cycle until improvement"
+   },
+   {
+    "signal": "Change Advocacy",
+    "cond": "red",
+    "to": "M10",
+    "pb": "PB-M10-01",
+    "does": "Adoption timelines doubled, executive sponsorship mandatory"
+   },
+   {
+    "signal": "Accountability Rituals",
+    "cond": "red",
+    "to": "M03",
+    "pb": "PB-M03-04",
+    "does": "Weekly KPI reviews at risk of becoming performative, tighten review format"
+   },
+   {
+    "signal": "Cross-Functional Collaboration",
+    "cond": "red",
+    "to": "M04",
+    "pb": "PB-M04-01",
+    "does": "Prioritize system integration over tool optimization"
+   },
+   {
+    "signal": "Data Hygiene",
+    "cond": "red",
+    "to": "M01",
+    "pb": "PB-M01-03",
+    "does": "Data Hygiene Remediation Sprint (RT-M01-AERI-DATA-RED)"
+   },
+   {
+    "signal": "Data Hygiene",
+    "cond": "red",
+    "to": "M04",
+    "pb": "PB-M04-02",
+    "does": "Data centralization before any AI project"
+   },
+   {
+    "signal": "Data Hygiene",
+    "cond": "red",
+    "to": "M03",
+    "pb": "PB-M03-01",
+    "does": "Constrain to high-confidence data sources only"
+   },
+   {
+    "signal": "Data Hygiene",
+    "cond": "red",
+    "to": "M07",
+    "pb": "PB-M07-02",
+    "does": "ML model deployment restricted"
+   },
+   {
+    "signal": "Data Hygiene",
+    "cond": "red",
+    "to": "M12",
+    "pb": "PB-M12-04",
+    "does": "M12 compliance audit frequency doubles"
+   },
+   {
+    "signal": "Process Clarity",
+    "cond": "red",
+    "to": "M01",
+    "pb": "PB-M01-04",
+    "does": "Process Clarity Sprint (RT-M01-AERI-PROCESS-RED)"
+   },
+   {
+    "signal": "Process Clarity",
+    "cond": "red",
+    "to": "M02",
+    "pb": "PB-M02-01",
+    "does": "SOP Codex shifts from optional to mandatory"
+   },
+   {
+    "signal": "Team Attitude Toward AI",
+    "cond": "red",
+    "to": "M01",
+    "pb": "PB-M01-05",
+    "does": "AI Attitude and Adoption Readiness Campaign"
+   },
+   {
+    "signal": "Team Attitude Toward AI",
+    "cond": "red",
+    "to": "M10",
+    "pb": "PB-M10-01",
+    "does": "AI-specific adoption campaign before deployment, micro-training rises from 3-5 to 10-15 assets"
+   },
+   {
+    "signal": "Compliance Baseline",
+    "cond": "red",
+    "to": "M01",
+    "pb": "PB-M01-06",
+    "does": "Compliance Baseline Remediation"
+   },
+   {
+    "signal": "Compliance Baseline",
+    "cond": "red",
+    "to": "M12",
+    "pb": "PB-M12-02",
+    "does": "Customer personal data defaults to Restricted tier, response windows compress from 72 to 24 hours"
+   },
+   {
+    "signal": "Tool Stack Compatibility",
+    "cond": "red",
+    "to": "M01",
+    "pb": "PB-M01-07",
+    "does": "Integration Architecture Reset"
+   },
+   {
+    "signal": "Tool Stack Compatibility",
+    "cond": "red",
+    "to": "M04",
+    "pb": "PB-M04-01",
+    "does": "Hub-and-Spoke architecture non-negotiable, Integration Steward at 10% FTE"
+   },
+   {
+    "signal": "AERI overall subscore",
+    "cond": "< 40 (AERI 0 to 100)",
+    "to": "M07",
+    "pb": "PB-M07-02",
+    "does": "No new AI deployments in M07. Foundation work in M02, M03, and M04 first (RT-M07-LOCKED)"
+   },
+   {
+    "signal": "AERI overall subscore",
+    "cond": "40-70 (AERI 0 to 100)",
+    "to": "M07",
+    "pb": "PB-M07-04",
+    "does": "Supervised pilots only (RT-M07-SUPERVISED)"
+   },
+   {
+    "signal": "AERI overall subscore",
+    "cond": "> 70 (AERI 0 to 100)",
+    "to": "M07",
+    "pb": "PB-M07-04",
+    "does": "Full capacity, standard governance (RT-M07-FULL)"
+   },
+   {
+    "signal": "DNA variance signal",
+    "cond": "largest pairwise gap > 3",
+    "to": "M01",
+    "pb": "PB-M01-02",
+    "does": "Leadership Alignment Sprint"
+   },
+   {
+    "signal": "AERI overall subscore",
+    "cond": "< 40 (AERI 0 to 100)",
+    "to": "M05",
+    "pb": "PB-M05-03",
+    "does": "Churn predictor and QBR generator run advisory only. The model never starts the escalation SOP, a person decides"
+   },
+   {
+    "signal": "AERI overall subscore",
+    "cond": "40-70 (AERI 0 to 100)",
+    "to": "M05",
+    "pb": "PB-M05-04",
+    "does": "Each churn flag starts the escalation SOP once a person confirms it. Monthly accuracy review"
+   },
+   {
+    "signal": "AERI overall subscore",
+    "cond": "> 70 (AERI 0 to 100)",
+    "to": "M05",
+    "pb": "PB-M05-04",
+    "does": "Churn predictor fires the escalation SOP automatically"
+   },
+   {
+    "signal": "AERI overall subscore",
+    "cond": "< 40 (AERI 0 to 100)",
+    "to": "M06",
+    "pb": "PB-M06-02",
+    "does": "Lead scoring advisory only with human approval. Proposal generator template-only"
+   },
+   {
+    "signal": "AERI overall subscore",
+    "cond": "< 40 (AERI 0 to 100)",
+    "to": "M02",
+    "pb": "PB-M02-01",
+    "does": "Draft-With-AI off. SOPs drafted by interview-and-write"
+   },
+   {
+    "signal": "Vision Canvas assumption broken",
+    "cond": "on event",
+    "to": "M08",
+    "pb": "PB-M08-02",
+    "does": "The linked gate KPI turns amber. A second consecutive checkpoint over the break condition turns it red and freezes the tranche"
+   },
+   {
+    "signal": "Compliance Baseline",
+    "cond": "red",
+    "to": "M07",
+    "pb": "PB-M07-02",
+    "does": "Models reading customer personal data run human-in-the-loop while red"
+   },
+   {
+    "signal": "AERI overall subscore",
+    "cond": "< 40 (AERI 0 to 100)",
+    "to": "M08",
+    "pb": "PB-M08-01",
+    "does": "Scenario modelling engine advisory only. No automated tier recommendations"
+   },
+   {
+    "signal": "AERI overall subscore",
+    "cond": "< 40 (AERI 0 to 100)",
+    "to": "M11",
+    "pb": "PB-M11-02",
+    "does": "Turnover model advisory only. HR reviews every flag before an intervention"
+   },
+   {
+    "signal": "AERI overall subscore",
+    "cond": "< 40 (AERI 0 to 100)",
+    "to": "M12",
+    "pb": "PB-M12-01",
+    "does": "Automated threat detection keeps running. A person reviews every alert"
+   },
+   {
+    "signal": "Communication Consistency (secondary DNA signal)",
+    "cond": "red",
+    "to": "M10",
+    "pb": "PB-M10-01",
+    "does": "Communication cadences extend and redundant channels activate"
+   },
+   {
+    "signal": "Inclusive Decision-Making (secondary DNA signal)",
+    "cond": "red",
+    "to": "M11",
+    "pb": "PB-M11-03",
+    "does": "Inclusion questions join the pulse"
+   },
+   {
+    "signal": "Financial Discipline (secondary DNA signal)",
+    "cond": "red",
+    "to": "M08",
+    "pb": "PB-M08-02",
+    "does": "Every gate KPI exception needs board-level sign-off"
+   },
+   {
+    "signal": "Communication Consistency (secondary DNA signal)",
+    "cond": "red",
+    "to": "M11",
+    "pb": "PB-M11-01",
+    "does": "Communication effectiveness questions join the next pulse, inside the survey calendar limit"
+   },
+   {
+    "signal": "M01.data_hygiene",
+    "cond": "red",
+    "to": "M02",
+    "pb": "PB-M02-01",
+    "does": "M02 prioritizes data-related SOPs (data entry, validation, ownership)"
+   }
+  ],
+  "playbooks": {
+   "PB-M01-01": {
+    "name": "Vision Alignment Reset",
+    "owner": "CEO with external facilitator, 2 weeks",
+    "outcome": "canvas published, five-for-five manager readback, three Pillar KPIs registered as M03 baseline seeds, VC dimensions rescored amber or better."
+   },
+   "PB-M01-02": {
+    "name": "Leadership Alignment Sprint",
+    "owner": "CEO with external facilitator, 4 weeks",
+    "outcome": "variance at or below 3 points on every dimension, or documented disagreement with a 90-day resolution owner, and no red target dimension at re-score."
+   },
+   "PB-M01-03": {
+    "name": "Data Hygiene Remediation Sprint",
+    "owner": "COO with data steward, 6 weeks",
+    "outcome": "quality measured and improved against baseline, named system of record per core entity, dimension rescored amber or better."
+   },
+   "PB-M01-04": {
+    "name": "Process Clarity Sprint",
+    "owner": "COO with SOP librarian designate, 4 weeks",
+    "outcome": "top 5 dependency-ranked processes documented and published, coverage percentage registered as a standing M02 metric, dimension rescored amber or better."
+   },
+   "PB-M01-05": {
+    "name": "AI Attitude and Adoption Readiness Campaign",
+    "owner": "CEO sponsor with HR/People lead, 6 weeks",
+    "outcome": "re-survey shows measurable movement with no segment majority fear, library live at 10 or more assets, dimension rescored amber or better."
+   },
+   "PB-M01-06": {
+    "name": "Compliance Baseline Remediation",
+    "owner": "COO with external compliance counsel as needed, 6 weeks",
+    "outcome": "regime owners named, Restricted default operating, top gaps closed, tabletop completed inside the window or failures logged with owners, dimension rescored amber or better."
+   },
+   "PB-M01-07": {
+    "name": "Integration Architecture Reset",
+    "owner": "COO with Integration Steward, 4 weeks",
+    "outcome": "inventory complete, readiness scored, architecture decision recorded, steward named, dimension rescored amber or better."
+   },
+   "PB-M01-08": {
+    "name": "Quarterly Recalibration and Amber Monitoring",
+    "owner": "COO as diagnostic steward with CEO participation, 3 days per quarter",
+    "outcome": "14 fresh scores logged and delivered to M13 Phase 2 on day 3, every red cell owned, every amber cell scheduled."
+   }
+  }
+ },
+ "M02": {
+  "name": "SOP Codex",
+  "url": "https://phdblog.com/wcgos/sop-codex/",
+  "dims": [
+   {
+    "name": "SOP Coverage",
+    "weight": 0.2,
+    "measures": "SOP Completion Percentage against the 14-area core-process checklist, page target 80%",
+    "a1": "Coverage below 30%. Critical processes live in heads",
+    "a3": "Coverage 30 to 80%. Core processes partially documented, gaps in at least one category",
+    "a5": "Coverage at or above 80%. All 14 areas assessed, gaps have owners and dates",
+    "block": "The Instrument"
+   },
+   {
+    "name": "Documentation Currency",
+    "weight": 0.2,
+    "measures": "Share of SOPs reviewed within 90 days, average days overdue",
+    "a1": "Reviews never happen. Most SOPs older than two quarters. Overdue average unmeasured",
+    "a3": "Review engine exists. Overdue average creeping. Some SOPs stale at recalibration",
+    "a5": "Every SOP re-validated inside 90 days. Overdue average near zero and trended",
+    "block": "The Instrument"
+   },
+   {
+    "name": "Findability and Taxonomy",
+    "weight": 0.2,
+    "measures": "Every SOP carries a taxonomy code (for example SA-ONB-004). Retrieval test: a sampled employee finds a needed SOP in under 2 minutes. SOPs surfaced inside CRM and helpdesk",
+    "a1": "Documents scattered across drives. Naming inconsistent. Finding an SOP is luck",
+    "a3": "Taxonomy codes applied to most SOPs. Search works. Surfacing inside tools partial",
+    "a5": "Full coded taxonomy. Fast retrieval verified by sampling. SOPs surface at moment of need in daily tools",
+    "block": "The Instrument"
+   },
+   {
+    "name": "Adoption Fidelity",
+    "weight": 0.2,
+    "measures": "Deviation incident rate per SOP, observed vs documented walkthroughs on sampled processes",
+    "a1": "Documented process and actual process diverge widely. Deviation unmeasured",
+    "a3": "Deviation tracked on key processes. Walkthroughs show drift between reviews",
+    "a5": "Deviation incidents trended per SOP. High-deviation SOPs get revised (the SOP is wrong, not the people). Walkthroughs confirm fidelity",
+    "block": "The Instrument"
+   },
+   {
+    "name": "SOP Production Capability",
+    "weight": 0.2,
+    "measures": "A named librarian role exists. Interview-to-draft workflow operates (AI-assisted when M07 state permits, manual otherwise). Time from interview to published SOP measured",
+    "a1": "Nobody owns documentation. New SOPs require a project",
+    "a3": "Librarian named. Workflow exists but slow or bypassed",
+    "a5": "Librarian-owned pipeline. Interview-to-publish in days not weeks. Mode matches M07 governance state",
+    "block": "The Instrument"
+   }
+  ],
+  "secondary": [],
+  "routes": [
+   {
+    "signal": "SOP Coverage",
+    "cond": "red",
+    "to": "M02",
+    "pb": "PB-M02-01",
+    "does": "Documentation Sprint (RT-M02-COVERAGE-RED)"
+   },
+   {
+    "signal": "SOP Coverage",
+    "cond": "red",
+    "to": "M09",
+    "pb": "PB-M09-03",
+    "does": "Key-person risk exposure flagged for diligence"
+   },
+   {
+    "signal": "Documentation Currency",
+    "cond": "red",
+    "to": "M02",
+    "pb": "PB-M02-02",
+    "does": "Review Engine Restoration (RT-M02-CURRENCY-RED)"
+   },
+   {
+    "signal": "Documentation Currency",
+    "cond": "red",
+    "to": "M01",
+    "pb": "PB-M01-08",
+    "does": "Overdue average is evidence for the M01 Process Clarity anchor review at the next recalibration"
+   },
+   {
+    "signal": "Documentation Currency",
+    "cond": "red",
+    "to": "M03",
+    "pb": "PB-M03-01",
+    "does": "Stale SOPs produce stale KPIs (RT-M03-BASELINE-RED)"
+   },
+   {
+    "signal": "Findability and Taxonomy",
+    "cond": "red",
+    "to": "M02",
+    "pb": "PB-M02-01",
+    "does": "Documentation Sprint"
+   },
+   {
+    "signal": "Findability and Taxonomy",
+    "cond": "red",
+    "to": "M10",
+    "pb": "PB-M10-02",
+    "does": "Moment-of-need surfacing gaps route to adoption work"
+   },
+   {
+    "signal": "Adoption Fidelity",
+    "cond": "red",
+    "to": "M02",
+    "pb": "PB-M02-03",
+    "does": "Deviation Response (RT-M02-FIDELITY-RED)"
+   },
+   {
+    "signal": "Adoption Fidelity",
+    "cond": "red",
+    "to": "M10",
+    "pb": "PB-M10-01",
+    "does": "If the SOP is right but unfollowed, routes to change adoption"
+   },
+   {
+    "signal": "SOP Production Capability",
+    "cond": "red",
+    "to": "M02",
+    "pb": "PB-M02-01",
+    "does": "Documentation Sprint"
+   },
+   {
+    "signal": "SOP Production Capability",
+    "cond": "red",
+    "to": "M07",
+    "pb": "PB-M07-02",
+    "does": "Draft-With-AI governance state check, manual mode if AERI below 40"
+   },
+   {
+    "signal": "SOP revision signal",
+    "cond": "on event",
+    "to": "M10",
+    "pb": "PB-M10-02",
+    "does": "Micro-training update, team communication, Day 7 pulse check (RT-M02-REVISION-M10)"
+   }
+  ],
+  "playbooks": {
+   "PB-M02-01": {
+    "name": "Documentation Sprint (Coverage)",
+    "owner": "COO with SOP librarian designate, 6 weeks",
+    "outcome": "completion percentage measurably up from baseline with the quota plan on track, librarian operating, every published SOP coded, owned, and review-dated."
+   },
+   "PB-M02-02": {
+    "name": "Review Engine Restoration",
+    "owner": "SOP librarian, 3 weeks",
+    "outcome": "backlog cleared or on a dated quota plan, reminder automation live, average days overdue trending down."
+   },
+   "PB-M02-03": {
+    "name": "Deviation Response (Adoption Fidelity)",
+    "owner": "COO with SOP librarian, 3 weeks per targeted cluster",
+    "outcome": "cluster deviation rate measurably reduced, each incident dispositioned, 30-day re-measure on file."
+   },
+   "PB-M02-04": {
+    "name": "Codex Monitoring (Amber Path)",
+    "owner": "SOP librarian, standing, with a 30-day pulse check for each amber dimension and green maintenance at the next M13 cycle",
+    "outcome": "every amber has a scheduled pulse check and owner, no amber persists two checks without an escalation decision."
+   }
+  }
+ },
+ "M03": {
+  "name": "KPI Precision Grid",
+  "url": "https://phdblog.com/wcgos/kpi-precision-grid/",
+  "dims": [
+   {
+    "name": "Metric Ownership",
+    "weight": 0.2,
+    "measures": "Count of roles with at most three assigned KPIs (one leading, one lagging, early-warning optional) and a named owner per metric, divided by total measured roles",
+    "a1": "Metrics exist at department level or above. Nobody is individually accountable for any number",
+    "a3": "Leadership roles have named metrics. Individual seats partially covered. Some metrics still ownerless",
+    "a5": "Every measured role has at most three KPIs with a named owner. Each person can state their numbers",
+    "block": "The Instrument"
+   },
+   {
+    "name": "Leading Indicator Coverage",
+    "weight": 0.2,
+    "measures": "Share of tracked KPIs that are leading or early-warning vs lagging. Leadership can name their top three leading indicators",
+    "a1": "Dashboard is all lagging (revenue, churn, EBITDA). Leadership cannot name three leading indicators",
+    "a3": "Leading indicators exist for core roles. Early-warning coverage spotty. Lagging still dominate reviews",
+    "a5": "Every role has its leading and lagging pair, with an early-warning indicator where one is defined. Leading indicators drive the weekly conversation",
+    "block": "The Instrument"
+   },
+   {
+    "name": "Baseline Snapshot Integrity",
+    "weight": 0.15,
+    "measures": "T-Zero snapshot exists for every tracked metric. Each passed the trust check (would you bet your bonus on this number). Snapshot age within one quarter",
+    "a1": "No baseline exists or numbers are contested. Improvement claims are unverifiable",
+    "a3": "Baseline exists for most metrics. Some failed the trust check and are still tracked anyway",
+    "a5": "Complete T-Zero snapshot, every metric trust-checked, refreshed each recalibration cycle",
+    "block": "The Instrument"
+   },
+   {
+    "name": "Alert Threshold Discipline",
+    "weight": 0.15,
+    "measures": "Share of KPIs with configured 5 and 10% thresholds. Alerts actually fire to owner and manager. Green metrics stay silent (no alert fatigue)",
+    "a1": "No thresholds configured. Variances surface in meetings weeks late, if at all",
+    "a3": "Thresholds on core metrics. Alerts fire but routing to downstream modules is manual or inconsistent",
+    "a5": "All KPIs thresholded. Alerts auto-route to owner and manager within hours. Only amber and red generate alerts",
+    "block": "The Instrument"
+   },
+   {
+    "name": "Weekly Review Cadence",
+    "weight": 0.15,
+    "measures": "Huddle held weekly. Agenda restricted to amber and red metrics. Fixed format followed (number, cause, plan, one question round, owner and deadline recorded)",
+    "a1": "Reviews are irregular, narrative, or cover green numbers. No fixed format",
+    "a3": "Weekly huddle happens most weeks. Format drifts. Green metrics creep onto the agenda",
+    "a5": "Huddle never misses. Amber and red only. Format holds. Meetings end with owners and deadlines, not discussion",
+    "block": "The Instrument"
+   },
+   {
+    "name": "Action Closure Rate",
+    "weight": 0.15,
+    "measures": "Share of huddle action items with owner and deadline that are closed by the Friday close-out or carried with explicit reason",
+    "a1": "Action items evaporate. Same red metrics discussed week after week with no change",
+    "a3": "Most actions have owners. Closure tracked loosely. Carries happen without reasons",
+    "a5": "Every action has owner and deadline. Closure verified weekly. Carries require explicit justification",
+    "block": "The Instrument"
+   }
+  ],
+  "secondary": [],
+  "routes": [
+   {
+    "signal": "Metric Ownership",
+    "cond": "red",
+    "to": "M03",
+    "pb": "PB-M03-02",
+    "does": "Role-Metric Mapping Workshop (RT-M03-OWNERSHIP-RED)"
+   },
+   {
+    "signal": "Leading Indicator Coverage",
+    "cond": "red",
+    "to": "M03",
+    "pb": "PB-M03-02",
+    "does": "Role-Metric Mapping Workshop"
+   },
+   {
+    "signal": "Baseline Snapshot Integrity",
+    "cond": "red",
+    "to": "M03",
+    "pb": "PB-M03-01",
+    "does": "Baseline Snapshot Build (RT-M03-BASELINE-RED)"
+   },
+   {
+    "signal": "Baseline Snapshot Integrity",
+    "cond": "red",
+    "to": "M04",
+    "pb": "PB-M04-02",
+    "does": "If distrust traces to integration data quality, escalate to M04 Data Quality Monitor findings"
+   },
+   {
+    "signal": "Alert Threshold Discipline",
+    "cond": "red",
+    "to": "M03",
+    "pb": "PB-M03-03",
+    "does": "Variance Alert Engine Tuning (RT-M03-ALERT-RED)"
+   },
+   {
+    "signal": "Alert Threshold Discipline",
+    "cond": "red",
+    "to": "M01",
+    "pb": "PB-M01-08",
+    "does": "Measurement layer flagged unreliable at next heat-map recalibration"
+   },
+   {
+    "signal": "Weekly Review Cadence",
+    "cond": "red",
+    "to": "M03",
+    "pb": "PB-M03-04",
+    "does": "Huddle Restoration (RT-M03-CADENCE-RED)"
+   },
+   {
+    "signal": "Weekly Review Cadence",
+    "cond": "red",
+    "to": "M13",
+    "pb": "PB-M13-02",
+    "does": "Weekly routing mechanism broken, M13 execution rhythm degraded"
+   },
+   {
+    "signal": "Action Closure Rate",
+    "cond": "red",
+    "to": "M03",
+    "pb": "PB-M03-04",
+    "does": "Huddle Restoration"
+   },
+   {
+    "signal": "Action Closure Rate",
+    "cond": "red",
+    "to": "M01",
+    "pb": "PB-M01-02",
+    "does": "Check DNA Accountability Rituals dimension, closure failure is often behavioral"
+   },
+   {
+    "signal": "Variance alert (pipeline metric)",
+    "cond": "red (M03 directional scale)",
+    "to": "M06",
+    "pb": "PB-M06-03",
+    "does": "War-room protocol (RT-M03-RED-PIPELINE)"
+   },
+   {
+    "signal": "Variance alert (gate KPI, two consecutive checkpoints)",
+    "cond": "red (M03 directional scale)",
+    "to": "M08",
+    "pb": "PB-M08-02",
+    "does": "Freeze protocol (RT-M03-RED-GATE)"
+   },
+   {
+    "signal": "Variance alert (people metric)",
+    "cond": "red (M03 directional scale)",
+    "to": "M11",
+    "pb": "PB-M11-02",
+    "does": "Escalation with accelerated 1:1s (RT-M03-RED-PEOPLE)"
+   },
+   {
+    "signal": "Variance alert (any metric)",
+    "cond": "amber (M03 directional scale)",
+    "to": "M03",
+    "pb": "PB-M03-04",
+    "does": "30-day pulse-check monitoring (RT-M03-AMBER-ANY)"
+   },
+   {
+    "signal": "New KPI deployed",
+    "cond": "on event",
+    "to": "M10",
+    "pb": "PB-M10-01",
+    "does": "M10 runs a calibrated adoption sprint, subject to the M10 materiality threshold"
+   }
+  ],
+  "playbooks": {
+   "PB-M03-01": {
+    "name": "Baseline Snapshot Build",
+    "owner": "finance lead with COO, 3 weeks",
+    "outcome": "T-Zero snapshot published, 100% of tracked metrics trust-checked, owners confirmed in writing, pillar mapping complete."
+   },
+   "PB-M03-02": {
+    "name": "Role-Metric Mapping Workshop",
+    "owner": "COO as facilitator with finance representative, 4 weeks",
+    "outcome": "every measured role at max three KPIs with named owner, leading and lagging present per role, finance sign-off, thresholds configured, first huddle held."
+   },
+   "PB-M03-03": {
+    "name": "Variance Alert Engine Tuning",
+    "owner": "RevOps lead, 2 weeks",
+    "outcome": "all grid metrics thresholded, three downstream routes tested end-to-end, green silent, config documented for quarterly review."
+   },
+   "PB-M03-04": {
+    "name": "Huddle Restoration and Amber Monitoring",
+    "owner": "COO, 2 weeks to restore. Monitoring then continues as the standing path, with a 30-day pulse check for amber dimensions",
+    "outcome": "two consecutive format-clean huddles, Friday close-out running, 100% of new action items carry owner and deadline, amber pulse checks scheduled."
+   }
+  }
+ },
+ "M04": {
+  "name": "Integrated Tech Stack",
+  "url": "https://phdblog.com/wcgos/integrated-tech-stack/",
+  "dims": [
+   {
+    "name": "Architecture Pattern Fit",
+    "weight": 0.2,
+    "measures": "Current pattern identified (point-to-point, hub-and-spoke, warehouse). Pattern matches the M01-required configuration when AERI tool stack compatibility is red. Blueprint diagram exists and passes the 60-second new-hire test",
+    "a1": "Point-to-point spaghetti at 10 or more tools. No blueprint. A change in one system breaks three others",
+    "a3": "Hub exists but workflow sprawl unmanaged (the 80-workflow pattern). Blueprint partial",
+    "a5": "Pattern matches M01 diagnostic constraint. Single blueprint shows every system, connection, and data flow. 60-second test passes",
+    "block": "The Instrument"
+   },
+   {
+    "name": "System Inventory Completeness",
+    "weight": 0.2,
+    "measures": "System Inventory Sheet covers every tool with all five fields: owner, API access availability, data objects captured, refresh cadence, monthly cost. Sheet current within the quarter",
+    "a1": "No inventory. Tool count unknown within a range. Owners unnamed",
+    "a3": "Inventory exists for major tools. Fields incomplete. Refresh ad hoc",
+    "a5": "Every tool inventoried with all five fields. Sheet current and diligence-ready for M09",
+    "block": "The Instrument"
+   },
+   {
+    "name": "Data Quality Monitor Performance",
+    "weight": 0.2,
+    "measures": "All three checks live: row-count parity (1% threshold), nightly duplicate bot, 15-minute latency alert. Alert acknowledgement by Integration Steward tracked",
+    "a1": "No checks. Dashboards show numbers nobody trusts",
+    "a3": "Some checks live. Thresholds or ownership unclear. Duplicates found manually",
+    "a5": "All three checks automated with page thresholds. Steward acknowledges alerts. Downstream modules (M03, M05, M06, M07, M11) consume trusted data",
+    "block": "The Instrument"
+   },
+   {
+    "name": "Change Control Governance",
+    "weight": 0.2,
+    "measures": "Change-control SOP exists as a coded M02 entry with 90-day review. Schema change tickets used. Changes tested in staging before deploy. Integration Steward reviews downstream impact",
+    "a1": "Changes made live with no review. Broken integrations discovered by downstream modules",
+    "a3": "SOP documented but bypassed under time pressure. Staging inconsistent",
+    "a5": "Every change ticketed, impact-reviewed, staging-tested. SOP current in the M02 codex. Zero unreviewed production changes in the quarter",
+    "block": "The Instrument"
+   },
+   {
+    "name": "Shadow IT Containment",
+    "weight": 0.2,
+    "measures": "Quarterly SaaS discovery scan run. Unauthorized tools found per scan trending. CFO and CISO signoff enforced for net-new platforms",
+    "a1": "No scans. Teams adopt tools freely. Unknown data flows outside the hub",
+    "a3": "Scans happen but findings lack remediation. Signoff policy partial",
+    "a5": "Quarterly scans with remediation log. Net-new platforms blocked without CFO plus CISO signoff. All adopted tools enter the governed hub",
+    "block": "The Instrument"
+   }
+  ],
+  "secondary": [],
+  "routes": [
+   {
+    "signal": "Architecture Pattern Fit",
+    "cond": "red",
+    "to": "M04",
+    "pb": "PB-M04-01",
+    "does": "Hub-and-Spoke Consolidation Sprint (RT-M04-ARCHITECTURE-RED)"
+   },
+   {
+    "signal": "Architecture Pattern Fit",
+    "cond": "red",
+    "to": "M01",
+    "pb": "PB-M01-08",
+    "does": "Confirm the M01 Tool Stack Compatibility red that forces Hub-and-Spoke"
+   },
+   {
+    "signal": "System Inventory Completeness",
+    "cond": "red",
+    "to": "M04",
+    "pb": "PB-M04-01",
+    "does": "Hub-and-Spoke Consolidation Sprint"
+   },
+   {
+    "signal": "System Inventory Completeness",
+    "cond": "red",
+    "to": "M09",
+    "pb": "PB-M09-03",
+    "does": "M09 marks systems-map evidence stale in the diligence assembly until M04 inventory is amber"
+   },
+   {
+    "signal": "Data Quality Monitor Performance",
+    "cond": "red",
+    "to": "M04",
+    "pb": "PB-M04-02",
+    "does": "Data Quality Monitor Standup (RT-M04-DATA-QUALITY-RED)"
+   },
+   {
+    "signal": "Data Quality Monitor Performance",
+    "cond": "red",
+    "to": "M03",
+    "pb": "PB-M03-01",
+    "does": "M03 restricts the baseline to metrics whose source passed the M04 parity check"
+   },
+   {
+    "signal": "Data Quality Monitor Performance",
+    "cond": "red",
+    "to": "M07",
+    "pb": "PB-M07-02",
+    "does": "M07 blocks new deployments that read from sources failing the Data Quality Monitor"
+   },
+   {
+    "signal": "Change Control Governance",
+    "cond": "red",
+    "to": "M04",
+    "pb": "PB-M04-03",
+    "does": "Change Control and Steward Activation (RT-M04-CHANGE-CONTROL-RED)"
+   },
+   {
+    "signal": "Change Control Governance",
+    "cond": "red",
+    "to": "M02",
+    "pb": "PB-M02-01",
+    "does": "Change-control SOP must be a coded M02 codex entry with 90-day review"
+   },
+   {
+    "signal": "Shadow IT Containment",
+    "cond": "red",
+    "to": "M04",
+    "pb": "PB-M04-03",
+    "does": "Change Control and Steward Activation"
+   },
+   {
+    "signal": "Shadow IT Containment",
+    "cond": "red",
+    "to": "M08",
+    "pb": "PB-M08-01",
+    "does": "Net-new platform spend must fit an M08 funding tier"
+   },
+   {
+    "signal": "Shadow IT Containment",
+    "cond": "red",
+    "to": "M12",
+    "pb": "PB-M12-02",
+    "does": "M12 runs a discovery scan for tools in use without a completed PIA"
+   },
+   {
+    "signal": "New-integration signal",
+    "cond": "on event",
+    "to": "M12",
+    "pb": "PB-M12-02",
+    "does": "PIA before connect, CFO plus CISO signoff evidence (RT-M04-NEW-INTEGRATION-M12)"
+   },
+   {
+    "signal": "Integration go-live",
+    "cond": "on event",
+    "to": "M10",
+    "pb": "PB-M10-01",
+    "does": "M10 runs a calibrated adoption sprint, subject to the M10 materiality threshold"
+   }
+  ],
+  "playbooks": {
+   "PB-M04-01": {
+    "name": "Hub-and-Spoke Consolidation Sprint (Architecture / Inventory)",
+    "owner": "Integration Steward (10% FTE minimum on red) with COO sponsor, 8 weeks",
+    "outcome": "blueprint passes the 60-second test, every tool inventoried with five fields, critical flows through the governed hub, steward operating at allocated FTE."
+   },
+   "PB-M04-02": {
+    "name": "Data Quality Monitor Standup (Data Quality)",
+    "owner": "Integration Steward, 3 weeks",
+    "outcome": "all three checks live with page thresholds, findings triaged, signal flowing to M03, alert acknowledgement log started."
+   },
+   "PB-M04-03": {
+    "name": "Change Control and Steward Activation (Governance / Shadow IT)",
+    "owner": "Integration Steward with COO, CFO and CISO for net-new signoff, 4 weeks",
+    "outcome": "SOP coded in M02 and in use, zero unreviewed production changes since activation, first scan complete with remediation log, signoff path demonstrated on a live request."
+   },
+   "PB-M04-04": {
+    "name": "Stack Hygiene and Amber Monitoring (Amber Path)",
+    "owner": "Integration Steward, standing, with a 30-day pulse check for each amber dimension and green maintenance at the next M13 cycle",
+    "outcome": "quarterly cycle completed, scan logged, inventory refreshed, SOP current, M13 recalibration fed."
+   }
+  }
+ },
+ "M05": {
+  "name": "Client Success Loop",
+  "url": "https://phdblog.com/wcgos/client-success-loop/",
+  "dims": [
+   {
+    "name": "Journey Map Operability",
+    "weight": 0.2,
+    "measures": "All five phases (kickoff, first-value, adoption deepening, value validation, expansion) mapped with named CRM owner, due date that triggers a task, and success metric feeding the health score",
+    "a1": "Journey undocumented or wall-decoration. No owners, no dates, no metrics",
+    "a3": "Map exists with owners. Task triggers and metric feeds partial",
+    "a5": "Every milestone owned, dated, task-triggering, and metric-feeding. Onboarding, first-value, and renewal SOPs coded in M02",
+    "block": "The Instrument"
+   },
+   {
+    "name": "Health Score Integrity",
+    "weight": 0.2,
+    "measures": "Composite uses all four dimensions (usage, outcome, relationship, financial). Weights calibrated from historical churn data. Weekly automated recalculation. Traffic-light consistent with M03 and M08",
+    "a1": "Single-metric tracking (NPS only) or none. Silent churn arrives as surprise",
+    "a3": "Four-dimension composite exists but manual, stale, or uncalibrated",
+    "a5": "Four-dimension composite auto-recalculated weekly. Weights calibrated. Amber and red alerts route to account owner and manager",
+    "block": "The Instrument"
+   },
+   {
+    "name": "First-Value Discipline",
+    "weight": 0.2,
+    "measures": "First-value window defined per offer. Time-to-first-value measured per client. Retention tracked against the 85% target, inside and outside the window. Time-to-provision feeds the M03 baseline snapshot",
+    "a1": "First-value undefined. Onboarding drifts. Early churn unexplained",
+    "a3": "Window defined and measured. Breaches common and unrouted",
+    "a5": "Window defined, measured, and improving. Breaches trigger intervention. Split validated against own cohort data",
+    "block": "The Instrument"
+   },
+   {
+    "name": "Churn Predictor Governance",
+    "weight": 0.2,
+    "measures": "Predictor registered in the M07 AI Register with model and business owners. Activation mode matches M01 AERI tier (below 40 human-in-the-loop, 40 to 70 supervised, above 70 automatic). Overrides documented with the 20% rule tracked. Quarterly bias and drift audits run",
+    "a1": "No predictor, or one deployed on technical readiness alone ignoring AERI state",
+    "a3": "Predictor live and registered. Override tracking or audit cadence lapses",
+    "a5": "Tiered activation matches AERI. Overrides documented with 20% rule enforced. Quarterly audits clean. Escalation SOP fires on 0.6 within time bounds",
+    "block": "The Instrument"
+   },
+   {
+    "name": "Expansion and Concentration Routing",
+    "weight": 0.2,
+    "measures": "QBR cadence held with ROI-first flow. Three-green expansion signals route to M06 pipeline. Concentration data feeds M09 weekly. Health data visible to M08 revenue-side gates",
+    "a1": "Success data siloed in the success team. Expansion opportunistic. Concentration unmeasured",
+    "a3": "QBRs happen. Routing to M06 and M09 manual or partial",
+    "a5": "Three-green expansion flags auto-route to M06 as highest-probability leads. Concentration feeds M09 current weekly. Health informs M08 gates",
+    "block": "The Instrument"
+   }
+  ],
+  "secondary": [],
+  "routes": [
+   {
+    "signal": "Journey Map Operability",
+    "cond": "red",
+    "to": "M05",
+    "pb": "PB-M05-02",
+    "does": "First-Value Acceleration (RT-M05-FIRST-VALUE-RED)"
+   },
+   {
+    "signal": "Journey Map Operability",
+    "cond": "red",
+    "to": "M02",
+    "pb": "PB-M02-01",
+    "does": "Onboarding, first-value, and renewal processes must be coded SOPs"
+   },
+   {
+    "signal": "Health Score Integrity",
+    "cond": "red",
+    "to": "M05",
+    "pb": "PB-M05-01",
+    "does": "Health Score Build (RT-M05-HEALTH-SCORE-RED)"
+   },
+   {
+    "signal": "Health Score Integrity",
+    "cond": "red",
+    "to": "M04",
+    "pb": "PB-M04-02",
+    "does": "M04 runs a parity and duplicate check on the CRM, support and usage sources feeding health scores"
+   },
+   {
+    "signal": "First-Value Discipline",
+    "cond": "red",
+    "to": "M05",
+    "pb": "PB-M05-02",
+    "does": "First-Value Acceleration"
+   },
+   {
+    "signal": "Churn Predictor Governance",
+    "cond": "red",
+    "to": "M05",
+    "pb": "PB-M05-03",
+    "does": "Escalation and Churn Response Activation (RT-M05-CHURN-ESCALATION-RED)"
+   },
+   {
+    "signal": "Churn Predictor Governance",
+    "cond": "red",
+    "to": "M07",
+    "pb": "PB-M07-01",
+    "does": "M07 registers or re-registers the churn predictor and QBR generator with both owners"
+   },
+   {
+    "signal": "Expansion and Concentration Routing",
+    "cond": "red",
+    "to": "M05",
+    "pb": "PB-M05-01",
+    "does": "Health Score Build"
+   },
+   {
+    "signal": "Expansion and Concentration Routing",
+    "cond": "red",
+    "to": "M06",
+    "pb": "PB-M06-02",
+    "does": "M06 stops taking expansion leads from M05 until routing is amber"
+   },
+   {
+    "signal": "Expansion and Concentration Routing",
+    "cond": "red",
+    "to": "M09",
+    "pb": "PB-M09-01",
+    "does": "M09 marks concentration evidence unverified until M05 routing is amber"
+   },
+   {
+    "signal": "Concentration signal",
+    "cond": ">= 15% of trailing-12-month revenue",
+    "to": "M09",
+    "pb": "PB-M09-01",
+    "does": "Single client at or above 15% of trailing-12-month revenue becomes an M09 valuation input"
+   },
+   {
+    "signal": "Churn probability",
+    "cond": ">= 0.6 on a client tied to a funded project (model probability)",
+    "to": "M08",
+    "pb": "PB-M08-03",
+    "does": "Opens a hold review of that project's next tranche at the next Forum. Release still follows the two-checkpoint evidence rule"
+   },
+   {
+    "signal": "Client expansion signal",
+    "cond": "on event",
+    "to": "M06",
+    "pb": "PB-M06-02",
+    "does": "Client becomes a priority lead unless M05 routing is red or its revenue share reaches the concentration threshold"
+   }
+  ],
+  "playbooks": {
+   "PB-M05-01": {
+    "name": "Health Score Build (Score Integrity)",
+    "owner": "VP of Customer Success with data/ML support, 4 weeks",
+    "outcome": "composite auto-recalculating weekly, weights calibrated and logged, alerts firing, health visible outside the success team."
+   },
+   "PB-M05-02": {
+    "name": "First-Value Acceleration (Journey / First-Value)",
+    "owner": "VP of Customer Success with onboarding lead, 5 weeks",
+    "outcome": "window defined and measured, journey map actionable in the CRM, in-window retention tracked against the page split, breach alerts live."
+   },
+   "PB-M05-03": {
+    "name": "Escalation and Churn Response Activation (Predictor Governance)",
+    "owner": "VP of Customer Success as Business Owner with data/ML Model Owner, 4 weeks",
+    "outcome": "predictor registered with both owners, activation mode matches AERI tier, test-fired escalation met every time bound, override log running with the 20% rule, audits scheduled."
+   },
+   "PB-M05-04": {
+    "name": "Retention Loop Monitoring (Amber Path)",
+    "owner": "VP of Customer Success, standing, with a 30-day pulse check for each amber dimension and green maintenance at the next M13 cycle",
+    "outcome": "weekly and quarterly cycles running without gaps, routing verified to M06 and M09, trends feeding M13."
+   }
+  }
+ },
+ "M06": {
+  "name": "Sales Velocity Engine",
+  "url": "https://phdblog.com/wcgos/sales-velocity-engine/",
+  "dims": [
+   {
+    "name": "Pipeline Hygiene Enforcement",
+    "weight": 0.2,
+    "measures": "All four rules enforced by CRM validation that blocks saves. Nightly stale-opportunity script notifies managers. Weekly Hygiene Score audited by the Sales Ops Data Steward. Hardening profile activates on M01 pipeline-accuracy red",
+    "a1": "Rules absent or advisory. Deals without close dates or next steps. Forecast inflated",
+    "a3": "Rules documented. Validation partial. Hygiene score computed but unowned",
+    "a5": "Validation blocks saves on all four rules. Hygiene score audited weekly. Hardened profile (10-day aging, 5% amber) activates on a confirmed M01 red",
+    "block": "The Instrument"
+   },
+   {
+    "name": "Follow-Up Speed and Cadence",
+    "weight": 0.2,
+    "measures": "Cadence deployed and tracked per opportunity. Inbound SLO measured and reported as an M03 KPI. Custom-line requirement enforced in sequences",
+    "a1": "Follow-up ad hoc. Inbound response measured in hours or never",
+    "a3": "Cadence exists. Adherence uneven. SLO measured but breaches unrouted",
+    "a5": "Cadence adherence tracked. Every inbound lead inside 10 minutes. SLO breaches route via M03 variance alerts to intervention",
+    "block": "The Instrument"
+   },
+   {
+    "name": "Velocity Metric Integrity",
+    "weight": 0.2,
+    "measures": "Cycle length, win rate, and PV2 computed from enforced-clean data. PV2 on a BI card with trend and daily digest. Red PV2 activates the weekly war-room that diagnoses the dragging component",
+    "a1": "Metrics computed from dirty data or not at all. Surprises at quarter end",
+    "a3": "PV2 displayed. War-room ad hoc. Component diagnosis skipped",
+    "a5": "PV2 trusted because hygiene is enforced. Red activates the war-room within the week. Diagnosis and intervention logged",
+    "block": "The Instrument"
+   },
+   {
+    "name": "Lead Scoring and AI Governance",
+    "weight": 0.2,
+    "measures": "Scoring tiers route 80+ to AE, 60-79 to nurture, below 60 to marketing. Overrides capped at plus or minus 10 with reasons and frequency tracked. Both AI deployments registered in M07 with dual ownership. Mode matches M01 AERI tier",
+    "a1": "No scoring or unmanaged gut-feel routing. AI deployed without governance",
+    "a3": "Tiers live. Override tracking or M07 registration incomplete",
+    "a5": "Tiers enforced. Override log drives retraining. Quarterly bias audits run. AERI gating respected (recommendation-only below 40)",
+    "block": "The Instrument"
+   },
+   {
+    "name": "Downstream Routing Health",
+    "weight": 0.2,
+    "measures": "PV2 feeds M08 revenue-side gate KPIs. Lost reason patterns route to M01 quarterly diagnostic. Hygiene Score and SLO registered as M03 KPIs. M05 expansion flags accepted as highest-probability pipeline",
+    "a1": "Sales metrics stay in sales. Capital decisions made without PV2",
+    "a3": "Some routes live. Manual or lagging",
+    "a5": "All four routes live and automatic. A red win-rate drop triggers capital review, client-success investigation, or recalibration as designed",
+    "block": "The Instrument"
+   }
+  ],
+  "secondary": [],
+  "routes": [
+   {
+    "signal": "Pipeline Hygiene Enforcement",
+    "cond": "red",
+    "to": "M06",
+    "pb": "PB-M06-01",
+    "does": "Pipeline Hygiene Enforcement playbook (RT-M06-HYGIENE-RED)"
+   },
+   {
+    "signal": "Pipeline Hygiene Enforcement",
+    "cond": "red",
+    "to": "M04",
+    "pb": "PB-M04-02",
+    "does": "M04 runs a parity and duplicate check on CRM opportunity data"
+   },
+   {
+    "signal": "Pipeline Hygiene Enforcement",
+    "cond": "red",
+    "to": "M08",
+    "pb": "PB-M08-02",
+    "does": "M08 flags PV2-dependent gate decisions as unverified for the next Forum until M06 hygiene is amber"
+   },
+   {
+    "signal": "Follow-Up Speed and Cadence",
+    "cond": "red",
+    "to": "M06",
+    "pb": "PB-M06-02",
+    "does": "Follow-Up Cadence and SLO Activation (RT-M06-FOLLOWUP-RED)"
+   },
+   {
+    "signal": "Follow-Up Speed and Cadence",
+    "cond": "red",
+    "to": "M10",
+    "pb": "PB-M10-01",
+    "does": "M10 opens an inbound-response adoption sprint, subject to the M10 materiality threshold (more than 10 people, or any customer-facing process)"
+   },
+   {
+    "signal": "Velocity Metric Integrity",
+    "cond": "red",
+    "to": "M06",
+    "pb": "PB-M06-03",
+    "does": "PV2 War-Room and Gate Response (RT-M06-PV2-RED)"
+   },
+   {
+    "signal": "Velocity Metric Integrity",
+    "cond": "red",
+    "to": "M08",
+    "pb": "PB-M08-02",
+    "does": "M08 flags PV2-dependent gate decisions as unverified for the next Forum until velocity integrity is amber"
+   },
+   {
+    "signal": "Lead Scoring and AI Governance",
+    "cond": "red",
+    "to": "M06",
+    "pb": "PB-M06-02",
+    "does": "Follow-Up Cadence and SLO Activation"
+   },
+   {
+    "signal": "Lead Scoring and AI Governance",
+    "cond": "red",
+    "to": "M07",
+    "pb": "PB-M07-01",
+    "does": "Lead scoring and proposal generator registered with dual ownership and quarterly bias audits"
+   },
+   {
+    "signal": "Downstream Routing Health",
+    "cond": "red",
+    "to": "M06",
+    "pb": "PB-M06-03",
+    "does": "PV2 War-Room and Gate Response"
+   },
+   {
+    "signal": "PV2 signal",
+    "cond": "red (M03 directional scale)",
+    "to": "M08",
+    "pb": "PB-M08-02",
+    "does": "M08 blocks Tier 2 to Tier 3 advancement for every revenue-dependent project until PV2 is green"
+   }
+  ],
+  "playbooks": {
+   "PB-M06-01": {
+    "name": "Pipeline Hygiene Enforcement (Hygiene)",
+    "owner": "Sales Ops Data Steward with VP of Sales, 4 weeks",
+    "outcome": "validation blocks saves on all four rules, nightly flag script live, Hygiene Score audited weekly and rising, lost reasons flowing to M01."
+   },
+   "PB-M06-02": {
+    "name": "Follow-Up Cadence and SLO Activation (Speed / Scoring)",
+    "owner": "VP of Sales with Sales Ops Data Steward, 4 weeks",
+    "outcome": "cadence adherence tracked, every inbound lead inside the 10-minute SLO with breaches routed, tiers enforced, override log running."
+   },
+   "PB-M06-03": {
+    "name": "PV2 War-Room and Gate Response (Velocity)",
+    "owner": "VP of Sales with VP of Customer Success, 1 week to activate. PV2 watch then continues under PB-M06-04 while PV2 is red",
+    "outcome": "war-room minutes with named component diagnosis and intervention, M08 notified, PV2 trend responding or escalation to M13 recalibration."
+   },
+   "PB-M06-04": {
+    "name": "Pipeline Monitoring and Amber Path (Amber)",
+    "owner": "Sales Ops Data Steward, standing, with a 30-day pulse check for each amber dimension and green maintenance at the next M13 cycle",
+    "outcome": "weekly and quarterly cycles running, audits on file, trends feeding M13 and M01, no unrouted breach older than two weeks."
+   }
+  }
+ },
+ "M07": {
+  "name": "AI Deployment Canvas",
+  "url": "https://phdblog.com/wcgos/ai-deployment-canvas/",
+  "dims": [
+   {
+    "name": "Readiness Gate Discipline",
+    "weight": 0.2,
+    "measures": "No AI project enters the sandbox while M01 AERI is below 40%. Pipeline mode (locked, supervised, full) matches the current AERI tier. Foundation work routes to M02, M03, M04 when locked",
+    "a1": "AI deployed regardless of readiness. Gate ignored or unknown",
+    "a3": "Gate known and mostly honored. Exceptions undocumented",
+    "a5": "Gate enforced without exception. Mode changes logged with the AERI score that triggered them",
+    "block": "The Instrument"
+   },
+   {
+    "name": "Scoring Grid Coverage",
+    "weight": 0.2,
+    "measures": "Every AI project scored on ROI potential, data readiness (M04 monitor), data sensitivity inverted, error tolerance inverted, implementation effort inverted before resources commit. Grid outputs feed M08 tiering",
+    "a1": "Use cases selected by excitement (the shiny object pattern)",
+    "a3": "Grid exists. Applied inconsistently. M08 feed manual",
+    "a5": "No unscored project receives funding. Heat map current. Grid outputs drive M08 tier placement",
+    "block": "The Instrument"
+   },
+   {
+    "name": "Pipeline Stage Control",
+    "weight": 0.2,
+    "measures": "Gate criteria defined and locked before Stage 1. Changes require board-level approval. Stage 3 begins only with documented kill switch and rollback plan. Four pilot KPIs tracked (accuracy, override rate, cycle time delta, satisfaction delta)",
+    "a1": "Projects jump straight to production. No stage evidence",
+    "a3": "Stages used. Gate criteria loose or changed mid-flight without board approval",
+    "a5": "Every deployment shows locked gate criteria, stage evidence, kill switch documentation. Zero ungated promotions",
+    "block": "The Instrument"
+   },
+   {
+    "name": "AI Register Completeness",
+    "weight": 0.2,
+    "measures": "Every AI deployment across M02, M05, M06, M08, M11, M12 registered with unique id, model and provider, data sources, risk score, Model Owner, Business Owner, status, incident log. Board visibility current",
+    "a1": "AI tools deployed by different teams with no central record",
+    "a3": "Register exists. Entries stale or ownership single-sided",
+    "a5": "Register complete and current. Dual ownership on every entry. Incident logs maintained. Board review happens quarterly",
+    "block": "The Instrument"
+   },
+   {
+    "name": "Audit Cadence and Response",
+    "weight": 0.2,
+    "measures": "Bias audits (1,000-prediction sample, subgroup error splits) and drift audits (confusion matrix vs baseline) run quarterly, monthly in supervised mode. Findings trigger Stage 2 return or retraining. Two-page audit PDFs filed. M13 agenda includes audit review",
+    "a1": "No audits. Drift discovered by accident months later",
+    "a3": "Audits scheduled. Findings slow to trigger action",
+    "a5": "Cadence kept without gaps. The 5-percentage-point rule and bias findings trigger documented responses. M13 reviews every audit",
+    "block": "The Instrument"
+   }
+  ],
+  "secondary": [],
+  "routes": [
+   {
+    "signal": "Readiness Gate Discipline",
+    "cond": "red",
+    "to": "M07",
+    "pb": "PB-M07-02",
+    "does": "Scoring Grid and Gate Locking (RT-M07-GATE-RED)"
+   },
+   {
+    "signal": "Readiness Gate Discipline",
+    "cond": "red",
+    "to": "M02",
+    "pb": "PB-M02-01",
+    "does": "Below-40 lock routes to foundation work: process documentation"
+   },
+   {
+    "signal": "Readiness Gate Discipline",
+    "cond": "red",
+    "to": "M03",
+    "pb": "PB-M03-01",
+    "does": "Foundation work: measurement baselines"
+   },
+   {
+    "signal": "Readiness Gate Discipline",
+    "cond": "red",
+    "to": "M04",
+    "pb": "PB-M04-01",
+    "does": "Foundation work: data integration"
+   },
+   {
+    "signal": "Scoring Grid Coverage",
+    "cond": "red",
+    "to": "M07",
+    "pb": "PB-M07-02",
+    "does": "Scoring Grid and Gate Locking"
+   },
+   {
+    "signal": "Scoring Grid Coverage",
+    "cond": "red",
+    "to": "M08",
+    "pb": "PB-M08-01",
+    "does": "M08 freezes funding for any AI project without a grid score"
+   },
+   {
+    "signal": "Pipeline Stage Control",
+    "cond": "red",
+    "to": "M07",
+    "pb": "PB-M07-02",
+    "does": "Scoring Grid and Gate Locking"
+   },
+   {
+    "signal": "Pipeline Stage Control",
+    "cond": "red",
+    "to": "M12",
+    "pb": "PB-M12-02",
+    "does": "M12 audits PIA completion for every AI deployment at Stage 2 or later"
+   },
+   {
+    "signal": "AI Register Completeness",
+    "cond": "red",
+    "to": "M07",
+    "pb": "PB-M07-01",
+    "does": "AI Register Build (RT-M07-REGISTER-RED)"
+   },
+   {
+    "signal": "Audit Cadence and Response",
+    "cond": "red",
+    "to": "M07",
+    "pb": "PB-M07-03",
+    "does": "Audit Cycle Activation (RT-M07-AUDIT-RED)"
+   },
+   {
+    "signal": "Audit Cadence and Response",
+    "cond": "red",
+    "to": "M13",
+    "pb": "PB-M13-01",
+    "does": "M13 adds the AI audit backlog to the next Phase 4 agenda"
+   },
+   {
+    "signal": "Audit result signal",
+    "cond": "on event",
+    "to": "M08",
+    "pb": "PB-M08-03",
+    "does": "AI failures route into capital decisions via gate KPI impact (RT-M07-AUDIT-M08)"
+   },
+   {
+    "signal": "Project Data Sensitivity score",
+    "cond": ">= 4 (grid score 1 to 5)",
+    "to": "M12",
+    "pb": "PB-M12-02",
+    "does": "PIA scope flagged as high-sensitivity: Restricted-tier governance applies from Stage 2"
+   },
+   {
+    "signal": "AI deployment launched",
+    "cond": "on event",
+    "to": "M10",
+    "pb": "PB-M10-01",
+    "does": "M10 runs a calibrated adoption sprint, subject to the M10 materiality threshold"
+   }
+  ],
+  "playbooks": {
+   "PB-M07-01": {
+    "name": "AI Register Build (Register)",
+    "owner": "AI governance lead with data/ML counterpart, 3 weeks",
+    "outcome": "every known AI deployment registered with dual ownership and status, board has seen the register, quarterly review calendar set."
+   },
+   "PB-M07-02": {
+    "name": "Scoring Grid and Gate Locking (Gate / Grid / Stage Control)",
+    "owner": "AI governance lead with CFO delegate for the M08 link, 4 weeks",
+    "outcome": "heat map current, no unscored project funded, pipeline mode matches AERI, every deployment has locked gate criteria and Stage 3 kill switch documentation."
+   },
+   "PB-M07-03": {
+    "name": "Audit Cycle Activation (Audit Cadence)",
+    "owner": "Model Owner per deployment with AI governance lead consolidating, 3 weeks to activate",
+    "outcome": "audit calendar live, first cycle complete with PDFs filed, response rules applied where triggered, M13 agenda and board review updated."
+   },
+   "PB-M07-04": {
+    "name": "AI Governance Monitoring (Amber Path)",
+    "owner": "AI governance lead, standing, with a 30-day pulse check for each amber dimension and green maintenance at the next M13 cycle",
+    "outcome": "register current, mode matches AERI, rollups produced, no overdue audit, M13 fed."
+   }
+  }
+ },
+ "M08": {
+  "name": "Agile Capital Allocation",
+  "url": "https://phdblog.com/wcgos/agile-capital-allocation/",
+  "dims": [
+   {
+    "name": "Tier Structure Adoption",
+    "weight": 0.2,
+    "measures": "Every project mapped to a tier with the page caps and gate KPIs: T1 validated pain and CAC below $100, T2 pilot users with NPS at or above 30 and baseline gross margin, T3 LTV to CAC at or above 3 with churn at or below 5% and PV2 green, T4 payback under 12 months and runway at or above 12 months",
+    "a1": "Projects funded ad hoc. No tiers. Caps unknown to the organization",
+    "a3": "Tiers defined. Mapping incomplete. Caps not published",
+    "a5": "Every project tiered. Caps public. Spend creep blocked by the transparency rule",
+    "block": "The Instrument"
+   },
+   {
+    "name": "Gate KPI Integrity",
+    "weight": 0.2,
+    "measures": "Gate KPIs locked at kickoff. Changes need board-level approval. The two-consecutive-checkpoint rule is enforced. M01 financial-discipline red upgrades any exception to board sign-off. Vision Canvas assumptions wired as gate criteria",
+    "a1": "Goalposts move when results disappoint",
+    "a3": "KPIs locked. Exception process informal. Assumption wiring partial",
+    "a5": "Zero unlocked changes without board approval. Two-checkpoint rule never bypassed. Assumption-triggered ambers fire automatically",
+    "block": "The Instrument"
+   },
+   {
+    "name": "Capital Tracker Reality",
+    "weight": 0.2,
+    "measures": "Tracker shows every project with tier, tranche, burn percentage, KPI traffic-light, and next gate date. Weekly spend feeds and weekly M03 KPI status. Amber auto-email fires. Variance bots armed with the two-alert SOP",
+    "a1": "Funding status in quarterly documents. Surprises at review time",
+    "a3": "Tracker exists. Feeds lag or manual. Alerts configured but unrouted",
+    "a5": "Live tracker trusted by leadership. Early-warning emails answered with mitigation plans before the Forum. Variance SOP fired or test-fired",
+    "block": "The Instrument"
+   },
+   {
+    "name": "Governance Forum Discipline",
+    "weight": 0.2,
+    "measures": "Monthly Forum held at 60 minutes with the 10/15/20/10/5 agenda. Advancement follows two consecutive green checkpoints. Kill exercised as a routine option. Minutes auto-archived for M09",
+    "a1": "No forum. Funding decisions in hallways. Kills never happen",
+    "a3": "Forum meets. Agenda or decision rules slip. Kills rare and dramatic",
+    "a5": "Forum runs to agenda. Decision log shows evidence-based advances, holds, and kills. Archive diligence-ready for M09 within minutes",
+    "block": "The Instrument"
+   },
+   {
+    "name": "Evidence Coupling",
+    "weight": 0.2,
+    "measures": "M03 variance alerts update project KPI status weekly. M06 PV2 gates revenue-dependent advancement, and red PV2 blocks Tier 3. M07 scenario modeling registered and governed. Killed projects route consequences to M10, M07, M04",
+    "a1": "Budgets annual. Operating reality never adjusts them",
+    "a3": "Some feeds live. PV2 gate or scenario governance partial",
+    "a5": "All upstream feeds live. A red PV2 visibly blocks advancement. Kill consequences route to affected modules automatically",
+    "block": "The Instrument"
+   }
+  ],
+  "secondary": [],
+  "routes": [
+   {
+    "signal": "Tier Structure Adoption",
+    "cond": "red",
+    "to": "M08",
+    "pb": "PB-M08-01",
+    "does": "Tier Mapping and Tracker Standup (RT-M08-TIER-RED)"
+   },
+   {
+    "signal": "Gate KPI Integrity",
+    "cond": "red",
+    "to": "M08",
+    "pb": "PB-M08-02",
+    "does": "Gate Locking and Evidence Wiring (RT-M08-GATE-RED)"
+   },
+   {
+    "signal": "Capital Tracker Reality",
+    "cond": "red",
+    "to": "M08",
+    "pb": "PB-M08-01",
+    "does": "Tier Mapping and Tracker Standup"
+   },
+   {
+    "signal": "Governance Forum Discipline",
+    "cond": "red",
+    "to": "M08",
+    "pb": "PB-M08-03",
+    "does": "Forum Activation (RT-M08-FORUM-RED)"
+   },
+   {
+    "signal": "Governance Forum Discipline",
+    "cond": "red",
+    "to": "M09",
+    "pb": "PB-M09-03",
+    "does": "M09 marks capital-governance evidence stale in the diligence assembly"
+   },
+   {
+    "signal": "Evidence Coupling (Upstream Feeds)",
+    "cond": "red",
+    "to": "M08",
+    "pb": "PB-M08-02",
+    "does": "Gate Locking and Evidence Wiring"
+   },
+   {
+    "signal": "Gate status signal",
+    "cond": "on event",
+    "to": "M10",
+    "pb": "PB-M10-01",
+    "does": "M10 runs a wind-down communication sprint when the killed project affects more people than the M10 materiality threshold (more than 10 people, or any customer-facing process)"
+   }
+  ],
+  "playbooks": {
+   "PB-M08-01": {
+    "name": "Tier Mapping and Tracker Standup (Tier / Tracker)",
+    "owner": "CFO with finance analyst, 4 weeks",
+    "outcome": "every project tiered with published caps, tracker live with weekly feeds, early-warning and variance bots armed, scenario engine registered in M07."
+   },
+   "PB-M08-02": {
+    "name": "Gate Locking and Evidence Wiring (Gate / Coupling)",
+    "owner": "CFO with COO, 3 weeks",
+    "outcome": "locks recorded for all projects, assumption automation live, DNA exception layer applied, PV2 block demonstrated, kill routing documented."
+   },
+   "PB-M08-03": {
+    "name": "Forum Activation (Forum Discipline)",
+    "owner": "CFO (chair) with COO, 2 weeks to activate. The monthly Forum then runs under PB-M08-04",
+    "outcome": "first forum run to agenda with decisions and minutes archived, decision rules adopted in writing, archive demonstrated queryable."
+   },
+   "PB-M08-04": {
+    "name": "Capital Monitoring and Amber Path (Amber)",
+    "owner": "CFO, standing, with a 30-day pulse check for each amber dimension and green maintenance at the next M13 cycle",
+    "outcome": "weekly and monthly cycles running, exception audit clean, kill discipline visible in the log, M13 and M09 feeds current."
+   }
+  }
+ },
+ "M09": {
+  "name": "Exit and Acquisition Layer",
+  "url": "https://phdblog.com/wcgos/exit-acquisition-layer/",
+  "dims": [
+   {
+    "name": "Concentration Visibility",
+    "weight": 0.2,
+    "measures": "Weekly automated concentration view aggregated from M05 revenue-per-client data. The 15% flag fires both triggers: M06 new-logo weighting and M08 marketing review. Review cadence quarterly, monthly on M01 financial-transparency red",
+    "a1": "Concentration discovered by the buyer",
+    "a3": "View exists. Triggers manual. Cadence slips",
+    "a5": "Weekly automated view. Both triggers fire on flag. Cadence follows the M01 state",
+    "block": "The Instrument"
+   },
+   {
+    "name": "QOE Currency",
+    "weight": 0.2,
+    "measures": "QOE maintained on the M01-driven schedule. Reconciles earnings to cash generation, normalizes EBITDA, surfaces owner add-backs. QOE hygiene is a standing M08 Forum check. Latest QOE producible within hours",
+    "a1": "Financial archaeology at deal time",
+    "a3": "QOE exists. Stale or deal-triggered. Add-backs unreconciled",
+    "a5": "QOE current on schedule. Forum check held. Production speed measured in hours",
+    "block": "The Instrument"
+   },
+   {
+    "name": "Day Zero Playbook Readiness",
+    "weight": 0.2,
+    "measures": "Pre-built playbook covers Day 0 through Day 90 across systems (M04 inventory and blueprint), people (M11 data), process (M02 codex), and communication (M10 framework). Reviewed quarterly",
+    "a1": "No playbook. Day 1 arrives with no plan",
+    "a3": "Playbook drafted. Streams stale or missing current module outputs",
+    "a5": "Playbook current against live module outputs. Quarterly reviewed. Four streams complete",
+    "block": "The Instrument"
+   },
+   {
+    "name": "Systems and Operations Assembly Currency",
+    "weight": 0.2,
+    "measures": "The operational and systems map assembles from existing outputs: M04 inventory and blueprint, M03 metric-to-source map, M12 classification, M07 register. No new project required. Single points of failure and integration readiness scores current",
+    "a1": "Map requires a separate consultant project",
+    "a3": "Assembly possible. Manual steps. Readiness scores stale",
+    "a5": "Assembly is a query, not a project. Single points of failure and readiness scores current within the week",
+    "block": "The Instrument"
+   },
+   {
+    "name": "Valuation Driver Health",
+    "weight": 0.2,
+    "measures": "All seven valuation drivers tracked with current evidence: M02 key-person reduction, M03 data-driven management, M05 revenue predictability, M06 pipeline discipline, M07 AI governance history, M08 fiscal discipline archive, M12 compliance maturity",
+    "a1": "Drivers unmeasured. Diligence would reveal gaps as surprises",
+    "a3": "Some drivers evidenced. Gaps known but unowned",
+    "a5": "All seven drivers current with named evidence sources. Gaps carry owners and dates",
+    "block": "The Instrument"
+   }
+  ],
+  "secondary": [],
+  "routes": [
+   {
+    "signal": "Concentration Visibility",
+    "cond": "red",
+    "to": "M09",
+    "pb": "PB-M09-01",
+    "does": "Concentration and QOE Activation (RT-M09-CONCENTRATION-RED)"
+   },
+   {
+    "signal": "QOE Currency",
+    "cond": "red",
+    "to": "M09",
+    "pb": "PB-M09-01",
+    "does": "Concentration and QOE Activation (RT-M09-QOE-RED)"
+   },
+   {
+    "signal": "QOE Currency",
+    "cond": "red",
+    "to": "M08",
+    "pb": "PB-M08-03",
+    "does": "M08 adds QOE currency to the next Forum agenda"
+   },
+   {
+    "signal": "Day Zero Playbook Readiness",
+    "cond": "red",
+    "to": "M09",
+    "pb": "PB-M09-02",
+    "does": "Day Zero Playbook Build (RT-M09-DAYZERO-RED)"
+   },
+   {
+    "signal": "Systems and Operations Assembly Currency",
+    "cond": "red",
+    "to": "M09",
+    "pb": "PB-M09-03",
+    "does": "Diligence Assembly Drill (RT-M09-ASSEMBLY-RED)"
+   },
+   {
+    "signal": "Systems and Operations Assembly Currency",
+    "cond": "red",
+    "to": "M04",
+    "pb": "PB-M04-04",
+    "does": "M04 refreshes the system inventory and blueprint within the next monthly cycle"
+   },
+   {
+    "signal": "Valuation Driver Health",
+    "cond": "red",
+    "to": "M09",
+    "pb": "PB-M09-03",
+    "does": "Diligence Assembly Drill"
+   },
+   {
+    "signal": "Valuation Driver Health",
+    "cond": "red",
+    "to": "M02",
+    "pb": "PB-M02-01",
+    "does": "M02 runs a documentation sprint on the processes that carry key-person risk"
+   },
+   {
+    "signal": "Concentration flag signal",
+    "cond": ">= 15% of trailing-12-month revenue",
+    "to": "M06",
+    "pb": "PB-M06-02",
+    "does": "M06 ranks new-logo leads one tier higher. The concentrated client is excluded from expansion priority"
+   },
+   {
+    "signal": "Concentration flag signal",
+    "cond": ">= 15% of trailing-12-month revenue",
+    "to": "M08",
+    "pb": "PB-M08-03",
+    "does": "Evaluate marketing budget shift toward new segments (RT-M09-CONC-M08)"
+   }
+  ],
+  "playbooks": {
+   "PB-M09-01": {
+    "name": "Concentration and QOE Activation (Concentration / QOE)",
+    "owner": "CFO, 4 weeks",
+    "outcome": "concentration view refreshing weekly with triggers armed, QOE current on the M01-driven schedule, Forum check on the agenda."
+   },
+   "PB-M09-02": {
+    "name": "Day Zero Playbook Build (Day Zero)",
+    "owner": "COO with CFO, 4 weeks",
+    "outcome": "playbook covers Day 0 to 90 across all four streams with named owners, sources are live module outputs, quarterly review scheduled."
+   },
+   "PB-M09-03": {
+    "name": "Diligence Assembly Drill (Assembly / Valuation Drivers)",
+    "owner": "CFO with COO, 2 weeks. The quarterly drill then runs under PB-M09-04",
+    "outcome": "drill completed with elapsed time recorded, seven drivers scored, gaps owned and dated, quarterly drill scheduled."
+   },
+   "PB-M09-04": {
+    "name": "Readiness Monitoring (Amber Path)",
+    "owner": "CFO, standing, with a 30-day pulse check for each amber dimension and green maintenance at the next M13 cycle",
+    "outcome": "cadences kept, drill trend improving or stable, drivers current, M13 feed active."
+   }
+  }
+ },
+ "M10": {
+  "name": "Change Enablement Sprint",
+  "url": "https://phdblog.com/wcgos/change-enablement-sprint/",
+  "dims": [
+   {
+    "name": "Diagnostic Calibration Response",
+    "weight": 0.2,
+    "measures": "Change-advocacy red doubles the timeline to 8 weeks with mandatory visible executive sponsorship. Communication-consistency red activates redundant channels. Green applies the standard 4-week cadence. Calibration decisions logged per sprint",
+    "a1": "Same sprint for every leadership profile. DNA data ignored",
+    "a3": "Calibration known. Applied inconsistently. Sponsorship optional when it should be mandatory",
+    "a5": "Every sprint shows its calibration decision matching the current DNA state. Extensions and sponsorship documented",
+    "block": "The Instrument"
+   },
+   {
+    "name": "Micro-Training Library",
+    "weight": 0.2,
+    "measures": "Searchable repository indexed by role, process, and tool. Assets obey the one-concept and 3 to 5 minute constraints. Every change-involved SOP linked to an asset. Revision flagging on the M02 90-day cycle works",
+    "a1": "Day-long training events. No library. Retention collapses in 48 hours",
+    "a3": "Library exists. Indexing or SOP linkage partial. Assets sprawl beyond constraints",
+    "a5": "Library current and linked to the M02 codex. Per-asset metrics trended: completion, time-to-competency, ticket reduction",
+    "block": "The Instrument"
+   },
+   {
+    "name": "Moment-of-Need Delivery",
+    "weight": 0.2,
+    "measures": "All five moments (new, more, remember, change, fix) have designed delivery. Channels match urgency: Slack immediate, email sequences, in-app contextual, mobile for field. Assets embedded in CRM, PM, and helpdesk via the M04 hub",
+    "a1": "Training delivered in classrooms ahead of need. No in-flow support",
+    "a3": "Some moments covered. Embedding partial. Channel choices default to email",
+    "a5": "Five moments covered. Assets surface inside daily tools without portal searching. Fix-moment help triggers on errors",
+    "block": "The Instrument"
+   },
+   {
+    "name": "Adoption Measurement",
+    "weight": 0.2,
+    "measures": "All five metrics measured per sprint: adoption rate from logs, time to competency, support ticket trend, process compliance, sentiment. Day 7, 30, and 90 pulses run. Metrics configured as M03 KPIs with traffic-light thresholds. Red-after-Day-30 routing fires",
+    "a1": "Launch and forget. Adoption unmeasured. Workarounds discovered by audit months later",
+    "a3": "Some metrics tracked. Pulses skipped. M03 wiring manual",
+    "a5": "Five metrics live as M03 KPIs. Pulses on schedule. Day 7 negatives visibly adjust the cadence before Day 30",
+    "block": "The Instrument"
+   },
+   {
+    "name": "Activation and Downstream Routing",
+    "weight": 0.2,
+    "measures": "Sprints trigger on M02 SOP revisions, M03 new KPIs, M04 integrations, M07 AI launches, and M08 kill wind-downs. Adoption data feeds M11 workforce health. Sprint effectiveness feeds the M01 quarterly diagnostic",
+    "a1": "Change management is a one-time program per initiative. No cross-module triggers",
+    "a3": "Triggers wired for some modules. M11 and M01 feedback manual",
+    "a5": "Every module deployment auto-activates a calibrated sprint. Adoption and effectiveness data flow to M11 and M01 without manual export",
+    "block": "The Instrument"
+   }
+  ],
+  "secondary": [],
+  "routes": [
+   {
+    "signal": "Diagnostic Calibration Response",
+    "cond": "red",
+    "to": "M10",
+    "pb": "PB-M10-01",
+    "does": "Adoption Sprint Activation (RT-M10-SPRINT-RED)"
+   },
+   {
+    "signal": "Diagnostic Calibration Response",
+    "cond": "red",
+    "to": "M01",
+    "pb": "PB-M01-08",
+    "does": "M01 confirms the Change Advocacy state at the next recalibration"
+   },
+   {
+    "signal": "Micro-Training Library",
+    "cond": "red",
+    "to": "M10",
+    "pb": "PB-M10-02",
+    "does": "Micro-Training Library Build (RT-M10-LIBRARY-RED)"
+   },
+   {
+    "signal": "Moment-of-Need Delivery",
+    "cond": "red",
+    "to": "M10",
+    "pb": "PB-M10-02",
+    "does": "Micro-Training Library Build"
+   },
+   {
+    "signal": "Adoption Measurement",
+    "cond": "red",
+    "to": "M10",
+    "pb": "PB-M10-03",
+    "does": "Adoption Measurement Standup (RT-M10-MEASUREMENT-RED)"
+   },
+   {
+    "signal": "Adoption Measurement",
+    "cond": "red",
+    "to": "M03",
+    "pb": "PB-M03-03",
+    "does": "Adoption metrics configured as M03 KPIs with traffic-light thresholds"
+   },
+   {
+    "signal": "Activation and Downstream Routing",
+    "cond": "red",
+    "to": "M10",
+    "pb": "PB-M10-01",
+    "does": "Adoption Sprint Activation"
+   },
+   {
+    "signal": "Adoption metrics signal",
+    "cond": "red (M03 directional scale)",
+    "to": "M11",
+    "pb": "PB-M11-04",
+    "does": "Completion, competency, compliance data into the People Health Dashboard (RT-M10-ADOPTION-M11)"
+   }
+  ],
+  "playbooks": {
+   "PB-M10-01": {
+    "name": "Adoption Sprint Activation (Calibration / Activation)",
+    "owner": "change enablement lead with executive sponsor when mandated, 4 weeks standard and 8 weeks on change-advocacy red",
+    "outcome": "sprint plan matches DNA calibration, sponsorship visible when mandated, channels live, trigger wiring demonstrated on one real deployment, pulses scheduled."
+   },
+   "PB-M10-02": {
+    "name": "Micro-Training Library Build (Library / Delivery)",
+    "owner": "change enablement lead with the M02 SOP librarian, 5 weeks",
+    "outcome": "library live with constraint-compliant assets, SOP linkage and revision flagging demonstrated, five moments covered, embedding visible inside daily tools."
+   },
+   "PB-M10-03": {
+    "name": "Adoption Measurement Standup (Measurement)",
+    "owner": "change enablement lead with the Sales Ops Data Steward for log access, 3 weeks",
+    "outcome": "all five metrics live, pulses running on schedule, M03 KPI configuration verified with a test alert, results recorded in Adoption Measurement."
+   },
+   "PB-M10-04": {
+    "name": "Sprint Monitoring and Amber Path (Amber)",
+    "owner": "change enablement lead, standing, with a 30-day pulse check for each amber dimension and green maintenance at the next M13 cycle",
+    "outcome": "monitoring cycles running, library current against M02, M11 and M01 feeds verified, Day 90 decisions logged per sprint."
+   }
+  }
+ },
+ "M11": {
+  "name": "People and Culture Analytics",
+  "url": "https://phdblog.com/wcgos/people-culture-analytics/",
+  "dims": [
+   {
+    "name": "Pulse Survey Operability",
+    "weight": 0.2,
+    "measures": "Weekly or bi-weekly pulses of 3 to 5 questions covering manager effectiveness, workload sustainability, growth satisfaction, psychological safety, direction alignment. Response rate at or above 80%. 48-hour team-lead review. Psych-safety questions intensify to weekly on M01 red",
+    "a1": "Annual survey only. Results obsolete on arrival",
+    "a3": "Pulses running. Response rate or review latency breach the floor without response",
+    "a5": "Cadence, floor, and 48-hour review all held. M01 reds visibly intensify measurement",
+    "block": "The Instrument"
+   },
+   {
+    "name": "Turnover Model Governance",
+    "weight": 0.2,
+    "measures": "Model live on the page input set: tenure and promotion timing, pulse trends, manager changes, comp vs market, review trajectory, PTO patterns. Amber and red interventions fire inside their windows. Quarterly validation against actual departures. M07 bias audits split scores by demographic group, tenure band, department",
+    "a1": "Retention reactive. Risk surfaces at the exit interview",
+    "a3": "Model live. Interventions or validation lapses. Audits skipped",
+    "a5": "Interventions inside windows. Quarterly validation tunes sensitivity. Audits clean with Stage 2 return on bias",
+    "block": "The Instrument"
+   },
+   {
+    "name": "DEI Scorecard Accountability",
+    "weight": 0.2,
+    "measures": "Scorecard tracks representation by level, pipeline diversity by stage, promotion velocity, pay equity, inclusion index. Monthly dashboard and quarterly board report. Department heads own their metrics. Measurement only: this edition never ties it to a job, a rating or pay",
+    "a1": "DEI as checkbox. Annual numbers disconnected from accountability",
+    "a3": "Scorecard exists. Cadence slips. Ownership nominal",
+    "a5": "Monthly and quarterly cadence kept. Owners named. Weight mechanism demonstrably follows the M01 state. Benchmarks tracked year over year",
+    "block": "The Instrument"
+   },
+   {
+    "name": "Dashboard and Privacy Tiering",
+    "weight": 0.2,
+    "measures": "All seven page panels live: headcount, pulse trends, turnover heat map, DEI summary, time-to-fill, M10 training data, absenteeism and PTO. Access tiers enforced: HR full, managers team-level, executives rollup, individual scores only for direct reports. M03-style alerts route team ambers and red flags",
+    "a1": "People data scattered. Access uncontrolled or nobody sees anything",
+    "a3": "Dashboard live. Tiering or alert routing partial",
+    "a5": "Full panel set with enforced tiers. Alerts route to manager plus HR business partner. Skip-level protocol activates on red flags",
+    "block": "The Instrument"
+   },
+   {
+    "name": "Downstream Coupling",
+    "weight": 0.2,
+    "measures": "Time-to-fill and workforce data reach the M08 Forum and adjust project timelines. Pulse data feeds the M01 psychological safety evidence review. M10 adoption metrics flow into the dashboard and repeated team failures surface as management signals",
+    "a1": "People data stays in HR. Project plans assume instant hiring",
+    "a3": "Some feeds live. Manual or quarterly-lagged",
+    "a5": "All three couplings live and automatic. M08 visibly adjusts timelines on hiring reality, M10 adoption data reaches the dashboard, and pulse data feeds the M01 psychological safety evidence review",
+    "block": "The Instrument"
+   }
+  ],
+  "secondary": [],
+  "routes": [
+   {
+    "signal": "Pulse Survey Operability",
+    "cond": "red",
+    "to": "M11",
+    "pb": "PB-M11-01",
+    "does": "Pulse and Dashboard Standup (RT-M11-PULSE-RED)"
+   },
+   {
+    "signal": "Pulse Survey Operability",
+    "cond": "red",
+    "to": "M10",
+    "pb": "PB-M10-01",
+    "does": "M11 restores pulse operations. M10 adds no pulses while response is below 80%"
+   },
+   {
+    "signal": "Turnover Model Governance",
+    "cond": "red",
+    "to": "M11",
+    "pb": "PB-M11-02",
+    "does": "Turnover Model Activation (RT-M11-TURNOVER-RED)"
+   },
+   {
+    "signal": "Turnover Model Governance",
+    "cond": "red",
+    "to": "M07",
+    "pb": "PB-M07-03",
+    "does": "M07 audits the turnover model within the current quarter"
+   },
+   {
+    "signal": "DEI Scorecard Accountability",
+    "cond": "red",
+    "to": "M11",
+    "pb": "PB-M11-03",
+    "does": "DEI Accountability and Coupling (RT-M11-DEI-RED)"
+   },
+   {
+    "signal": "Dashboard and Privacy Tiering",
+    "cond": "red",
+    "to": "M11",
+    "pb": "PB-M11-01",
+    "does": "Pulse and Dashboard Standup"
+   },
+   {
+    "signal": "Dashboard and Privacy Tiering",
+    "cond": "red",
+    "to": "M12",
+    "pb": "PB-M12-02",
+    "does": "M12 reclassifies people data to Confidential or Restricted and verifies dashboard access tiers"
+   },
+   {
+    "signal": "Downstream Coupling",
+    "cond": "red",
+    "to": "M11",
+    "pb": "PB-M11-03",
+    "does": "DEI Accountability and Coupling"
+   },
+   {
+    "signal": "Downstream Coupling",
+    "cond": "red",
+    "to": "M08",
+    "pb": "PB-M08-03",
+    "does": "Time-to-fill data must adjust project timelines at the Forum"
+   },
+   {
+    "signal": "Turnover risk signal",
+    "cond": "red (model output)",
+    "to": "M08",
+    "pb": "PB-M08-03",
+    "does": "Workforce planning tied to project funding (RT-M11-TURNOVER-M08). Fires when any named owner or key role on a funded project is red"
+   },
+   {
+    "signal": "Pulse response rate",
+    "cond": "< 80%",
+    "to": "M10",
+    "pb": "PB-M10-01",
+    "does": "Survey adoption sprint by communication only. No added pulses"
+   }
+  ],
+  "playbooks": {
+   "PB-M11-01": {
+    "name": "Pulse and Dashboard Standup (Pulse / Dashboard)",
+    "owner": "Head of People, 4 weeks",
+    "outcome": "two full pulse cycles at or above the 80% floor, 48-hour reviews logged, dashboard live with tiers enforced, question changes logged."
+   },
+   "PB-M11-02": {
+    "name": "Turnover Model Activation (Model Governance)",
+    "owner": "Head of People as Business Owner with a data or ML Model Owner, 5 weeks",
+    "outcome": "model registered and scoring monthly, first interventions completed inside windows, validation and audit calendar set, privacy tier verified."
+   },
+   "PB-M11-03": {
+    "name": "DEI Accountability and Coupling (DEI / Downstream)",
+    "owner": "Head of People with CFO delegate, 4 weeks",
+    "outcome": "scorecard live with named owners, first monthly and board reports produced, M08 and M01 feeds verified."
+   },
+   "PB-M11-04": {
+    "name": "People Analytics Monitoring (Amber Path)",
+    "owner": "Head of People, standing, with a 30-day pulse check for each amber dimension and green maintenance at the next M13 cycle",
+    "outcome": "all cadences kept, interventions on time, audits filed, access audit clean, M13 feed current."
+   }
+  }
+ },
+ "M12": {
+  "name": "Cyber, Data Privacy and Security",
+  "url": "https://phdblog.com/wcgos/cyber-data-privacy-security/",
+  "dims": [
+   {
+    "name": "Threat Model Currency",
+    "weight": 0.2,
+    "measures": "Threat Model Canvas covers actors, vectors, asset inventory from M04, vulnerabilities including human factors, and impact scoring. Quarterly full review plus real-time updates on new intelligence. Prioritized risk register with owners and timelines, reviewed at the M08 Forum when security spend is on the agenda",
+    "a1": "Static founding-era assessment. New vectors like AI phishing, supply chain, and API unreflected",
+    "a3": "Canvas exists. Quarterly review slips. Register owners unclear",
+    "a5": "Quarterly reviews kept. Register current with owners and timelines. Impact scores feed M08 project risk",
+    "block": "The Instrument"
+   },
+   {
+    "name": "Data Classification Enforcement",
+    "weight": 0.2,
+    "measures": "All data assets tiered Public, Internal, Confidential, Restricted with handling rules. Classification at creation via automated tagging with an approval workflow for overrides. M01 compliance red escalates customer personal data to Restricted automatically. M07 sensitivity scores drawn from this matrix",
+    "a1": "No classification matrix. Handling ad hoc",
+    "a3": "Matrix defined. Tagging partial. AERI escalation manual",
+    "a5": "Auto-tagging with override workflow. Restricted default fires on M01 red without manual review. M07 constraints enforced for Restricted-tier models",
+    "block": "The Instrument"
+   },
+   {
+    "name": "Incident Response Readiness",
+    "weight": 0.2,
+    "measures": "Runbook covers Tier 1 (0 to 1 hour triage), Tier 2 (1 to 24 hours investigation), Tier 3 (24 hours to 2 weeks recovery). Windows compress on M01 red. Quarterly tabletop exercises across tiers using the M10 framework with results scored in Incident Response Readiness. Escalation matrix is a coded M02 SOP on the 90-day review",
+    "a1": "No runbook or untested plan. First incident is the first rehearsal",
+    "a3": "Runbook documented. Tabletops irregular. Matrix stale",
+    "a5": "Quarterly tabletops run with lessons fed back into the runbook. Windows honored in exercises. Matrix current in M02",
+    "block": "The Instrument"
+   },
+   {
+    "name": "PIA Gating",
+    "weight": 0.2,
+    "measures": "All four trigger events route through PIA before go-live: new system, new collection, third-party integration, new AI model. Assessments use the five-part framework: data and purpose, legal basis, flow mapping, risks, mitigations. Completed PIAs stored audit-ready for M09",
+    "a1": "PIAs never happen. Deployments go live unassessed",
+    "a3": "PIAs happen for some triggers. Repository incomplete",
+    "a5": "No go-live without a completed PIA. Repository complete and diligence-ready. Zero bypasses logged",
+    "block": "The Instrument"
+   },
+   {
+    "name": "Security KPI Integration",
+    "weight": 0.2,
+    "measures": "Detection, response, prevention, and compliance KPIs live on the M03 dashboard with traffic-light thresholds. Red MTTD routes to CISO and COO. Monthly CISO and COO reporting and quarterly board reporting held",
+    "a1": "Security metrics buried in IT reports or nonexistent",
+    "a3": "KPIs on the dashboard. Reporting cadence slips",
+    "a5": "All four categories live with alert routing. Monthly and quarterly reporting uninterrupted. Security metrics reviewed alongside sales, capital, and people metrics",
+    "block": "The Instrument"
+   }
+  ],
+  "secondary": [],
+  "routes": [
+   {
+    "signal": "Threat Model Currency",
+    "cond": "red",
+    "to": "M12",
+    "pb": "PB-M12-01",
+    "does": "Threat Model and KPI Standup (RT-M12-THREAT-RED)"
+   },
+   {
+    "signal": "Data Classification Enforcement",
+    "cond": "red",
+    "to": "M12",
+    "pb": "PB-M12-02",
+    "does": "Classification and PIA Activation (RT-M12-CLASSIFICATION-RED)"
+   },
+   {
+    "signal": "Data Classification Enforcement",
+    "cond": "red",
+    "to": "M07",
+    "pb": "PB-M07-02",
+    "does": "M07 holds new deployments that touch unclassified data"
+   },
+   {
+    "signal": "Incident Response Readiness",
+    "cond": "red",
+    "to": "M12",
+    "pb": "PB-M12-03",
+    "does": "Incident Runbook and Tabletop Program (RT-M12-INCIDENT-RED)"
+   },
+   {
+    "signal": "Incident Response Readiness",
+    "cond": "red",
+    "to": "M10",
+    "pb": "PB-M10-01",
+    "does": "M10 runs security-awareness retraining for teams involved in human-factor incidents"
+   },
+   {
+    "signal": "Incident Response Readiness",
+    "cond": "red",
+    "to": "M02",
+    "pb": "PB-M02-01",
+    "does": "Escalation matrix maintained as a coded SOP with 90-day review"
+   },
+   {
+    "signal": "PIA Gating",
+    "cond": "red",
+    "to": "M12",
+    "pb": "PB-M12-02",
+    "does": "Classification and PIA Activation"
+   },
+   {
+    "signal": "PIA Gating",
+    "cond": "red",
+    "to": "M09",
+    "pb": "PB-M09-03",
+    "does": "M09 marks privacy evidence stale in the diligence assembly"
+   },
+   {
+    "signal": "Security KPI Integration",
+    "cond": "red",
+    "to": "M12",
+    "pb": "PB-M12-01",
+    "does": "Threat Model and KPI Standup"
+   },
+   {
+    "signal": "Security KPI Integration",
+    "cond": "red",
+    "to": "M03",
+    "pb": "PB-M03-02",
+    "does": "Security KPIs configured on the M03 grid with named owners"
+   },
+   {
+    "signal": "PIA status signal",
+    "cond": "on event",
+    "to": "M04",
+    "pb": "PB-M04-03",
+    "does": "Block go-live until PIA completes (RT-M04-CHANGE-CONTROL-RED)"
+   },
+   {
+    "signal": "MTTD security metric",
+    "cond": "red (M03 directional scale)",
+    "to": "M03",
+    "pb": "PB-M03-03",
+    "does": "Variance Alert Engine routes MTTD red to the CISO and COO"
+   }
+  ],
+  "playbooks": {
+   "PB-M12-01": {
+    "name": "Threat Model and KPI Standup (Threat / KPI)",
+    "owner": "CISO with COO, 4 weeks",
+    "outcome": "canvas complete with register, KPIs live on the M03 dashboard with routing, review calendar and reporting cadence set."
+   },
+   "PB-M12-02": {
+    "name": "Classification and PIA Activation (Classification / PIA)",
+    "owner": "CISO with Data Protection lead, 5 weeks",
+    "outcome": "estate classified with auto-tagging live, AERI escalation demonstrated, PIA gate blocking verified on one real go-live, repository started."
+   },
+   "PB-M12-03": {
+    "name": "Incident Runbook and Tabletop Program (Readiness)",
+    "owner": "CISO with incident commander designate, 4 weeks",
+    "outcome": "runbook live with current windows, matrix coded in M02, first tabletop completed with lessons incorporated, results recorded in Incident Response Readiness."
+   },
+   "PB-M12-04": {
+    "name": "Security Posture Monitoring (Amber Path)",
+    "owner": "CISO, standing, with a 30-day pulse check for each amber dimension and green maintenance at the next M13 cycle",
+    "outcome": "monthly and quarterly cycles kept, gating audit clean, repository current, M13 feed active."
+   }
+  }
+ },
+ "M13": {
+  "name": "Core Execution",
+  "url": "https://phdblog.com/wcgos/core-execution/",
+  "dims": [
+   {
+    "name": "Diagnostic Re-Run Discipline",
+    "weight": 0.2,
+    "measures": "M01 diagnostics re-ran on schedule in each of the last two quarters. All 14 dimensions produced fresh scores. Cycle completed inside the days 1 to 3 window",
+    "a1": "Diagnostics have not re-run in 6 or more months. The heat-map is stale. Quarters start on old data",
+    "a3": "Diagnostics re-run most quarters but slip the days 1 to 3 window or skip instruments",
+    "a5": "Every quarter opens with a full 14-dimension re-run inside the window, on verified data",
+    "block": "The Instrument"
+   },
+   {
+    "name": "Parameter Cascade Execution",
+    "weight": 0.2,
+    "measures": "Documented parameter changes per quarter (governance intensity, automation permissions, timelines) traced to heat-map cell changes. Count of cells changed versus parameters adjusted",
+    "a1": "Heat-map updates but no downstream parameter ever changes. The system is static",
+    "a3": "Some parameters adjust. Cascade partial, informal, or undocumented",
+    "a5": "Every heat-map delta produces a documented parameter change or an explicit hold decision with reason",
+    "block": "The Instrument"
+   },
+   {
+    "name": "Diagnostic-Driven Priority Sourcing",
+    "weight": 0.15,
+    "measures": "Quarter priorities traceable to red or worsened heat-map cells. Count of priorities with no diagnostic basis",
+    "a1": "Priorities set by negotiation or founder preference. Diagnostics ignored",
+    "a3": "Priorities reference the heat-map but judgment-set items slip in unchallenged",
+    "a5": "Every quarter priority names its source cells. Persistent reds and worsened cells addressed first",
+    "block": "The Instrument"
+   },
+   {
+    "name": "Weekly Routing Hygiene",
+    "weight": 0.15,
+    "measures": "Huddle routes red metrics to owning modules rather than resolving in-room. Friday close-out held. Action closure tracked",
+    "a1": "Weekly meetings are discussion forums. Issues resolved in-room or not at all. No close-out",
+    "a3": "Routing happens for obvious cases. Borderline issues get debated in-room. Close-out sporadic",
+    "a5": "Huddle is routing-only. Every red metric lands in a module protocol. Friday close-out never misses",
+    "block": "The Instrument"
+   },
+   {
+    "name": "Monthly Governance Completeness",
+    "weight": 0.15,
+    "measures": "All three monthly reviews held per month with decisions recorded: evidence-based advances confirmed, holds or kills at the M08 Forum, incidents and PIA status at the M12 security review, override rates and audit scheduling at the M07 AI check",
+    "a1": "Monthly governance reviews do not happen or are ad hoc",
+    "a3": "Some reviews held regularly. Others slip. Decisions not always recorded",
+    "a5": "All three reviews held every month. Decisions and minutes archived, M09 diligence-ready by byproduct",
+    "block": "The Instrument"
+   },
+   {
+    "name": "Pre-Diagnostic Preparation",
+    "weight": 0.15,
+    "measures": "Weeks 11 to 12 preparation ran before the last two recalibrations: SOP currency confirmed, data integrity check complete, client health scores verified",
+    "a1": "Diagnostics run on stale, unverified data. Preparation never happens",
+    "a3": "Partial preparation. One or more of the three checks skipped or rushed",
+    "a5": "All three preparation checks complete every quarter before Phase 1 begins",
+    "block": "The Instrument"
+   }
+  ],
+  "secondary": [],
+  "routes": [
+   {
+    "signal": "Diagnostic Re-Run Discipline",
+    "cond": "red",
+    "to": "M13",
+    "pb": "PB-M13-01",
+    "does": "Quarterly Recalibration Cycle (RT-M13-RERUN-RED)"
+   },
+   {
+    "signal": "Diagnostic Re-Run Discipline",
+    "cond": "red",
+    "to": "M01",
+    "pb": "PB-M01-08",
+    "does": "M01 instruments overdue, immediate re-run outside the cycle if more than 6 months stale"
+   },
+   {
+    "signal": "Parameter Cascade Execution",
+    "cond": "red",
+    "to": "M13",
+    "pb": "PB-M13-01",
+    "does": "Quarterly Recalibration Cycle (RT-M13-CASCADE-RED)"
+   },
+   {
+    "signal": "Diagnostic-Driven Priority Sourcing",
+    "cond": "red",
+    "to": "M13",
+    "pb": "PB-M13-01",
+    "does": "Quarterly Recalibration Cycle"
+   },
+   {
+    "signal": "Diagnostic-Driven Priority Sourcing",
+    "cond": "red",
+    "to": "M01",
+    "pb": "PB-M01-02",
+    "does": "Judgment-set priorities despite diagnostics often trace to DNA accountability and data-driven gaps (RT-M01-DNA-RED)"
+   },
+   {
+    "signal": "Weekly Routing Hygiene",
+    "cond": "red",
+    "to": "M13",
+    "pb": "PB-M13-02",
+    "does": "Weekly and Monthly Rhythm Restoration (RT-M13-WEEKLY-RED)"
+   },
+   {
+    "signal": "Weekly Routing Hygiene",
+    "cond": "red",
+    "to": "M03",
+    "pb": "PB-M03-04",
+    "does": "Huddle format restoration"
+   },
+   {
+    "signal": "Monthly Governance Completeness",
+    "cond": "red",
+    "to": "M13",
+    "pb": "PB-M13-02",
+    "does": "Weekly and Monthly Rhythm Restoration (RT-M13-GOVERNANCE-RED)"
+   },
+   {
+    "signal": "Monthly Governance Completeness",
+    "cond": "red",
+    "to": "M09",
+    "pb": "PB-M09-03",
+    "does": "M09 marks the governance record stale in the diligence assembly"
+   },
+   {
+    "signal": "Pre-Diagnostic Preparation",
+    "cond": "red",
+    "to": "M13",
+    "pb": "PB-M13-02",
+    "does": "Weekly and Monthly Rhythm Restoration"
+   },
+   {
+    "signal": "Pre-Diagnostic Preparation",
+    "cond": "red",
+    "to": "M02",
+    "pb": "PB-M02-02",
+    "does": "SOP review engine behind"
+   },
+   {
+    "signal": "Pre-Diagnostic Preparation",
+    "cond": "red",
+    "to": "M04",
+    "pb": "PB-M04-02",
+    "does": "Data integrity check overdue"
+   },
+   {
+    "signal": "Recalibration trigger signal",
+    "cond": "on event",
+    "to": "M01",
+    "pb": "PB-M01-08",
+    "does": "Phase 1 days 1 to 3, full diagnostic re-run (RT-M13-RERUN-RED)"
+   },
+   {
+    "signal": "Parameter cascade signal",
+    "cond": "on event",
+    "to": "M13",
+    "pb": "PB-M13-01",
+    "does": "Phase 3 days 6 to 8, parameter changes across the 11 routed modules (RT-M13-CASCADE-RED)"
+   }
+  ],
+  "playbooks": {
+   "PB-M13-01": {
+    "name": "Quarterly Recalibration Cycle",
+    "owner": "CEO with COO as cycle steward, 14 days every 90 days",
+    "outcome": "all four phases completed inside 14 days, 14 fresh dimension scores, cascade log shows a decision for every delta, every quarter priority names source cells, cycle record archived."
+   },
+   "PB-M13-02": {
+    "name": "Weekly and Monthly Rhythm Restoration",
+    "owner": "COO, 4 weeks to restore. The rhythm then runs under PB-M13-03",
+    "outcome": "two consecutive clean weeks of huddle plus close-out, one clean month with all three reviews and decision logs, preparation checklist with named owners, drift log active."
+   },
+   "PB-M13-03": {
+    "name": "Cadence Monitoring (Amber Path)",
+    "owner": "COO, standing, with a 30-day pulse check for each amber dimension and green maintenance at the next M13 cycle",
+    "outcome": "every amber dimension has a scheduled pulse check and named owner, watch register current, no amber persists two pulse checks without an escalation decision."
+   }
+  }
+ }
+}

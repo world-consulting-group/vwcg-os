@@ -1,0 +1,15 @@
+{
+ "name": "Draft quotes from the CRM",
+ "connects_to_company_systems": true,
+ "runs_on_schedule": false,
+ "person_reviews_every_output": true,
+ "personal_or_regulated_data": true,
+ "restricted_data": false,
+ "grid": {
+  "roi": 4,
+  "data_readiness": 2,
+  "data_sensitivity": 3,
+  "error_tolerance": 4,
+  "effort": 3
+ }
+}

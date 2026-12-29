@@ -1,0 +1,18 @@
+Deal export - Q4,,,,,,,,
+,,,,,,,,
+Deal Name,Amount,Deal Stage,Create Date,Close Date,Next Step,Days in stage,Deal owner,Closed Lost Reason
+Alpha,"$50,000",Discovery,10/01/2026,01/15/2027,Call,20,Ann,
+Beta,"$30,000",Proposal,10/05/2026,01/20/2027,Send MSA,21,Bob,
+Gamma,"$20,000",Proposal,10/05/2026,,,22,Bob,
+Delta,"$10,000",Discovery,12/20/2026,12/01/2026,Demo,14,Ann,
+W1,100,Closed Won,09/01/2026,10/01/2026,,,Ann,
+W2,100,Closed Won,09/01/2026,10/11/2026,,,Ann,
+W3,100,Closed Won,09/01/2026,10/21/2026,,,Ann,
+W4,100,Closed Won,09/01/2026,10/11/2026,,,Ann,
+L1,1000,Closed Lost,09/01/2026,10/11/2026,,,Ann,Price
+L2,2000,Closed Lost,09/01/2026,10/11/2026,,,Ann,Price
+L3,3000,Closed Lost,09/01/2026,10/11/2026,,,Ann,
+L4,4000,Closed Lost,09/01/2026,10/11/2026,,,Ann,Timing
+L5,5000,Closed Lost,09/01/2026,10/11/2026,,,Ann,Timing
+L6,6000,Closed Lost,09/01/2026,10/11/2026,,,Ann,Timing
+Total,"$131,400",,,,,,,

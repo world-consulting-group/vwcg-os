@@ -1,0 +1,7 @@
+Tool,Used for,Account,Connected,Runs on schedule,Person reviews,Restricted data,Personal data,ROI,Data readiness,Data sensitivity,Error tolerance,Effort,Baseline accuracy,Accuracy now,Incidents,Technical owner,Business owner,Source
+Chat assistant,Drafts emails,personal,no,no,yes,no,no,,,,,,,,,,Ann,
+Quote writer,Drafts quotes,company,yes,no,yes,no,yes,4,3,3,4,3,,,,Raj,Ann,CRM
+Meeting notes,Summaries,company,yes,yes,yes,no,no,4,4,2,2,1,95%,89%,0,Raj,Lee,Calendar
+Churn model,Predict churn,company,yes,yes,no,no,yes,4,3,3,3,3,90,88,2,Raj,Tim,CRM
+HR helper,Reads medical notes,personal,no,no,yes,yes,yes,,,,,,,,,,,
+Mystery bot,?,,,,,,,,,,,,,,,,,

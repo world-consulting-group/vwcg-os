@@ -1,0 +1,6 @@
+Client,Revenue,Usage before,Usage now,Usage earlier,Outcome,NPS,Days late,Status,Owner
+Big Co,"300,000",100,110,90,green,60,0,Active,Ann
+Mid Co,"100,000",100,70,100,red,-20,45,Active,Bob
+Up Co,"100,000",100,120,90,green,80,0,Active,Bob
+Flat Co,"400,000",100,100,100,amber,20,10,Active,Ann
+Gone Co,"100,000",,,,,,,Churned,

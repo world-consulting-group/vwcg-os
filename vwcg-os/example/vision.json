@@ -1,0 +1,12 @@
+{
+ "north_star": "Ship 95 percent of orders on time and reach $12M by December 2028",
+ "pillars": [
+  {"text": "Reliable delivery", "kpi": "On-time delivery", "owner": "COO"},
+  {"text": "Repeat customers", "kpi": "Share of revenue from repeat orders", "owner": "Head of Sales"},
+  {"text": "Healthy margin", "kpi": "Gross margin", "owner": "CFO"}
+ ],
+ "assumptions": [
+  {"text": "Steel stays under $900 a ton", "breaks_if": "Above $900 for two months", "broken": false},
+  {"text": "Two welders can be hired by June", "breaks_if": "Fewer than two hired by June 30", "broken": false}
+ ]
+}

@@ -1,0 +1,16 @@
+Deal,Amount,Stage,Create Date,Close Date,Next step,Days in stage,Owner,Lost reason
+Open 1,10000,Proposal,2026-12-10,2027-01-11,demo booked,5,Ann,
+Open 2,20000,Proposal,2026-12-10,2027-01-12,demo booked,6,Ann,
+Open 3,30000,Proposal,2026-12-10,2027-01-13,demo booked,7,Ann,
+Won 0,5000,Closed Won,2026-09-01,2026-10-01,,,Ann,
+Won 1,5000,Closed Won,2026-09-01,2026-10-01,,,Ann,
+Won 2,5000,Closed Won,2026-09-01,2026-10-01,,,Ann,
+Won 3,5000,Closed Won,2026-09-01,2026-10-01,,,Ann,
+Won 4,5000,Closed Won,2026-09-01,2026-10-01,,,Ann,
+Won 5,5000,Closed Won,2026-09-01,2026-10-01,,,Ann,
+Won 6,5000,Closed Won,2026-09-01,2026-10-01,,,Ann,
+Won 7,5000,Closed Won,2026-09-01,2026-10-01,,,Ann,
+Lost 0,5000,Closed Lost,2026-09-01,2026-10-01,,,Ann,Price
+Lost 1,5000,Closed Lost,2026-09-01,2026-10-01,,,Ann,Price
+Lost 2,5000,Closed Lost,2026-09-01,2026-10-01,,,Ann,Price
+Lost 3,5000,Closed Lost,2026-09-01,2026-10-01,,,Ann,Price

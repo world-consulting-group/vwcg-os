@@ -1,0 +1,82 @@
+{
+ "company": "Example Fabrication Co (invented)",
+ "date": "2026-12-29",
+ "scores": {
+  "M01": {
+   "Financial Transparency": {
+    "score": 2.5,
+    "evidence": "Close lands on day 21; CRM and books differ",
+    "outside_evidence": false
+   },
+   "Documentation Completeness": {
+    "score": 1.5,
+    "evidence": "9 of 31 core processes written",
+    "outside_evidence": false
+   },
+   "Pipeline and Forecast Reliability": {
+    "score": 1.5,
+    "evidence": "Forecast missed in 3 of 4 quarters",
+    "outside_evidence": false
+   },
+   "Strategic Foresight": {
+    "score": 3,
+    "evidence": "Two planned price changes this year",
+    "outside_evidence": false
+   },
+   "Data-Driven Decision Making": {
+    "score": 2.5,
+    "evidence": "5 of 12 sampled decisions cite a number",
+    "outside_evidence": false
+   },
+   "Psychological Safety Provision": {
+    "score": 4,
+    "evidence": "Pulse run by an outside facilitator",
+    "outside_evidence": true
+   },
+   "Change Advocacy": {
+    "score": 1.5,
+    "evidence": "CRM rollout stalled without a sponsor",
+    "outside_evidence": false
+   },
+   "Accountability Rituals": {
+    "score": 2.5,
+    "evidence": "Action log closes about half on time",
+    "outside_evidence": false
+   },
+   "Cross-Functional Collaboration": {
+    "score": 2,
+    "evidence": "Weekly dropped handoffs, sales to operations",
+    "outside_evidence": false
+   },
+   "Data Hygiene": {
+    "score": 1.5,
+    "evidence": "14% duplicate customer records",
+    "outside_evidence": false
+   },
+   "Process Clarity": {
+    "score": 1.5,
+    "evidence": "Order entry done three ways",
+    "outside_evidence": false
+   },
+   "Team Attitude Toward AI": {
+    "score": 3,
+    "evidence": "11 of 30 staff already use AI chat tools",
+    "outside_evidence": false
+   },
+   "Compliance Baseline": {
+    "score": 2,
+    "evidence": "Controls exist, response plan untested",
+    "outside_evidence": false
+   },
+   "Tool Stack Compatibility": {
+    "score": 2.5,
+    "evidence": "5 of 8 core systems export cleanly",
+    "outside_evidence": false
+   }
+  }
+ },
+ "measured": {
+  "revenue_share_largest_client_pct": 22,
+  "leadership_rating_gap": 4
+ }
+}

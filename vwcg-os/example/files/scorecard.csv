@@ -1,0 +1,7 @@
+KPI,Owner,Seat,Type,Target,Better,Kind,Source,W1,W2,W3,W4,W5,W6
+Proposals sent,Ann,Sales,Leading,50,higher,,CRM,20,25,30,45,50,60
+Win rate,Ann,Sales,Lagging,30%,higher,pipeline,CRM,31%,31%,30%,29%,26%,24%
+Days to close books,Kay,Finance,Lagging,10,lower,,Books,8,8,8.5,9,9.5,10
+Defects,,Quality,Lagging,0,lower,,Floor,1,0,0,0,0,3
+On-time delivery,Lee,Ops,Lagging,95,higher,,ERP,95,95,95,95,95,90
+Engagement score,Sue,HR,Leading,8,higher,people,Survey,8,8,8,8,8,7
