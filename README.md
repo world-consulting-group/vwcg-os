@@ -32,7 +32,7 @@ A skill for Claude and other AI assistants that can run Python. Thirteen modules
 The rules are published in full at [phdblog.com/wcgos](https://phdblog.com/wcgos/).
 
 ## Start
-1. Download `vwcg-os.zip` from the [latest release](../../releases/latest).
+1. Download [vwcg-os.zip](https://phdblog.com/downloads/vwcg-os.zip).
 2. Add it to your AI assistant as a skill. [Install steps with no GitHub knowledge needed](https://phdblog.com/wcgos/free-edition/).
 3. Attach one export and say: "Run VWCG OS on this file."
 
