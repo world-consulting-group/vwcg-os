@@ -3,7 +3,7 @@
 All companies below are invented. No client data was used.
 
 ## The numbers
-- **100 invented small companies** in many trades, each with export files for the modules: deals, clients, invoices, customer lists, procedures, scorecards, projects and more.
+- **100 invented small companies** in many trades, each with several folders of export files for the modules: deals, clients, invoices, customer lists, procedures, scorecards, projects and more.
 - **Made messy on purpose.** Title lines, total rows, notes, blank columns, mixed date styles, currencies, odd headings, several file types, and column names written by ten different AI models.
 - **The right answers were worked out first** by separate code, before the tool saw a file.
 
@@ -15,9 +15,9 @@ All companies below are invented. No client data was used.
 | 3, two more sets, with harder dates and numbers | 300 | 298 |
 | 4, two more sets | 300 | 297 |
 | 5, one new set and one used before | 300 | 299 |
-| 6, new companies, on the published version 1.2 | 300 | **300** |
+| 6, new folders, on the published version 1.2 | 300 | **300** |
 
-One folder means 16 file checks, and all 16 have to be right. After every round, each miss was fixed at the cause. In the last round the companies were new, and the column names came from sets used in earlier rounds.
+One folder means 16 file checks, and all 16 have to be right. After every round, each miss was fixed at the cause. In the last round the folders were new, and the column names came from sets used in earlier rounds.
 
 ## The conversations
 An AI assistant also had to answer owners in plain words.
