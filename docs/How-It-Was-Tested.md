@@ -23,7 +23,7 @@ One folder means 16 file checks, and all 16 have to be right. After every round,
 An AI assistant also had to answer owners in plain words.
 
 - **50 conversations with Claude.** Every figure we checked was right. In three of the five about procedures, Claude placed a few vague titles in another area than our key did.
-- **100 conversations with a small, low-cost GPT model.** Of these, 88 gave the right figures. Another 6 placed procedures differently than our key. The last 6 were wrong or incomplete, mostly because of a column or a sales stage that it read wrongly. Use a stronger model when you can.
+- **100 conversations with a small, low-cost GPT model.** Of these, 82 gave the right figures. Another 7 placed procedures differently than our key. The last 11 were wrong or incomplete, mostly because of a column or a sales stage that it read wrongly. Use a stronger model when you can.
 
 The conversations ran on the builds just before the final one.
 
