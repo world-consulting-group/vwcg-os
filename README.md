@@ -1,7 +1,7 @@
 # VWCG OS, free edition
 
 **Before:** the pipeline report says $110,000.
-**After one file:** $40,000 is real. Alpha has sat in discovery for 20 days against a limit of 14. Gamma has no close date and no next step. Ann fixes Alpha by January 5.
+**After one file:** $40,000 passes the rules. Alpha has sat in discovery for 20 days against a limit of 14. Gamma has no close date and no next step. Ann fixes Alpha by January 5.
 
 **Before:** the scorecard shows win rate and delivery, and nobody worries.
 **After adding the customer lists and the AI list:** a third of the CRM records look like copies. So the win rate and the proposal count cannot be trusted yet, and the churn model that reads from the CRM is paused.
