@@ -1,5 +1,60 @@
 # Changes
 
+## 1.3, December 30, 2026
+Two full readings of the tool found 84 and then 95 points where a result, a guide or a test was wrong or said more than it could prove. This version corrects them. Most of those in the code were in 1.2 as well.
+
+**What you will notice**
+- **NOT FINAL stands on top** when a column was not read, a stage or a procedure could not be placed, or dates could be read two ways. The mark follows the result into the agenda, the monthly review and the company page.
+- **The pipeline says what passes and what was not checked.** In the example, $40,000 passes the published rules and $30,000 passes every check. Deals that share a name are listed with the amount at stake. Nothing is taken off.
+- **Out of date is said.** When a finding or a score changes, the tool names the results that used it. Results saved by older versions cannot be checked this way, and that is said too.
+- **Released money is held against the bank,** with the monthly loss, and unknown spend stays unknown. A tier 4 project is held when the published 12 months of cash are not there.
+- **Fixed means fixed.** A client that left, a project that was stopped or a cell that is empty now no longer counts as progress.
+- **A missing column is not called missing while it stands in the file.** The result names the columns that it did not use.
+- **The example has its own folder** and can no longer mix with your company.
+
+**Figures that can differ from 1.2**
+- Shares of revenue leave former clients out. The old figure stands beside them. A client with several rows is judged as one.
+- Tools and data that are retired are no longer counted as live. Unknown words are counted as live, and the result says so.
+- "Scorecard" is no longer read as card data, and "Google Ads" no longer as "Google Sheets".
+- A role that is open longer than usual gets no invented fill date.
+- Names in other alphabets are read. Two people with a procedure of the same title count as two.
+- A system stays untrusted until it is checked again.
+- An AI tool that is connected and runs on a personal or free account has to wait until it moves to a company account.
+- When the file has no column for the close date or the next step, the hygiene score says that it is not the full score.
+- A row on the scorecard that is named after a person is left out.
+- An AI use that does not run yet waits, where 1.2 told you to pause it.
+- A stage such as "Contract Finalized" is asked about, because it may mean won.
+- AI stays locked while one of the five readiness scores above 1 has no evidence. Outside evidence counts only with its date, and limits loosen only when the person who scored again is named and is somebody else.
+- A column name that is not in the file is refused, and so is a file whose first row is a record.
+- An income of 0 is accepted.
+- "Won't buy" is lost, and "Proposal accepted" or "Quote expired" is asked about. "Not yet paid" is unpaid, and "Credit hold" is no credit.
+- One-time gains and unusual income are taken out of earnings. Costs written with a minus are added back.
+- "Not written" is not written, "Not active" is not active, and "Contract extended" is a present client.
+- Finished projects get no more money, and projects on hold are held.
+- Amounts in thousands are refused. Currencies are read from headings too.
+- "Nov 24" on a weekly scorecard is a day, not a year. Columns such as YTD or Variance are not readings.
+- Outcome scores from 1 to 5 or 1 to 10 are read on their own scale.
+- An AI tool with no answer about restricted data is unknown, and under supervised rules a tool that nobody reviews has to wait.
+- Two scoring rounds on one day count as one, so the published margin holds.
+
+**Safety and privacy**
+- Errors and `look` show sample values, and hold back columns and values that look private.
+- The hold on AI limits survives a scoring round without module 1. Scores older than a quarter are named.
+- Exceptions for AI limits, pauses, privacy and restricted data are refused in more wordings.
+- The table that added up broken deals per sales person is gone.
+- The scorecard refuses a list of people. A file whose first row holds private values in the place of headings is refused, and nothing from it is shown.
+- The list of customers that are missing from one system no longer holds email addresses.
+- Text that gives orders to an AI is taken out of the result.
+- Several files of one kind are refused, because reading only the first looked like the whole.
+
+**Smaller**
+- `run FILE`, `M05 FILE`, `--open`, `--ignore`, `--example`, `--version` and `work drop`. A carried action needs a new date and stays on the agenda. A finished next move can be taken off it.
+- Every table that is cut has its full list in the lists folder. Example results that an older version left among yours are moved out, and you are told.
+- Large numbers are written out. A suggested owner is called a suggestion. Every result names the version and the day it counts to.
+- A workbook is refused when a number that is needed is a formula without a saved result. Dates that could be read two ways are read month first and marked NOT FINAL.
+
+Results saved by earlier versions still work.
+
 ## 1.2, December 29, 2026
 Tested on 100 invented small companies, with export files as messy as real ones. Most of this version is what those tests found.
 - **Files are read as they come.** Reports from QuickBooks and Xero with customer groups, notes at the bottom, repeated headings, title rows, hidden sheets, and several hundred more column names.

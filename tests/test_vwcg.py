@@ -1,6 +1,6 @@
 import sys,copy,json,unittest;sys.path.insert(0,'vwcg-os');import vwcg as v
 def ans(over=None,mods=('M01',),default=3,**k):
-    a={"company":"T","scores":{m:{d['name']:{"score":default,"evidence":"x","outside_evidence":True} for d in v.dims(m)} for m in mods}}
+    a={"company":"T","scores":{m:{d['name']:{"score":default,"evidence":"x","outside_evidence":True,"outside_evidence_date":__import__("datetime").date.today().isoformat()} for d in v.dims(m)} for m in mods}}
     for (m,d),s in (over or {}).items(): a["scores"][m][d]["score"]=s
     a.update(k);return a
 A=[d['name'] for d in v.dims('M01') if d['block']==v.AERI]
@@ -28,12 +28,12 @@ class T(unittest.TestCase):
         p=v.compute(ans(default=4)); a=ans(default=4); a['scores']['M01']['Change Advocacy']['outside_evidence']=False
         self.assertEqual(v.compute(a,p)['cells']['M01|Change Advocacy']['band'],'amber')
     def test_loosen_needs_rescore(self):
-        p=v.compute(ae(1.5)); self.assertEqual(v.compute(ae(4),p)['aeri']['band'],'red'); self.assertEqual(v.compute(ae(4,independent_rescore=True),p)['aeri']['band'],'green')
+        p=v.compute(ae(1.5)); self.assertEqual(v.compute(ae(4),p)['aeri']['band'],'red'); self.assertEqual(v.compute(ae(4,independent_rescore=True,rescored_by="Kim"),p)['aeri']['band'],'green')
     def test_tighten_first_reading(self): self.assertEqual(v.compute(ae(1.5),v.compute(ae(4)))['aeri']['band'],'red')
     def test_safety_dim_tightens_and_holds(self):
         k=('M01','Data Hygiene'); p=v.compute(ans({k:1.5}))
         n=v.compute(ans({k:3}),p); self.assertTrue([f for f in n['fired'] if f['signal']=='Data Hygiene' and f['kind']=='safety'])
-        n=v.compute(ans({k:3},independent_rescore=True),p); self.assertFalse([f for f in n['fired'] if f['signal']=='Data Hygiene' and f['kind']=='safety'])
+        n=v.compute(ans({k:3},independent_rescore=True,rescored_by="Kim"),p); self.assertFalse([f for f in n['fired'] if f['signal']=='Data Hygiene' and f['kind']=='safety'])
     def test_margin(self):
         k=('M02','SOP Coverage'); p=v.compute(ans({k:1.5},mods=('M01','M02'))); n=v.compute(ans({k:2},mods=('M01','M02')),p)
         self.assertEqual(n['cells']['M02|SOP Coverage']['band'],'red'); self.assertEqual(v.compute(ans({k:2},mods=('M01','M02')),n)['cells']['M02|SOP Coverage']['band'],'amber')

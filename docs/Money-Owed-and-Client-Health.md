@@ -16,13 +16,14 @@ It reads a list of unpaid invoices, or an aging report from QuickBooks or Xero a
 | account manager | optional | account manager, account owner, owner, sales rep, rep |
 | notes or dispute | optional | notes, note, comment, memo, dispute |
 
-- Oldest money comes first, not the largest invoice.
+- The client with the most money over 60 days late comes first. After that, the one with the most past due.
 - Unused credits are shown apart, so that you ask for the right amount.
 - An invoice in dispute is marked. Settle that before you call about money.
 - A slow payer has more than 25 percent of its open balance over 60 days late. This is a starting value.
+- An invoice file that was loaded more than 45 days ago is not used for client health. The result says so, and slow payers are still not offered for more sales.
 
 ## Part 2. Client health
-> **$100,000 of revenue sits with clients in the red, and $400,000 with clients slipping into amber.**
+> **$100,000 of revenue sits with clients in the red, and $400,000 with clients in amber.**
 
 | Column | Needed? | Also read under these names |
 | --- | --- | --- |
@@ -37,7 +38,7 @@ It reads a list of unpaid invoices, or an aging report from QuickBooks or Xero a
 | status | optional | status, active, client status |
 | account manager | optional | owner, account owner, account manager, csm |
 
-Health is usage 30, outcome 30, relationship 20 and payment 20. Red is under 40, green is above 70. A client needs at least two of the four parts to get a score. A client at 15 percent of revenue or more is flagged as a concentration.
+Health is usage 30, outcome 30, relationship 20 and payment 20. Red is under 40, green is above 70. A client needs at least two of the four parts to get a score. A client at 15 percent of revenue or more is flagged as a concentration. Former clients are left out of these shares, and the figure that counts them stands beside it. A client with several rows is judged as one. Revenue and usage are added up, and the worst of the other signs counts. A client that pays more than 30 days late is not offered for more sales.
 
 ## Rules in full
 [phdblog.com: Client Success Loop](https://phdblog.com/wcgos/client-success-loop/)

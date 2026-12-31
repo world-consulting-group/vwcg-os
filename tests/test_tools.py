@@ -1,8 +1,9 @@
 import sys, os, csv, io, json, random, subprocess, tempfile, unittest, shutil, re
 R=os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),'vwcg-os'); F=os.path.join(R,'example','files'); V=os.path.join(R,'vwcg.py')
 import openpyxl
-def sh(d,*a,today='2026-12-29'):
-    p=subprocess.run([sys.executable,V,*a,'--today',today],cwd=d,capture_output=True,text=True,encoding='utf-8'); return p.returncode,p.stdout,p.stderr
+DD='vwcg-os-data-example'   # the tests use the example files, and those have a folder of their own
+def sh(d,*a,today='2026-12-29',ex=True):
+    p=subprocess.run([sys.executable,V,*a,'--today',today]+(['--example'] if ex else []),cwd=d,capture_output=True,text=True,encoding='utf-8'); return p.returncode,p.stdout,p.stderr
 RUN={'M02':['procedures'],'M03':['scorecard'],'M04':['customers-crm','customers-accounting'],'M05':['clients'],'M06':['pipeline'],'M07':['ai-uses'],'M08':['projects'],'M09':['earnings'],'M10':['changes'],'M11':['team-survey','open-roles'],'M12':['data-sets','risks']}
 def rows(n):
     s=open(os.path.join(F,n+'.csv'),encoding='utf-8-sig').read(); d=';' if s.split('\n')[0].count(';')>s.split('\n')[0].count(',') else ','
@@ -26,18 +27,18 @@ class T(unittest.TestCase):
     def test_known_answers(s):
         o=s.full(); W=lambda m,*t:[s.assertIn(x,o[m],m) for x in t]
         W('M02','3 of the 14','21.4%'); W('M03','Red: 4 of 6'); W('M05','$100,000 of revenue sits','$400,000'); W('M06','$110,000','$30,000 is left (27.3%)')
-        W('M07','Pause now: 2. Wait: 1. Go on: 2. Not answered yet: 1.','accuracy down 6 points, limit 5'); W('M08','Release 3, hold 1, freeze 1 of 6','$10,000','will slip about 30 days'); W('M09','$1,160,000','40%'); W('M10','22 days','2027-02-23','| 2 | CRM rollout | 40% | 58 days |'); W('M11','85.1%','2027-02-09, 30 days late'); W('M12','1 Restricted, 1 Confidential','HR helper')
+        W('M07','Pause now: 2. Wait: 1. Go on: 2. Not answered yet: 1.','accuracy down 6 points, limit 5'); W('M08','Release 3, hold 1, freeze 1 of 6','$10,000','will slip about 30 days'); W('M09','$1,160,000','44.4%'); W('M05','the largest client is 40% and the top two are 70%'); W('M10','22 days','2027-02-23','| 2 | CRM rollout | 40% | 58 days |'); W('M11','85.1%','2027-02-09, 30 days late'); W('M12','1 Restricted, 1 Confidential','HR helper')
         c,t,_=sh(s.d,'chain'); s.assertIn('Modules with results: 11.',t)
-        c,t,_=sh(s.d,'page'); h=open(os.path.join(s.d,'vwcg-os-data','company-page.html'),encoding='utf-8').read(); s.assertIn('Findings',h); s.assertNotIn('<script',h)
+        c,t,_=sh(s.d,'page'); h=open(os.path.join(s.d,DD,'company-page.html'),encoding='utf-8').read(); s.assertIn('Findings',h); s.assertNotIn('<script',h)
     def test_small_team_hidden(s): s.assertNotIn('| Owners |',s.go('M11',[os.path.join(F,'team-survey.csv')]))
     def test_every_module_sends_and_reads(s):
-        s.full(); s.go('M11',[os.path.join(F,n+'.csv') for n in RUN['M11']]); d=os.path.join(s.d,'vwcg-os-data','results'); J={f[:3]:json.load(open(os.path.join(d,f),encoding='utf-8')) for f in os.listdir(d) if f.endswith('.json')}
+        s.full(); s.go('M11',[os.path.join(F,n+'.csv') for n in RUN['M11']]); d=os.path.join(s.d,DD,'results'); J={f[:3]:json.load(open(os.path.join(d,f),encoding='utf-8')) for f in os.listdir(d) if f.endswith('.json')}
         for m in RUN: s.assertTrue([x for x in J[m]['reads'] if x['module']!=m],m+' reads nothing'); s.assertTrue(J[m]['next'] and J[m]['next']['owner'] and J[m]['next']['by'],m); s.assertTrue(J[m]['limits'],m+' has no limits'); s.assertTrue(J[m]['rules'],m); s.assertTrue(J[m]['headline'] and re.search(r'\d',J[m]['headline']),m)
         P=json.load(open(os.path.join(R,'data','modules.json'),encoding='utf-8'))
         for m in J:
             for x in J[m]['signals']: s.assertIn(x['signal'],{q['signal'] for q in P[m]['routes']},'unpublished signal')
     def test_two_quarters(s):
-        s.full(); A=json.load(open(os.path.join(R,'example','answers.json'),encoding='utf-8')); A['date']='2027-03-30'; A['independent_rescore']=True
+        s.full(); A=json.load(open(os.path.join(R,'example','answers.json'),encoding='utf-8')); A['date']='2027-03-30'; A['independent_rescore']=True; A['rescored_by']='Kim'
         for m in A['scores']:
             for k,x in A['scores'][m].items():
                 if k in ('Data Hygiene','Change Advocacy'): x['score']=4; x['evidence']='rechecked by someone else'
@@ -131,14 +132,14 @@ class T(unittest.TestCase):
         a=[['Deal %d'%i,str(1000*i),'Discovery','2027-01-20','call' if i>6 else '','5','Ann'] for i in range(1,13)]; o,q=s.two(a,[a[6],a[7],a[0]]); s.assertIn('partial export',q); s.assertNotIn(' fixed;',q); s.assertIn('5 no longer in the file',q); s.assertIn('not comparable',q); s.assertNotIn('| better |',q)
     def test_since_missing_column_and_currency(s):
         a=[['Mango','$5000','Discovery','2027-01-20','','5','Ann'],['Kiwi','$7000','Discovery','2027-01-20','call','5','Bob']]; o,q=s.two(a,[[c for i,c in enumerate(r) if i!=4] for r in [s.D]+a]); s.assertIn('1 cannot be judged',q); s.assertIn('not comparable',q)
-        shutil.rmtree(os.path.join(s.d,'vwcg-os-data')); b=[[x[0],x[1].replace('$','€')]+x[2:] for x in a]; o,q=s.two(a,b); s.assertIn('was in $ and is now in €',q)
+        shutil.rmtree(os.path.join(s.d,DD)); b=[[x[0],x[1].replace('$','€')]+x[2:] for x in a]; o,q=s.two(a,b); s.assertIn('was in $ and is now in €',q)
     def test_since_renamed_and_twice(s):
         r=lambda n: [n,'5000','Discovery','2027-01-20','','5','Ann']; o,q=s.two([r('Harborview Foods'),r('Same'),r('Same')],[r('Harbourview Foods'),r('Same')]); s.assertIn('may be one record that was renamed',q); s.assertIn('appears more than once',q)
     def test_since_after_version_one(s):
-        s.go('M06',[os.path.join(F,'pipeline.csv')]); p=os.path.join(s.d,'vwcg-os-data','results','M06.json'); d=json.load(open(p,encoding='utf-8')); d.pop('track'); d['date']='2026-11-24'; json.dump(d,open(p,'w',encoding='utf-8')); s.go('M06',[os.path.join(F,'pipeline.csv')]); c,o,e=sh(s.d,'since'); s.assertEqual(c,0,e); s.assertIn('version 1.0',o)
+        s.go('M06',[os.path.join(F,'pipeline.csv')]); p=os.path.join(s.d,DD,'results','M06.json'); d=json.load(open(p,encoding='utf-8')); d.pop('track'); d['date']='2026-11-24'; json.dump(d,open(p,'w',encoding='utf-8')); s.go('M06',[os.path.join(F,'pipeline.csv')]); c,o,e=sh(s.d,'since'); s.assertEqual(c,0,e); s.assertIn('version 1.0',o)
     def test_every_module_can_be_followed(s):
         import glob; s.full(); s.go('OWED',[os.path.join(F,'unpaid-invoices.csv')])
-        for f in glob.glob(os.path.join(s.d,'vwcg-os-data','results','*.json')): x=json.load(open(f,encoding='utf-8')); x['date']='2026-12-01'; json.dump(x,open(f,'w',encoding='utf-8'))
+        for f in glob.glob(os.path.join(s.d,DD,'results','*.json')): x=json.load(open(f,encoding='utf-8')); x['date']='2026-12-01'; json.dump(x,open(f,'w',encoding='utf-8'))
         for m,ns in RUN.items(): s.go(m,[os.path.join(F,n+'.csv') for n in ns])
         c,o,e=sh(s.d,'since'); s.assertEqual(c,0,e); s.assertIn('fixed or closed 0',o); s.assertIn('new 0',o); s.assertIn('no longer in the file 0',o); s.assertNotIn('| team',o.lower()); s.assertEqual(sh(s.d,'page')[0],0); s.assertEqual(sh(s.d,'chain')[0],0); s.assertEqual(sh(s.d,'month')[0],0)
     def test_time_order(s):
@@ -173,7 +174,7 @@ class T(unittest.TestCase):
                 c,o,e=sh(s.d,'run',m,*fs); s.assertNotIn('Traceback',e,(m,k,e[-700:])); s.assertIn(c,(0,2)); 
                 if c==0: s.assertNotRegex(o.split('## ')[0]+' '.join(re.findall(r'[$%][^|]*',o)),r'[$]-?(inf|nan)|\b(inf|nan)%',(m,k))
         for c in ('chain','week','month','page'): s.assertEqual(sh(s.d,c)[0],0,sh(s.d,c)[2][-500:])
-        s.assertNotIn('<script',open(os.path.join(s.d,'vwcg-os-data','company-page.html'),encoding='utf-8').read())
+        s.assertNotIn('<script',open(os.path.join(s.d,DD,'company-page.html'),encoding='utf-8').read())
     def test_rhythm(s):
         s.full(); a=lambda *x,**k: sh(s.d,*x,**k)
         for i in range(1,4): pass
@@ -191,7 +192,7 @@ def mk(name,v):
     def f(s):
         for m,ns in RUN.items():
             for which in (0,1):
-                shutil.rmtree(os.path.join(s.d,'vwcg-os-data'),ignore_errors=True); sh(s.d,'score',os.path.join(R,'example','answers.json')); os.makedirs(os.path.join(s.d,name),exist_ok=True)
+                shutil.rmtree(os.path.join(s.d,DD),ignore_errors=True); sh(s.d,'score',os.path.join(R,'example','answers.json')); os.makedirs(os.path.join(s.d,name),exist_ok=True)
                 fs=[os.path.join(F,n+'.csv') if not which else v(os.path.join(s.d,name,n),rows(n)) for n in ns]; o=s.go(m,fs); h=re.search(r'\*\*(.*)\*\*',o)[1].replace('customers-crm','x')
                 if which: s.assertEqual(h,first,(m,name))
                 else: first=h

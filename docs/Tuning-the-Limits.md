@@ -4,11 +4,16 @@ Limits marked "Published" come from the module pages. Limits marked "Starting va
 
 | Setting | Starting value | How to change it |
 | --- | --- | --- |
-| Which stages are early, proposal, won or lost | judged from the name | tell the assistant, or `--early`, `--proposal`, `--won`, `--lost` |
+| Which stages are early, proposal, won, lost, or open with no limit | judged from the name | tell the assistant, or `--early`, `--proposal`, `--won`, `--lost`, `--open` |
+| Columns that fit no field | asked about | tell the assistant, or `--ignore "Competitor"` |
 | Sales velocity target per day | none | `--target 500` |
 | Days until a client should see a first result | none | `--window 30` |
 | Share of people who should use a new tool | 80 percent | `--goal 70` |
-| Age limits per stage, client health weights, slow payer line | see the module pages | in the code, [tools.py](https://github.com/world-consulting-group/vwcg-os/blob/main/vwcg-os/tools.py) |
+| Where the newest reading stands | read from the headings | `--newest left` or `--newest right` |
+| Slow payer line | more than 25 percent of the open balance over 60 days late | in the code |
+| Age limits per stage and client health weights | published, see the module pages | in the code, [tools.py](https://github.com/world-consulting-group/vwcg-os/blob/main/vwcg-os/tools.py) |
+
+If you change a published limit in the code, say so beside your results, because they no longer follow the published pages.
 
 Keep one setting for at least a quarter. If the limits move every month, you cannot tell whether the company did.
 
