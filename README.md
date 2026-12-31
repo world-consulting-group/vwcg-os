@@ -91,6 +91,9 @@ Everything here is free, including for business use. It shows what is broken, wh
 ## Tests
 `python3 tests/test_vwcg.py`, `python3 tests/test_points.py` and `python3 tests/test_tools.py`. The last one needs `openpyxl` to make test files. [How it was tested](docs/How-It-Was-Tested.md) says what the tests show and what they do not.
 
+## Something is wrong or missing?
+[Report it here](https://github.com/world-consulting-group/vwcg-os/issues/new/choose), with invented rows and never with real client data. A security or privacy problem goes to the [private form](SECURITY.md). How to help with the code stands in [CONTRIBUTING.md](CONTRIBUTING.md). No GitHub account? [Write to us](https://www.worldconsultinggroup.com/contact-us/).
+
 ## License and disclaimer
 
 Free to use, change, share and build on under the [Apache License 2.0](LICENSE). Keep the license and [NOTICE](NOTICE) with your copy.

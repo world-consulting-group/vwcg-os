@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: A security or privacy problem
+    url: https://github.com/world-consulting-group/vwcg-os/security/advisories/new
+    about: Report it in private. Only the maintainers can read it.
+  - name: Why was my file refused?
+    url: https://github.com/world-consulting-group/vwcg-os/wiki/When-a-File-Is-Refused
+    about: The usual messages and what to do about each one.
+  - name: A question for World Consulting Group
+    url: https://www.worldconsultinggroup.com/contact-us/
+    about: No GitHub account needed.

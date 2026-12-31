@@ -1,0 +1,67 @@
+name: A result is wrong
+description: A number, a name or a ruling that the rows contradict.
+title: "Wrong result: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This page is public.** Use invented names and numbers. Never paste a real export, a client name, or a full error message, because it can hold values from your file.
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: It stands at the end of every result.
+      placeholder: "1.3"
+    validations:
+      required: true
+  - type: dropdown
+    id: module
+    attributes:
+      label: Which part
+      options:
+        - "Not sure"
+        - "1 Intelligent Foundations"
+        - "2 SOP Codex"
+        - "3 KPI Precision Grid"
+        - "4 Integrated Tech Stack"
+        - "5 Client Success Loop"
+        - "5 Money owed"
+        - "6 Sales Velocity Engine"
+        - "7 AI Deployment Canvas"
+        - "8 Agile Capital Allocation"
+        - "9 Exit and Acquisition Layer"
+        - "10 Change Enablement Sprint"
+        - "11 People and Culture Analytics"
+        - "12 Cyber, Data Privacy and Security"
+        - "13 Core Execution"
+    validations:
+      required: true
+  - type: textarea
+    id: rows
+    attributes:
+      label: The rows
+      description: The column headings and a few invented rows that show the problem.
+    validations:
+      required: true
+  - type: textarea
+    id: got
+    attributes:
+      label: What the result said
+      description: The sentence or the table line, with invented names.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What it should have said
+      description: And why, in one or two sentences.
+    validations:
+      required: true
+  - type: checkboxes
+    id: safe
+    attributes:
+      label: Before you send it
+      options:
+        - label: Everything above is invented or a column heading. No real client, person or amount is in it.
+          required: true

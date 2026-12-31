@@ -1,0 +1,45 @@
+name: A file is not read
+description: An export that should work and is refused or misread.
+title: "File not read: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This page is public.** Use invented names and numbers. Never paste a real export, a client name, or a full error message, because it can hold values from your file.
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: It stands at the end of every result.
+      placeholder: "1.3"
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Where the file comes from
+      description: The program and the report, for example QuickBooks, accounts receivable aging detail.
+    validations:
+      required: true
+  - type: textarea
+    id: headings
+    attributes:
+      label: The column headings
+      description: Copy the headings only, not the rows.
+    validations:
+      required: true
+  - type: textarea
+    id: message
+    attributes:
+      label: What the tool said
+      description: The kind of message, without values from your file.
+    validations:
+      required: true
+  - type: checkboxes
+    id: safe
+    attributes:
+      label: Before you send it
+      options:
+        - label: Everything above is invented or a column heading. No real client, person or amount is in it.
+          required: true

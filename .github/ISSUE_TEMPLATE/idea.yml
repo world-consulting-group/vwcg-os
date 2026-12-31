@@ -1,0 +1,37 @@
+name: An idea, or a limit that does not fit
+description: Something that is missing, or a limit that is wrong for your industry.
+title: "Idea: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This page is public.** Use invented names and numbers. Never paste a real export, a client name, or a full error message, because it can hold values from your file.
+  - type: textarea
+    id: idea
+    attributes:
+      label: What should it do
+      description: In plain words. What would you decide differently if it did that?
+    validations:
+      required: true
+  - type: textarea
+    id: industry
+    attributes:
+      label: Your industry, and the limit that does not fit
+      description: For example, 14 days for an early deal is too short in commercial construction.
+    validations:
+      required: false
+  - type: textarea
+    id: source
+    attributes:
+      label: A source for a better limit
+      description: A page that others can open. Leave it empty if you have none.
+    validations:
+      required: false
+  - type: checkboxes
+    id: safe
+    attributes:
+      label: Before you send it
+      options:
+        - label: Everything above is invented or a column heading. No real client, person or amount is in it.
+          required: true
