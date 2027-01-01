@@ -1,5 +1,17 @@
 # Changes
 
+## 1.4, January 1, 2027
+**The tool now judges late deals.** Until now it named an open deal whose close date had passed and left the rest to you. Now each late or undated deal gets one answer: ask the buyer for a closing date, take it out of the forecast until the buyer names one, or no judgment.
+- For deals without a closing date, your own won deals come first, from 10 of the same size on, except for quotes. Public figures come second, each with its source. Where neither fits, the tool says so.
+- `--sells software`, `services`, `quotes` or `government` tells it what the company sells. `--trade` names the trade for government work.
+- A deal that is more than 90 days late with the same closing date leaves the forecast only 14 days after the tool first named it, so there is time to ask. Quotes and government deals have rules of their own.
+- Government deals are judged by our own count of public records, for 19 trades in four sizes, 69 groups in all, from $10,000 to $10 million. Outside of these there is no judgment from the record. Past the middle of comparable wins, or past its closing date, the tool asks for a closing date. A deal leaves the forecast only when two signs are both there: it is past nine in ten wins of its size, and past the late day of its trade.
+- The software limits for deals without a closing date and the government record work only for files in US dollars. All other limits are the same in every currency. For government deals past their closing date in other currencies, the tool asks and never takes them out.
+- When the amounts carry no currency sign, the file does not already name a currency in the column header, and a limit in dollars used them, the result says that they were read as US dollars and asks for the sign. Module 8 says the same about project budgets.
+- Every limit from published figures is marked as a rough estimate. For government deals the result says what our count covers and what it does not. [Where the deal limits come from](docs/Where-the-Deal-Limits-Come-From.md) shows what was published and what we chose.
+
+The pipeline, the hygiene score and the velocity are worked out as in 1.3. Apart from that line in Module 8, the other twelve modules did not change.
+
 ## 1.3, December 30, 2026
 Two full readings of the tool found 84 and then 95 points where a result, a guide or a test was wrong or said more than it could prove. This version corrects them. Most of those in the code were in 1.2 as well.
 

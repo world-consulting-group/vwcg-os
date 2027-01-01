@@ -3,6 +3,7 @@
 """The module tools of VWCG OS. Each one takes a file the company already has and returns a Result.
 Rules marked "Published" come from the module page. Rules marked "Starting value" are ours and can be tuned."""
 import datetime as dt, json, os, re, statistics as st
+import judge
 from toolkit import *
 
 def tdata(): return DATA
@@ -40,7 +41,8 @@ DEALS = {"name": ["deal name", "opportunity name", "deal", "opportunity", "name"
     "stage": ["stage", "deal stage", "pipeline stage", "stage name"], "created": ["created", "create date", "created date", "date created", "created on", "created at", "open date", "opened"],
     "close": ["close date", "expected close date", "closing date", "expected close", "closed date", "close"], "closed": ["actual close date", "won date", "closed on", "won time", "date closed"],
     "next": ["next step", "next activity", "next action", "next steps", "next activity date"], "entered": ["stage entered", "date entered stage", "stage change date", "date entered current stage", "entered current stage", "date entered deal stage", "last stage change date", "last stage change", "stage since", "time in stage since"],
-    "days": ["days in stage", "time in stage", "stage duration", "age in stage"], "status": ["status", "deal status", "is won", "outcome"], "lost": ["lost reason", "loss reason", "closed lost reason", "reason lost", "lost reason code"], "owner": ["owner", "deal owner", "opportunity owner", "rep", "sales rep", "account executive"]}
+    "days": ["days in stage", "time in stage", "stage duration", "age in stage"], "status": ["status", "deal status", "is won", "outcome"], "lost": ["lost reason", "loss reason", "closed lost reason", "reason lost", "lost reason code"], "owner": ["owner", "deal owner", "opportunity owner", "rep", "sales rep", "account executive"],
+    "posted": ["request date", "request posted", "solicitation date", "solicitation posted", "rfp date", "rfp posted", "date posted", "posted date", "posting date"]}
 def stagedays(v):
     """12, 12.4, "12 days", "2 weeks 3 days", "3 months" as days. None when unreadable."""
     x = num(v) if not re.search(r"[a-z]", str(v or ""), re.I) else None   # "50m" is no amount of money here
@@ -137,6 +139,7 @@ def m06(files, a, today):
         part = (["%s, because no such column was recognised" % " and ".join(gone_)] if gone_ else []) + (["the age of %d deals in stages with no limit" % nolim_] if nolim_ else []) + (["the age of %d deals with no days in stage" % nodays_] if nodays_ else []) + (["the value of %d deals with no readable amount" % noam] if noam else [])
         if part: r.head(r.d["headline"] + " Not checked: %s." % "; ".join(part))
         if past: r.say("Open deals whose close date already passed: %d, worth %s. This is our own check, not one of the four published rules." % (len(past), usd(sum(d["_amt"] or 0 for d in past), cur)))
+    judge.judge(r, t, opens, won, a, today, cur)
     r.rule("Published: every open deal needs a close date and a next step. Early stage limit 14 days, or 10 while the Module 1 score for the pipeline forecast is red. Proposal stage limit 21 days. A lost deal needs a reason.")
     res = len(won) + len(lost); wr = len(won) / res if res else None
     if not t.has("closed") and t.has("close") and re.search(r"expect|estimat|forecast|project|target|anticipat|planned", norm(t.head[t.map["close"]])) and any(d["_c"] for d in won): r.say("The cycle runs to \"%s\", because the file has no date on which a deal was won. The real cycle can be longer. Export the won date too." % cell(t.head[t.map["close"]]))
@@ -866,6 +869,7 @@ def m08(files, a, today):
         if tl and tl != T and usdok: why.append("listed as tier %d, its size makes it tier %d" % (tl, T))
         rows.append([d["_row"], d["name"], "T%d" % T if usdok else "T%d, not reliable" % T, usd(b, cur), usd(left, cur) if s is not None else "unknown", v, "; ".join(why), d.get("owner", "")]); d["_v"] = v; d["_left"] = left; d["_known"] = s is not None; d["_b"] = b
     if not rows: raise Err("no project has a readable budget")
+    if NOCUR in t.notes: r.limit(NOSIGN)   # the tier of every project is a limit in US dollars
     o = {"FREEZE": 0, "HOLD": 1, "NO EVIDENCE": 2, "RELEASE": 3, "FINISHED": 4, "STOPPED": 5}; rows.sort(key=lambda x: o[x[5]]); n = {k: sum(x[5] == k for x in rows) for k in o}
     r.head(("Release %d, hold %d, freeze %d of %d projects.%s%s%s" % (n["RELEASE"], n["HOLD"], n["FREEZE"], len(rows), " No gate evidence: %d." % n["NO EVIDENCE"] if n["NO EVIDENCE"] else "", " Money you can still stop: %s%s." % (usd(frozen, cur), " that is known" if any(d.get("_v") == "FREEZE" and not d.get("_known") for d in t.rows) else "") if frozen else "", " Stopped or finished: %d." % (n["STOPPED"] + n["FINISHED"]) if n["STOPPED"] + n["FINISHED"] else "") + (" Marked as released while the gate is not met: %d." % len(past) if past else "")))
     unrel = [d for d in t.rows if d.get("_v") and yes(d.get("rel")) is False and num(d.get("spent"))]
@@ -1130,7 +1134,7 @@ for _n, _k, _v in (("AIF", "bowner", ["lead", "business lead", "business mgr", "
 for _n, _d in ALSO.items():
     for _k, _v in _d.items(): globals()[_n][_k] += ["=" + _x for _x in _v]
 def _t(**k): return {f: t for t, fs in k.items() for f in fs.split()}
-for _f, _d in ((DEALS, _t(n="amount days", d="created close closed entered", t="name stage", w="status")), (SOPS, _t(d="review", n="people", t="name area owner code", w="written")), (KPIS, _t(t="metric owner", n="target amber red")), (CUST, _t(t="name", d="updated")), (TOOLSF, _t(t="name owner", n="cost")),
+for _f, _d in ((DEALS, _t(n="amount days", d="created close closed entered posted", t="name stage", w="status")), (SOPS, _t(d="review", n="people", t="name area owner code", w="written")), (KPIS, _t(t="metric owner", n="target amber red")), (CUST, _t(t="name", d="updated")), (TOOLSF, _t(t="name owner", n="cost")),
     (CL, _t(t="name owner", n="rev u1 u2 u0 nps late", s="sat", c="out", d="start first renew", w="status")), (OW, _t(t="name", n="open amount paid days", d="due date", w="status")), (EARN, _t(t="line type", n="amount")), (AIF, _t(t="name", y="connects auto review personal restricted", n="roi ready sens err effort base acc inc")),
     (PROJ, _t(t="name owner", n="budget spent plan tier", c="c1 c2", y="rel rev ai", w="state")), (CH, _t(t="name owner groups", n="people target active", d="live", y="cust")), (PU, _t(t="team", n="asked ans now prev left")), (RO, _t(t="role team", d="open fill need")), (DA, _t(x="name", t="system", k="tier", y="personal pia")), (RK, _t(t="risk owner", d="due"))): TYPES[id(_f)] = _d
 for _f, _d in ((DEALS, {"close": "the expected close date", "next": "the next step", "entered": "the date the present stage began"}), (CL, {"u2": "usage or orders now", "u1": "usage or orders before", "out": "an outcome or health colour", "late": "days late in paying", "nps": "an NPS or satisfaction score"}), (OW, {"due": "the due date"}),

@@ -6,6 +6,7 @@ Limits marked "Published" come from the module pages. Limits marked "Starting va
 | --- | --- | --- |
 | Which stages are early, proposal, won, lost, or open with no limit | judged from the name | tell the assistant, or `--early`, `--proposal`, `--won`, `--lost`, `--open` |
 | Columns that fit no field | asked about | tell the assistant, or `--ignore "Competitor"` |
+| What the company sells, for late and undated deals | not said, so only your own won deals and passed dates are used | tell the assistant, or `--sells services`. [Where the limits come from](Where-the-Deal-Limits-Come-From.md) |
 | Sales velocity target per day | none | `--target 500` |
 | Days until a client should see a first result | none | `--window 30` |
 | Share of people who should use a new tool | 80 percent | `--goal 70` |

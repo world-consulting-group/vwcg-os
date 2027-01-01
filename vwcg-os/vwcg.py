@@ -17,6 +17,7 @@
   page                         one web page with everything, to open or print
 Options for run: --map field="Column name"  --dates dmy|mdy  --inventory (M04)  --names A,B (M04)  --window DAYS (M05)
   --early "Stage,Stage" --proposal "Stage" --won "Stage" --lost "Stage" --open "Stage" (M06): what your stage names mean. --open: a deal is open there and has no age limit
+  --sells software|services|quotes|government|other (M06)  what the company sells, so that deals without a closing date can be judged by age    --trade "NAME or NAICS number" for government
   --ignore "Column;Column"     these columns fit no field, so they do not keep a result from being final
   --places FILE (M02) the area of each procedure, as JSON    --target N (M06) sales velocity per day that you want  --cash N --income N --costs N (M08)  --goal N (M10)  --team team.json (M12)
   --today DATE                 count days to this date: your own date, or for last month's file the day it was made. The newer run stays the current one
@@ -424,8 +425,8 @@ def _main(argv=None):
     setdata("vwcg-os-data"); toolkit.IGNORE = []; toolkit.DOT = None
     ap = argparse.ArgumentParser(description="VWCG OS %s\n" % toolkit.VERSION + __doc__, formatter_class=argparse.RawDescriptionHelpFormatter, usage="vwcg.py COMMAND ...")
     ap.add_argument("cmd"); ap.add_argument("rest", nargs="*"); ap.add_argument("--map", action="append", default=[]); ap.add_argument("--inventory", action="store_true"); ap.add_argument("--example", action="store_true"); ap.add_argument("--version", action="version", version="VWCG OS " + toolkit.VERSION); ap.add_argument("--ignore", action="append", default=[])
-    for o in ("out", "second", "names", "early", "proposal", "won", "lost", "open", "places", "team", "owner", "by", "result", "checked", "reason", "rule", "asked", "approved", "end", "start", "today"): ap.add_argument("--" + o)
-    ap.add_argument("--dates", choices=["dmy", "mdy"]); ap.add_argument("--newest", choices=["left", "right"]); ap.add_argument("--nps", choices=["answer", "score"]); ap.add_argument("--dot", choices=["thousands", "decimals"])
+    for o in ("out", "second", "names", "early", "proposal", "won", "lost", "open", "places", "team", "owner", "by", "result", "checked", "reason", "rule", "asked", "approved", "end", "start", "today", "trade"): ap.add_argument("--" + o)
+    ap.add_argument("--sells", choices=["software", "services", "quotes", "government", "other"]); ap.add_argument("--dates", choices=["dmy", "mdy"]); ap.add_argument("--newest", choices=["left", "right"]); ap.add_argument("--nps", choices=["answer", "score"]); ap.add_argument("--dot", choices=["thousands", "decimals"])
     for o in ("target", "cash", "income", "costs", "goal"): ap.add_argument("--" + o, type=float)
     ap.add_argument("--window", type=int); a, more = ap.parse_known_args(argv)
     if any(x.startswith("-") for x in more): ap.error("unknown option: " + " ".join(more))
@@ -478,11 +479,11 @@ def _main(argv=None):
             pick_folder(fs) if fs and not a.example else None
             today = EXAMPLE_DAY if running.example() and not a.today else real_
             slot_ = toolkit.load(m); toolkit.QUIET = bool(slot_ and today.isoformat() < slot_["date"] <= datetime.date.today().isoformat()); toolkit.MULTI = len(fs) > 1
-            toolkit.DOT = a.dot; opt = dict(map=mp, dates=a.dates, inventory=a.inventory, names=[x.strip() for x in a.names.split(",")] if a.names else None, window=a.window, early=a.early, proposal=a.proposal, won=a.won, lost=a.lost, open=a.open, places=js(a.places) if a.places else None, target=a.target, cash=a.cash, income=a.income, costs=a.costs, goal=a.goal, newest=a.newest, nps=a.nps, team=js(a.team) if a.team else None)
+            toolkit.DOT = a.dot; opt = dict(map=mp, dates=a.dates, inventory=a.inventory, names=[x.strip() for x in a.names.split(",")] if a.names else None, window=a.window, early=a.early, proposal=a.proposal, won=a.won, lost=a.lost, open=a.open, sells=a.sells, trade=a.trade, places=js(a.places) if a.places else None, target=a.target, cash=a.cash, income=a.income, costs=a.costs, goal=a.goal, newest=a.newest, nps=a.nps, team=js(a.team) if a.team else None)
             if opt["names"] and len(opt["names"]) < len(fs): raise Err("--names needs one name per file")
             r, t = getattr(tools, m.lower())(fs, opt, today)
             if t and getattr(t, "asof", None) and (today - t.asof).days > 31: t.notes.append("The file says it is from %s, %d days ago. Everything about dates is measured against today, so export it again before you act." % (t.asof.isoformat(), (today - t.asof).days))
-            said = {"columns": mp, "dates": {"dmy": "day first", "mdy": "month first"}.get(a.dates), "the dot marks": a.dot, "columns that fit nothing": "; ".join(toolkit.IGNORE), **{k: opt[k] for k in ("names", "window", "early", "proposal", "won", "lost", "open", "target", "cash", "income", "costs", "goal", "newest", "nps")}, "process areas": "from a list" if a.places else None, "software list": True if a.inventory else None}
+            said = {"columns": mp, "dates": {"dmy": "day first", "mdy": "month first"}.get(a.dates), "the dot marks": a.dot, "columns that fit nothing": "; ".join(toolkit.IGNORE), **{k: opt[k] for k in ("names", "window", "early", "proposal", "won", "lost", "open", "sells", "trade", "target", "cash", "income", "costs", "goal", "newest", "nps")}, "process areas": "from a list" if a.places else None, "software list": True if a.inventory else None}
             r.d["options"] = {k: ", ".join(v) if isinstance(v, list) else v for k, v in said.items() if v not in (None, "", {}, [])}
             was_ = running.choices(slot_) if slot_ else ""
             if was_ and was_ != running.choices(r.d) and not (slot_.get("not_final") and slot_["date"] == today.isoformat()): r.limit("The run of %s was made with these choices: %s. If they are still right, make the same ones again, so that the two can be compared." % (slot_["date"], was_))

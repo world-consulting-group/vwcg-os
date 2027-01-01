@@ -7,7 +7,7 @@
 | 3. [KPI Precision Grid](https://phdblog.com/wcgos/kpi-precision-grid/) | scorecard with a target and one column per week or month | reds, early drops that a plain scorecard shows as green, numbers AI can inflate |
 | 4. [Integrated Tech Stack](https://phdblog.com/wcgos/integrated-tech-stack/) | customer lists from two systems, or a software list | copies, missing customers, monthly cost, tools without an owner |
 | 5. [Client Success Loop](https://phdblog.com/wcgos/client-success-loop/) | unpaid invoices, or clients with revenue | whom to call first, revenue at risk, who may be sold more |
-| 6. [Sales Velocity Engine](https://phdblog.com/wcgos/sales-velocity-engine/) | deals | the pipeline that is left after broken deals come out |
+| 6. [Sales Velocity Engine](https://phdblog.com/wcgos/sales-velocity-engine/) | deals | the pipeline that is left after broken deals come out, and which late deals to ask about or take out of the forecast |
 | 7. [AI Deployment Canvas](https://phdblog.com/wcgos/ai-deployment-canvas/) | list of AI tools people use | go, wait or pause for each one |
 | 8. [Agile Capital Allocation](https://phdblog.com/wcgos/agile-capital-allocation/) | projects with budget, spend and two checkpoint colours | release, hold or freeze, whether the cash covers it, and how long it lasts |
 | 9. [Exit and Acquisition Layer](https://phdblog.com/wcgos/exit-acquisition-layer/) | earnings lines marked reported, one-time or owner | restated earnings, and the questions a buyer will ask. It gives no valuation |

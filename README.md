@@ -51,7 +51,7 @@ A skill for Claude and other AI assistants that can run Python. Thirteen modules
 | 4 Integrated Tech Stack | two customer exports, or your software list | duplicates, missing customers, cost, tools nobody owns |
 | 5 Client Success Loop | clients with revenue | revenue at risk, concentration, who may expand |
 | 5, second part: money owed to you | unpaid invoices or an aging report | who pays late, how much is over 90 days late, whom to call first |
-| 6 Sales Velocity Engine | your deals | the pipeline that passes the rules, deals that may be entered twice, and what slows it |
+| 6 Sales Velocity Engine | your deals | the pipeline that passes the rules, deals that may be entered twice, what slows it, and which late deals to ask about or take out of the forecast |
 | 7 AI Deployment Canvas | the AI tools people use | go, wait or pause for each one |
 | 8 Agile Capital Allocation | projects and budgets | release, hold or freeze, whether the cash covers it, and how long cash lasts |
 | 9 Exit and Acquisition Layer | earnings lines | restated earnings, questions a buyer will ask |
@@ -83,13 +83,15 @@ The scripts send nothing anywhere. They save results in a folder called `vwcg-os
 ## What it will not do
 It does not score or rank named employees, value your company, or give legal, financial, tax or security advice. Module 1 scores are judgments, and two people can score the same company differently. The tool shows where they do.
 
+Deals without a closing date are judged by your own won deals first, except quotes, and by public figures second. For deals past their closing date, fixed day limits apply, and quotes and government deals have rules of their own. Public figures are a rough estimate for your company, and [every source is named](docs/Where-the-Deal-Limits-Come-From.md).
+
 Starting values that are ours and not yet proven are marked "starting value" in every result. Tune them to your company.
 
 ## Free and paid
 Everything here is free, including for business use. It shows what is broken, who owns it and when it is done. The full playbooks, working templates and the implementation itself are the paid work of [World Consulting Group](https://worldconsultinggroup.com).
 
 ## Tests
-`python3 tests/test_vwcg.py`, `python3 tests/test_points.py` and `python3 tests/test_tools.py`. The last one needs `openpyxl` to make test files. [How it was tested](docs/How-It-Was-Tested.md) says what the tests show and what they do not.
+`python3 tests/test_vwcg.py`, `python3 tests/test_judge.py`, `python3 tests/test_points.py` and `python3 tests/test_tools.py`. The last one needs `openpyxl` to make test files. [How it was tested](docs/How-It-Was-Tested.md) says what the tests show and what they do not.
 
 ## Something is wrong or missing?
 [Report it here](https://github.com/world-consulting-group/vwcg-os/issues/new/choose), with invented rows and never with real client data. A security or privacy problem goes to the [private form](SECURITY.md). How to help with the code stands in [CONTRIBUTING.md](CONTRIBUTING.md). No GitHub account? [Write to us](https://www.worldconsultinggroup.com/contact-us/).

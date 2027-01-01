@@ -1,0 +1,524 @@
+{
+ "read": "2026-12-31",
+ "sources": {
+  "ebsta25": [
+   "Ebsta and Pavilion, 2025 GTM Benchmarks, 655,000 opportunities, mostly technology firms",
+   "https://benchmarks.ebsta.com/2025-gtm-benchmarks"
+  ],
+  "ebsta23": [
+   "Ebsta, 2023 B2B Sales Benchmark Report, mostly technology firms",
+   "https://www.ebsta.com/wp-content/uploads/2023/02/2023-B2B-Sales-Benchmark-Report.pdf"
+  ],
+  "revspire": [
+   "Revspire, about 40 software companies, October 2025 to September 2026",
+   "https://www.revspire.io/research/b2b-saas-win-rate-sales-cycle-benchmark"
+  ],
+  "visionary": [
+   "Visionary Marketing, 1,180 won deals of 38 software companies, 2026",
+   "https://visionary-marketing.co.uk/blog/abm-statistics-2026"
+  ],
+  "spi": [
+   "SPI Research, Professional Services Maturity Benchmark, 2026 report, a yearly survey of service firms",
+   "https://spiresearch.com"
+  ],
+  "level": [
+   "Level, records of 794 contractors",
+   "https://levelcfo.com/blog/quote-follow-up-7-day-rule/"
+  ],
+  "usa": [
+   "USAspending.gov, contract awards of fiscal 2021 to 2025, our own count",
+   "https://www.usaspending.gov"
+  ],
+  "sam": [
+   "SAM.gov, 42,459 contract requests first posted from January 2022 to June 2024 and followed for 545 days, our own count",
+   "https://sam.gov"
+  ]
+ },
+ "government": {
+  "2362": {
+   "trade": "Commercial and nonresidential building",
+   "late_day": 187,
+   "requests": 5065,
+   "sizes": [
+    [
+     38,
+     77,
+     565
+    ],
+    [
+     54,
+     113,
+     1008
+    ],
+    [
+     74,
+     155,
+     994
+    ],
+    [
+     97,
+     216,
+     1477
+    ]
+   ]
+  },
+  "2371": {
+   "trade": "Utility system construction",
+   "late_day": 128,
+   "requests": 1228,
+   "sizes": [
+    [
+     36,
+     82,
+     295
+    ],
+    [
+     52,
+     101,
+     373
+    ],
+    [
+     70,
+     181,
+     316
+    ],
+    [
+     86,
+     203,
+     283
+    ]
+   ]
+  },
+  "2373": {
+   "trade": "Highway, street and bridge construction",
+   "late_day": 181,
+   "requests": 1338,
+   "sizes": [
+    [
+     35,
+     70,
+     219
+    ],
+    [
+     46,
+     86,
+     471
+    ],
+    [
+     57,
+     107,
+     397
+    ],
+    [
+     71,
+     129,
+     439
+    ]
+   ]
+  },
+  "2379": {
+   "trade": "Other heavy construction",
+   "late_day": 213,
+   "requests": 1551,
+   "sizes": [
+    [
+     34,
+     67,
+     101
+    ],
+    [
+     49,
+     91,
+     261
+    ],
+    [
+     61,
+     101,
+     373
+    ],
+    [
+     66,
+     135,
+     712
+    ]
+   ]
+  },
+  "2381": {
+   "trade": "Foundation, structure and exterior contractors",
+   "late_day": 133,
+   "requests": 1325,
+   "sizes": [
+    [
+     38,
+     83,
+     524
+    ],
+    [
+     49,
+     103,
+     647
+    ],
+    [
+     65,
+     132,
+     234
+    ],
+    [
+     84,
+     164,
+     154
+    ]
+   ]
+  },
+  "2382": {
+   "trade": "Electrical, plumbing and HVAC contractors",
+   "late_day": 104,
+   "requests": 5011,
+   "sizes": [
+    [
+     31,
+     71,
+     1913
+    ],
+    [
+     42,
+     92,
+     1815
+    ],
+    [
+     60,
+     126,
+     923
+    ],
+    [
+     84,
+     174,
+     560
+    ]
+   ]
+  },
+  "2383": {
+   "trade": "Building finishing contractors",
+   "late_day": 96,
+   "requests": 1083,
+   "sizes": [
+    [
+     35,
+     82,
+     524
+    ],
+    [
+     43,
+     84,
+     362
+    ],
+    null,
+    null
+   ]
+  },
+  "2389": {
+   "trade": "Other specialty trade contractors",
+   "late_day": 129,
+   "requests": 1642,
+   "sizes": [
+    [
+     33,
+     67,
+     728
+    ],
+    [
+     42,
+     88,
+     802
+    ],
+    [
+     56,
+     122,
+     280
+    ],
+    [
+     74,
+     142,
+     137
+    ]
+   ]
+  },
+  "5415": {
+   "trade": "Computer systems design and IT services",
+   "late_day": 82,
+   "requests": 2608,
+   "sizes": [
+    [
+     21,
+     53,
+     660
+    ],
+    [
+     24,
+     64,
+     693
+    ],
+    [
+     26,
+     95,
+     389
+    ],
+    [
+     44,
+     162,
+     349
+    ]
+   ]
+  },
+  "5416": {
+   "trade": "Management and technical consulting",
+   "late_day": 161,
+   "requests": 2502,
+   "sizes": [
+    [
+     30,
+     68,
+     620
+    ],
+    [
+     34,
+     78,
+     642
+    ],
+    [
+     52,
+     153,
+     376
+    ],
+    [
+     66,
+     164,
+     324
+    ]
+   ]
+  },
+  "5417": {
+   "trade": "Scientific research and development",
+   "late_day": 229,
+   "requests": 1285,
+   "sizes": [
+    [
+     28,
+     217,
+     166
+    ],
+    [
+     133,
+     253,
+     2403
+    ],
+    [
+     197,
+     593,
+     1751
+    ],
+    [
+     164,
+     705,
+     4723
+    ]
+   ]
+  },
+  "5419": {
+   "trade": "Other professional and technical services",
+   "late_day": 154,
+   "requests": 1807,
+   "sizes": [
+    [
+     25,
+     68,
+     347
+    ],
+    [
+     36,
+     79,
+     349
+    ],
+    [
+     50,
+     151,
+     228
+    ],
+    [
+     77,
+     217,
+     162
+    ]
+   ]
+  },
+  "5612": {
+   "trade": "Facilities support",
+   "late_day": 213,
+   "requests": 912,
+   "sizes": [
+    [
+     29,
+     79,
+     153
+    ],
+    [
+     33,
+     84,
+     184
+    ],
+    [
+     39,
+     92,
+     112
+    ],
+    [
+     68,
+     167,
+     142
+    ]
+   ]
+  },
+  "5616": {
+   "trade": "Investigation and security",
+   "late_day": 113,
+   "requests": 1800,
+   "sizes": [
+    [
+     30,
+     70,
+     395
+    ],
+    [
+     35,
+     85,
+     488
+    ],
+    [
+     42,
+     124,
+     254
+    ],
+    [
+     49,
+     168,
+     126
+    ]
+   ]
+  },
+  "5617": {
+   "trade": "Janitorial, landscaping and pest control",
+   "late_day": 112,
+   "requests": 4407,
+   "sizes": [
+    [
+     32,
+     73,
+     1384
+    ],
+    [
+     40,
+     82,
+     1814
+    ],
+    [
+     50,
+     114,
+     596
+    ],
+    [
+     68,
+     271,
+     265
+    ]
+   ]
+  },
+  "5621": {
+   "trade": "Waste collection",
+   "late_day": 99,
+   "requests": 1201,
+   "sizes": [
+    [
+     29,
+     65,
+     288
+    ],
+    [
+     34,
+     74,
+     317
+    ],
+    [
+     40,
+     96,
+     167
+    ],
+    null
+   ]
+  },
+  "6114": {
+   "trade": "Business and technical training",
+   "late_day": 91,
+   "requests": 1036,
+   "sizes": [
+    [
+     22,
+     51,
+     198
+    ],
+    [
+     30,
+     68,
+     201
+    ],
+    null,
+    null
+   ]
+  },
+  "8112": {
+   "trade": "Electronic equipment repair",
+   "late_day": 90,
+   "requests": 3262,
+   "sizes": [
+    [
+     28,
+     67,
+     497
+    ],
+    [
+     32,
+     74,
+     564
+    ],
+    [
+     38,
+     85,
+     219
+    ],
+    null
+   ]
+  },
+  "8113": {
+   "trade": "Commercial machinery repair",
+   "late_day": 98,
+   "requests": 2720,
+   "sizes": [
+    [
+     28,
+     66,
+     580
+    ],
+    [
+     33,
+     90,
+     576
+    ],
+    [
+     50,
+     121,
+     213
+    ],
+    null
+   ]
+  }
+ }
+}

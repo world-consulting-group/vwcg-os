@@ -12,6 +12,8 @@ You export one list you already have. The system tells you what is wrong in name
 | People use AI tools and nobody knows which | [All 13 Modules](All-13-Modules.md), module 7 |
 | We talk about the same problems every month | [Reading a Result](Reading-a-Result.md), "What was fixed" |
 
+**How are late deals judged?** [Where the deal limits come from](Where-the-Deal-Limits-Come-From.md) names every source.
+
 ## New here?
 1. [Install and First Run](Install-and-First-Run.md)
 2. [Export Guides](Export-Guides.md) for HubSpot, Salesforce, Pipedrive, QuickBooks and Xero

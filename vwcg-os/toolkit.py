@@ -4,10 +4,11 @@
 Standard library only. Nothing here uses the network."""
 import csv, datetime as dt, difflib, functools, hashlib, io, json, os, re, unicodedata, zipfile
 import xml.etree.ElementTree as ET
-VERSION = "1.3"
+VERSION = "1.4"
 DATA = "vwcg-os-data"
 class Err(Exception): pass
 NOCUR = "The file does not name a currency. Amounts are shown with $."
+NOSIGN = "The amounts carry no currency sign, so they were read as US dollars. The limits may not fit another currency. Add the sign to the file and run it again."
 
 def known(h, syn): return norm(h) in syn or "=" + norm(h) in syn
 @functools.lru_cache(maxsize=200000)
@@ -108,7 +109,7 @@ def read_rows(path, which=0):
 
 WANT = {}   # fields that change the answer, in plain words, per field list. Set in tools.py
 SIDE = re.compile(r"\b(ids?|record|region|branch|tags?|comments?|notes?|created by|unnamed|phone|fax|e ?mail|address|city|state|zip|country|source|website|url|currency|type|description|industry|number|no|code|terms?|memo|po|reference|ref|class|row|modified|updated)\b|^\d*$")
-PLAIN = {"entered": "date the present stage began", "created": "date created", "closed": "date won or lost", "lost": "lost reason", "sens": "data sensitivity, 1 to 5", "err": "error tolerance, 1 to 5", "ready": "data readiness, 1 to 5", "effort": "effort, 1 to 5", "state": "active, stopped or done", "name": ""}
+PLAIN = {"entered": "date the present stage began", "created": "date created", "closed": "date won or lost", "posted": "date the government request was posted", "lost": "lost reason", "sens": "data sensitivity, 1 to 5", "err": "error tolerance, 1 to 5", "ready": "data readiness, 1 to 5", "effort": "effort, 1 to 5", "state": "active, stopped or done", "name": ""}
 def fieldlist(fields, only=None):
     """Every field with its meaning in plain words, so that nobody has to guess what a short name stands for."""
     o = []
